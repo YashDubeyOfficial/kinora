@@ -810,5 +810,239 @@
    "react-native-reanimated",
    "react-native-worklets"
   ]
+ },
+ {
+  "slug": "button",
+  "section": "components",
+  "file": "components/button.tsx",
+  "name": "Button",
+  "title": "Button",
+  "category": "Basics",
+  "description": "Gives a little when pressed and springs back. Four looks, three sizes, and a loading state that keeps its width.",
+  "tags": [
+   "spring",
+   "variants"
+  ],
+  "lines": 97,
+  "files": [
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "checkbox",
+  "section": "components",
+  "file": "components/checkbox.tsx",
+  "name": "Checkbox",
+  "title": "Checkbox",
+  "category": "Inputs",
+  "description": "The box fills from the middle, then the tick draws itself.",
+  "tags": [
+   "svg",
+   "spring"
+  ],
+  "lines": 58,
+  "files": [
+   "components/checkbox.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "icon",
+  "section": "components",
+  "file": "components/icon.tsx",
+  "name": "Icon",
+  "title": "Icon",
+  "category": "Basics",
+  "description": "A small set of line icons on a 24pt grid, colored by the theme.",
+  "tags": [
+   "svg"
+  ],
+  "lines": 92,
+  "files": [
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "segmented-control",
+  "section": "components",
+  "file": "components/segmented-control.tsx",
+  "name": "SegmentedControl",
+  "title": "Segmented Control",
+  "category": "Inputs",
+  "description": "One choice out of a few. The pill slides to your choice, stretching while it travels.",
+  "tags": [
+   "spring",
+   "layout"
+  ],
+  "lines": 77,
+  "files": [
+   "components/segmented-control.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "slider",
+  "section": "components",
+  "file": "components/slider.tsx",
+  "name": "Slider",
+  "title": "Slider",
+  "category": "Inputs",
+  "description": "Drag anywhere on the track. The value floats up while you hold it, and the track stretches if you pull past the end.",
+  "tags": [
+   "gesture",
+   "spring"
+  ],
+  "lines": 126,
+  "files": [
+   "components/slider.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "spinner",
+  "section": "components",
+  "file": "components/spinner.tsx",
+  "name": "Spinner",
+  "title": "Spinner",
+  "category": "Feedback",
+  "description": "An arc that stretches and catches up with itself while it turns.",
+  "tags": [
+   "svg",
+   "loop"
+  ],
+  "lines": 51,
+  "files": [
+   "components/spinner.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "switch",
+  "section": "components",
+  "file": "components/switch.tsx",
+  "name": "Switch",
+  "title": "Switch",
+  "category": "Inputs",
+  "description": "The thumb stretches as you hold it and can be dragged across.",
+  "tags": [
+   "gesture",
+   "spring"
+  ],
+  "lines": 95,
+  "files": [
+   "components/switch.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
  }
 ]

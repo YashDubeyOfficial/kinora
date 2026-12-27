@@ -2899,5 +2899,561 @@
    "react-native-reanimated",
    "react-native-worklets"
   ]
+ },
+ {
+  "slug": "button",
+  "section": "components",
+  "file": "components/button.tsx",
+  "name": "Button",
+  "title": "Button",
+  "category": "Basics",
+  "description": "Gives a little when pressed and springs back. Four looks, three sizes, and a loading state that keeps its width.",
+  "tags": [
+   "spring",
+   "variants"
+  ],
+  "keep": "the press scale, and the label staying in the layout while loading so the width never jumps",
+  "lines": 97,
+  "props": [
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onPress",
+    "type": "() => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "look",
+    "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+    "required": false,
+    "default": "'solid'",
+    "description": ""
+   },
+   {
+    "name": "size",
+    "type": "'sm' | 'md' | 'lg'",
+    "required": false,
+    "default": "'md'",
+    "description": ""
+   },
+   {
+    "name": "theme",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Color theme for this button, for example `red`."
+   },
+   {
+    "name": "icon",
+    "type": "IconName",
+    "required": false,
+    "default": null,
+    "description": "Icon before the label."
+   },
+   {
+    "name": "iconAfter",
+    "type": "IconName",
+    "required": false,
+    "default": null,
+    "description": "Icon after the label."
+   },
+   {
+    "name": "loading",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Swaps the label for a spinner."
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": ""
+   },
+   {
+    "name": "round",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Pill shape."
+   },
+   {
+    "name": "full",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Fills the width of the parent."
+   }
+  ],
+  "files": [
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "checkbox",
+  "section": "components",
+  "file": "components/checkbox.tsx",
+  "name": "Checkbox",
+  "title": "Checkbox",
+  "category": "Inputs",
+  "description": "The box fills from the middle, then the tick draws itself.",
+  "tags": [
+   "svg",
+   "spring"
+  ],
+  "keep": "the tick starting after the fill",
+  "lines": 58,
+  "props": [
+   {
+    "name": "checked",
+    "type": "boolean",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onCheckedChange",
+    "type": "(checked: boolean) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Text beside the box. It is part of the touch target."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "24",
+    "description": "Box size in points."
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": ""
+   }
+  ],
+  "files": [
+   "components/checkbox.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "icon",
+  "section": "components",
+  "file": "components/icon.tsx",
+  "name": "Icon",
+  "title": "Icon",
+  "category": "Basics",
+  "description": "A small set of line icons on a 24pt grid, colored by the theme.",
+  "tags": [
+   "svg"
+  ],
+  "keep": "the 24pt grid and the round caps",
+  "lines": 92,
+  "props": [
+   {
+    "name": "name",
+    "type": "IconName",
+    "required": true,
+    "default": null,
+    "description": "Which icon to draw."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "20",
+    "description": "Width and height in points."
+   },
+   {
+    "name": "color",
+    "type": "ThemeKey | (string & {})",
+    "required": false,
+    "default": "'color'",
+    "description": "A theme key or any color."
+   },
+   {
+    "name": "strokeWidth",
+    "type": "number",
+    "required": false,
+    "default": "1.8",
+    "description": "Line width on the 24pt grid."
+   },
+   {
+    "name": "filled",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Fills the shape too. Suits `heart`, `star` and `play`."
+   }
+  ],
+  "files": [
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "segmented-control",
+  "section": "components",
+  "file": "components/segmented-control.tsx",
+  "name": "SegmentedControl",
+  "title": "Segmented Control",
+  "category": "Inputs",
+  "description": "One choice out of a few. The pill slides to your choice, stretching while it travels.",
+  "tags": [
+   "spring",
+   "layout"
+  ],
+  "keep": "the leading edge moving faster than the trailing edge",
+  "lines": 77,
+  "props": [
+   {
+    "name": "options",
+    "type": "readonly (T | { value: T; label: string; icon?: IconName })[]",
+    "required": true,
+    "default": null,
+    "description": "Values, or values with a label and an icon."
+   },
+   {
+    "name": "value",
+    "type": "T",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onValueChange",
+    "type": "(value: T) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "size",
+    "type": "'sm' | 'md'",
+    "required": false,
+    "default": "'md'",
+    "description": ""
+   },
+   {
+    "name": "full",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Segments share the full width."
+   }
+  ],
+  "files": [
+   "components/segmented-control.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "slider",
+  "section": "components",
+  "file": "components/slider.tsx",
+  "name": "Slider",
+  "title": "Slider",
+  "category": "Inputs",
+  "description": "Drag anywhere on the track. The value floats up while you hold it, and the track stretches if you pull past the end.",
+  "tags": [
+   "gesture",
+   "spring"
+  ],
+  "keep": "the rubber band past both ends, and the value bubble",
+  "lines": 126,
+  "props": [
+   {
+    "name": "value",
+    "type": "number",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onValueChange",
+    "type": "(value: number) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "min",
+    "type": "number",
+    "required": false,
+    "default": "0",
+    "description": ""
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "default": "100",
+    "description": ""
+   },
+   {
+    "name": "step",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": ""
+   },
+   {
+    "name": "thickness",
+    "type": "number",
+    "required": false,
+    "default": "8",
+    "description": "Track thickness."
+   },
+   {
+    "name": "showBubble",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Shows the value above the thumb while dragging."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Spoken name for screen readers."
+   }
+  ],
+  "files": [
+   "components/slider.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "spinner",
+  "section": "components",
+  "file": "components/spinner.tsx",
+  "name": "Spinner",
+  "title": "Spinner",
+  "category": "Feedback",
+  "description": "An arc that stretches and catches up with itself while it turns.",
+  "tags": [
+   "svg",
+   "loop"
+  ],
+  "keep": "the two different speeds for turning and stretching",
+  "lines": 51,
+  "props": [
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "24",
+    "description": "Diameter in points."
+   },
+   {
+    "name": "color",
+    "type": "ThemeKey | (string & {})",
+    "required": false,
+    "default": "'accent-9'",
+    "description": "A theme key or any color."
+   },
+   {
+    "name": "strokeWidth",
+    "type": "number",
+    "required": false,
+    "default": "2.5",
+    "description": ""
+   }
+  ],
+  "files": [
+   "components/spinner.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "switch",
+  "section": "components",
+  "file": "components/switch.tsx",
+  "name": "Switch",
+  "title": "Switch",
+  "category": "Inputs",
+  "description": "The thumb stretches as you hold it and can be dragged across.",
+  "tags": [
+   "gesture",
+   "spring"
+  ],
+  "keep": "the thumb widening under the finger",
+  "lines": 95,
+  "props": [
+   {
+    "name": "value",
+    "type": "boolean",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onValueChange",
+    "type": "(value: boolean) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": ""
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "30",
+    "description": "Height in points. The width follows."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Spoken name for screen readers."
+   }
+  ],
+  "files": [
+   "components/switch.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
  }
 ]

@@ -26,3 +26,13 @@
 - [Stacked Bar Chart](/r/stacked-bar-chart.json): Columns or bars split into parts. Segments grow from the baseline in turn, and hiding a series lets the stack close up.
 - [3D Surface Chart](/r/surface-3d-chart.json): A landscape made of your numbers. It rises out of a flat sheet, and one finger orbits it.
 - [Treemap Chart](/r/treemap-chart.json): Tiles sized by value and packed to stay close to square. Tap a tile and it takes the stage while the rest repack around it.
+
+## Components
+
+- [Button](/r/button.json): Gives a little when pressed and springs back. Four looks, three sizes, and a loading state that keeps its width.
+- [Checkbox](/r/checkbox.json): The box fills from the middle, then the tick draws itself.
+- [Icon](/r/icon.json): A small set of line icons on a 24pt grid, colored by the theme.
+- [Segmented Control](/r/segmented-control.json): One choice out of a few. The pill slides to your choice, stretching while it travels.
+- [Slider](/r/slider.json): Drag anywhere on the track. The value floats up while you hold it, and the track stretches if you pull past the end.
+- [Spinner](/r/spinner.json): An arc that stretches and catches up with itself while it turns.
+- [Switch](/r/switch.json): The thumb stretches as you hold it and can be dragged across.
