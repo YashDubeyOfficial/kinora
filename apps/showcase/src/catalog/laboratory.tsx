@@ -36,6 +36,25 @@ import { RecordButton } from '@kinora/ui/laboratory/record-button';
 import { ClockPicker } from '@kinora/ui/laboratory/clock-picker';
 import { DialKnob } from '@kinora/ui/laboratory/dial-knob';
 import { StretchyHeader } from '@kinora/ui/laboratory/stretchy-header';
+import { Confetti } from '@kinora/ui/laboratory/confetti';
+import { MeshGradient } from '@kinora/ui/laboratory/mesh-gradient';
+import { PageCurl } from '@kinora/ui/laboratory/page-curl';
+import { Galaxy } from '@kinora/ui/laboratory/galaxy';
+import { Tunnel } from '@kinora/ui/laboratory/tunnel';
+import { ParticleShapes } from '@kinora/ui/laboratory/particle-shapes';
+import { SoundRing } from '@kinora/ui/laboratory/sound-ring';
+import { ScratchCard } from '@kinora/ui/laboratory/scratch-card';
+import { PendulumWave } from '@kinora/ui/laboratory/pendulum-wave';
+import { ReactionBar } from '@kinora/ui/laboratory/reaction-bar';
+import { MagnifyDock } from '@kinora/ui/laboratory/magnify-dock';
+import { PhotoExpand } from '@kinora/ui/laboratory/photo-expand';
+import { PullRefresh } from '@kinora/ui/laboratory/pull-refresh';
+import { AmountKeypad } from '@kinora/ui/laboratory/amount-keypad';
+import { Honeycomb } from '@kinora/ui/laboratory/honeycomb';
+import { CompareSlider } from '@kinora/ui/laboratory/compare-slider';
+import { SleepDial } from '@kinora/ui/laboratory/sleep-dial';
+import { LikeBurst } from '@kinora/ui/laboratory/like-burst';
+import { SkySwitch } from '@kinora/ui/laboratory/sky-switch';
 import type { Control, Demo } from './types';
 
 const range = (name: string, min: number, max: number, value: number, step = 1): Control => ({ type: 'number', name, min, max, step, value });
@@ -91,4 +110,23 @@ export const laboratory: Demo[] = [
   lab('clock-picker', ClockPicker, { controls: [range('step', 1, 30, 5)] }),
   lab('dial-knob', DialKnob),
   lab('stretchy-header', StretchyHeader, { ink: 'light' }),
+  lab('confetti', Confetti, { controls: [range('count', 20, 240, 110, 10), range('power', 0.4, 2, 1, 0.1)] }),
+  lab('mesh-gradient', MeshGradient, { controls: [range('speed', 0, 4, 1, 0.1), range('grain', 0, 0.3, 0.07, 0.01)] }),
+  lab('page-curl', PageCurl, { ink: 'dark', controls: [range('roll', 16, 90, 46)] }),
+  lab('galaxy', Galaxy, { ink: 'light', controls: [range('arms', 1, 6, 2), range('speed', 0, 4, 1, 0.1)] }),
+  lab('tunnel', Tunnel, { ink: 'light', controls: [range('speed', 0, 3, 1, 0.1), range('sides', 6, 36, 18)] }),
+  lab('particle-shapes', ParticleShapes, { controls: [range('count', 200, 1000, 620, 20), range('dot', 1, 6, 3, 0.2)] }),
+  lab('sound-ring', SoundRing, { controls: [range('bars', 16, 72, 40)] }),
+  lab('scratch-card', ScratchCard, { controls: [range('brush', 16, 80, 46)] }),
+  lab('pendulum-wave', PendulumWave, { controls: [range('count', 5, 24, 16), range('cycle', 20, 120, 60, 5)] }),
+  lab('reaction-bar', ReactionBar),
+  lab('magnify-dock', MagnifyDock, { controls: [range('zoom', 1, 2.4, 1.6, 0.05)] }),
+  lab('photo-expand', PhotoExpand),
+  lab('pull-refresh', PullRefresh),
+  lab('amount-keypad', AmountKeypad, { controls: [range('limit', 100, 99999, 9999, 100)] }),
+  lab('honeycomb', Honeycomb, { controls: [range('rings', 1, 4, 3), range('itemSize', 50, 100, 74)] }),
+  lab('compare-slider', CompareSlider, { ink: 'light' }),
+  lab('sleep-dial', SleepDial, { controls: [range('step', 5, 60, 5, 5)] }),
+  lab('like-burst', LikeBurst, { controls: [range('size', 40, 140, 92, 2)] }),
+  lab('sky-switch', SkySwitch, { controls: [range('width', 120, 310, 230, 10)] }),
 ];

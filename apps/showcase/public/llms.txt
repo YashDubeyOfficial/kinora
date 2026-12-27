@@ -74,40 +74,59 @@
 ## Laboratory
 
 - [Action Tray](/r/action-tray.json): One card that changes size as it moves between steps, instead of stacking sheet on sheet.
+- [Amount Keypad](/r/amount-keypad.json): Digits that drop in as you type, slide over for the next one and shake when it is too much.
 - [Aurora](/r/aurora.json): Curtains of light over a dark horizon. Your finger pulls the glow along.
 - [Balance Slider](/r/balance-slider.json): Split an amount between two people. Each side grows, and its number with it.
 - [Ball Pit](/r/ball-pit.json): Balls that pile up, push each other and scatter from your finger. Tap to drop one more.
 - [Clock Picker](/r/clock-picker.json): Drag the hands around the dial. The hour hand knows about the minutes.
 - [Cloth](/r/cloth.json): A flag pinned along the top. Grab it anywhere, pull hard, let it swing.
+- [Compare Slider](/r/compare-slider.json): Two pictures of one place with a line between them. Drag it to see day or night.
+- [Confetti](/r/confetti.json): Paper that bursts from your finger, tumbles and drifts down. Tap as often as you like.
 - [Dial Knob](/r/dial-knob.json): A volume knob with weight. Lights around it follow, and it clicks into each step.
 - [Dot Sphere](/r/dot-sphere.json): Points spread evenly over a ball with the golden angle. Spin it, or tap to send a wave across.
 - [Double Helix](/r/double-helix.json): Two strands winding round each other. Drag sideways to wind it, up to stretch it.
 - [Drag to Sort](/r/drag-to-sort.json): Hold a row, carry it, and the others step out of the way.
 - [Fourier Sketch](/r/fourier-sketch.json): Draw one line. A chain of spinning circles works out how to draw it back.
 - [Fractal Glass](/r/fractal-glass.json): Soft color behind ribbed glass. Move your finger and the color follows it through the ribs.
+- [Galaxy](/r/galaxy.json): A spiral of gas and stars, drawn by one shader. Drag to fly around it.
 - [Halftone](/r/halftone.json): A print screen made of living dots. Press to push a bulge through it.
 - [Hold to Confirm](/r/hold-to-confirm.json): A dangerous button that fills while you hold it and drains when you change your mind.
 - [Holo Card](/r/holo-card.json): A foil trading card. Tilt it and the rainbow, the sparkle and the light all move differently.
+- [Honeycomb](/r/honeycomb.json): A field of round icons you can throw in any direction. They shrink as they near the edge.
 - [Ink Marble](/r/ink-marble.json): Ink drifting through water, folded by its own noise. Drag to stir it.
 - [Jelly Tab Bar](/r/jelly-tab-bar.json): The marker stretches toward the next tab, then snaps after it.
+- [Like Burst](/r/like-burst.json): A heart that swells, throws off a ring and a shower of dots, and counts itself.
 - [Liquid Lens](/r/liquid-lens.json): A drop of glass over a page. It magnifies, splits color at the rim and stretches with the speed of your finger.
 - [Loading Button](/r/loading-button.json): Shrinks to a ring while it works, then opens again with the answer.
 - [Magnet Grid](/r/magnet-grid.json): A field of needles that all turn to look at your finger.
+- [Magnify Dock](/r/magnify-dock.json): A row of icons that swells under your finger, or your pointer, and makes room for itself.
+- [Mesh Gradient](/r/mesh-gradient.json): Six colors that wander and melt together. Hold a finger down and they gather round it.
 - [Metaballs](/r/metaballs.json): Drops that melt together when they get close. One of them is yours to drag.
 - [Mini Player](/r/mini-player.json): A small player at the bottom that grows into a full screen as you drag it up.
 - [Notice Stack](/r/notice-stack.json): Notifications in a pile. Tap to fan them out, swipe one to clear it.
+- [Page Curl](/r/page-curl.json): A page that rolls over your finger, with the print showing through its back.
 - [Paper Fold](/r/paper-fold.json): A letter folded in three. Drag up to fold it away, down to open it flat.
+- [Particle Shapes](/r/particle-shapes.json): One swarm of dots that becomes a ring, a heart, a cube and a star. Tap for the next, drag to turn.
+- [Pendulum Wave](/r/pendulum-wave.json): Pendulums that start together, drift into snakes and crossings, and meet again after a minute. Tap to restart.
+- [Photo Expand](/r/photo-expand.json): A grid tile that grows into the whole screen. Pull it down and it shrinks back into its place.
+- [Pull to Refresh](/r/pull-refresh.json): Pull the list down and a sun climbs out from behind it, spins while it loads, then sets.
 - [Radial Menu](/r/radial-menu.json): Press the button and slide to an action without lifting. A tap opens it and leaves it open.
+- [Reaction Bar](/r/reaction-bar.json): Hold a message, slide across the bar and let go on a reaction.
 - [Record Button](/r/record-button.json): Starts as a dot, becomes a square, and draws your voice as it goes.
 - [Ribbon Knot](/r/ribbon-knot.json): A tube tied through itself, drawn as short strokes from back to front.
 - [Scene Dissolve](/r/scene-dissolve.json): Four ways for one scene to become the next: burn, pixel, ripple and blinds. Tap to play them in turn.
+- [Scratch Card](/r/scratch-card.json): Rub the foil off with your finger. Once most of it is gone, the rest gives up.
+- [Sky Switch](/r/sky-switch.json): A switch with weather. The sun rolls over into a cratered moon and the stars come out.
+- [Sleep Dial](/r/sleep-dial.json): Drag either end of the arc, or the arc itself, to set when the night starts and stops.
 - [Slide to Unlock](/r/slide-to-unlock.json): A thumb that has to go the whole way. The label is wiped as it passes, and a short slide springs back.
 - [Snake Game](/r/snake-game.json): The phone classic, steered with swipes. The body flows through corners instead of jumping between squares.
 - [Soft Solids](/r/soft-solids.json): Real 3D from one shader. A ring, a box and a ball take turns, and you can spin them.
+- [Sound Ring](/r/sound-ring.json): A ring of bars that dances to a made-up beat. Hold it to turn the volume up. Pass real levels when you have them.
 - [Spiro Wheel](/r/spiro-wheel.json): The gear toy from the kitchen table. Drag to change the gears and watch the flower rebuild.
 - [Star Warp](/r/star-warp.json): Flying through stars. Hold to jump to light speed and steer with your finger.
 - [Stretchy Header](/r/stretchy-header.json): A cover that stretches when you pull, folds into a bar when you scroll, and shows how far you have read.
 - [Theme Ripple](/r/theme-ripple.json): Tap anywhere and the other theme spreads out from your finger.
+- [Tunnel](/r/tunnel.json): Flying down a tube of glowing tiles that bends as it goes. Drag to steer.
 - [Water Ripple](/r/water-ripple.json): Tap the pool. Rings spread, cross each other and catch the light.
 - [Wave Field](/r/wave-field.json): A sea of posts seen from above. Your finger is a stone moving under the surface.
 

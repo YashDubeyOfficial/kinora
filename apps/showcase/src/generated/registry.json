@@ -5851,6 +5851,66 @@
   ]
  },
  {
+  "slug": "amount-keypad",
+  "section": "laboratory",
+  "file": "laboratory/amount-keypad.tsx",
+  "name": "AmountKeypad",
+  "title": "Amount Keypad",
+  "category": "Interface",
+  "description": "Digits that drop in as you type, slide over for the next one and shake when it is too much.",
+  "tags": [
+   "input",
+   "money",
+   "layout"
+  ],
+  "keep": "every digit keyed by its place, so only the new one moves",
+  "lines": 65,
+  "props": [
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "default": "9999",
+    "description": "The most you can enter."
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "required": false,
+    "default": "'$'",
+    "description": ""
+   },
+   {
+    "name": "onChange",
+    "type": "(amount: number) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/amount-keypad.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "aurora",
   "section": "laboratory",
   "file": "laboratory/aurora.tsx",
@@ -6103,6 +6163,124 @@
   ],
   "files": [
    "laboratory/cloth.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "compare-slider",
+  "section": "laboratory",
+  "file": "laboratory/compare-slider.tsx",
+  "name": "CompareSlider",
+  "title": "Compare Slider",
+  "category": "Controls",
+  "description": "Two pictures of one place with a line between them. Drag it to see day or night.",
+  "tags": [
+   "gesture",
+   "image",
+   "reveal"
+  ],
+  "keep": "both pictures the full size, with only the window over the top one moving",
+  "lines": 87,
+  "props": [
+   {
+    "name": "before",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Leave both out for a sample."
+   },
+   {
+    "name": "after",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "labels",
+    "type": "[string, string]",
+    "required": false,
+    "default": "['Day', 'Night']",
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/compare-slider.tsx",
+   "components/icon.tsx",
+   "laboratory/kit.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "confetti",
+  "section": "laboratory",
+  "file": "laboratory/confetti.tsx",
+  "name": "Confetti",
+  "title": "Confetti",
+  "category": "Physics",
+  "description": "Paper that bursts from your finger, tumbles and drifts down. Tap as often as you like.",
+  "tags": [
+   "skia",
+   "particles",
+   "touch"
+  ],
+  "keep": "each piece worked out from its age alone, so nothing has to be stored between frames",
+  "lines": 78,
+  "props": [
+   {
+    "name": "count",
+    "type": "number",
+    "required": false,
+    "default": "110",
+    "description": "Pieces in a burst."
+   },
+   {
+    "name": "power",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "How far they fly."
+   }
+  ],
+  "files": [
+   "laboratory/confetti.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -6433,6 +6611,60 @@
   ]
  },
  {
+  "slug": "galaxy",
+  "section": "laboratory",
+  "file": "laboratory/galaxy.tsx",
+  "name": "Galaxy",
+  "title": "Galaxy",
+  "category": "Space",
+  "description": "A spiral of gas and stars, drawn by one shader. Drag to fly around it.",
+  "tags": [
+   "shader",
+   "3d",
+   "touch"
+  ],
+  "keep": "the arms winding with the logarithm of the distance, as real ones do",
+  "lines": 67,
+  "props": [
+   {
+    "name": "arms",
+    "type": "number",
+    "required": false,
+    "default": "2",
+    "description": "Spiral arms."
+   },
+   {
+    "name": "speed",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/galaxy.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "halftone",
   "section": "laboratory",
   "file": "laboratory/halftone.tsx",
@@ -6577,6 +6809,62 @@
   ]
  },
  {
+  "slug": "honeycomb",
+  "section": "laboratory",
+  "file": "laboratory/honeycomb.tsx",
+  "name": "Honeycomb",
+  "title": "Honeycomb",
+  "category": "Interface",
+  "description": "A field of round icons you can throw in any direction. They shrink as they near the edge.",
+  "tags": [
+   "gesture",
+   "grid",
+   "fisheye"
+  ],
+  "keep": "the size coming from the distance to the middle of the screen",
+  "lines": 75,
+  "props": [
+   {
+    "name": "rings",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "Rings around the middle one."
+   },
+   {
+    "name": "itemSize",
+    "type": "number",
+    "required": false,
+    "default": "74",
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/honeycomb.tsx",
+   "components/icon.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "ink-marble",
   "section": "laboratory",
   "file": "laboratory/ink-marble.tsx",
@@ -6663,6 +6951,66 @@
    "laboratory/jelly-tab-bar.tsx",
    "components/icon.tsx",
    "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "like-burst",
+  "section": "laboratory",
+  "file": "laboratory/like-burst.tsx",
+  "name": "LikeBurst",
+  "title": "Like Burst",
+  "category": "Controls",
+  "description": "A heart that swells, throws off a ring and a shower of dots, and counts itself.",
+  "tags": [
+   "button",
+   "particles",
+   "spring"
+  ],
+  "keep": "the ring leaving just before the dots",
+  "lines": 77,
+  "props": [
+   {
+    "name": "count",
+    "type": "number",
+    "required": false,
+    "default": "1283",
+    "description": "Likes before yours."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "92",
+    "description": ""
+   },
+   {
+    "name": "onChange",
+    "type": "(liked: boolean) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/like-burst.tsx",
+   "components/icon.tsx",
+   "motion/odometer.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -6814,6 +7162,113 @@
   ],
   "files": [
    "laboratory/magnet-grid.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "magnify-dock",
+  "section": "laboratory",
+  "file": "laboratory/magnify-dock.tsx",
+  "name": "MagnifyDock",
+  "title": "Magnify Dock",
+  "category": "Interface",
+  "description": "A row of icons that swells under your finger, or your pointer, and makes room for itself.",
+  "tags": [
+   "gesture",
+   "hover",
+   "dock"
+  ],
+  "keep": "the width growing with the icon, which is what pushes the neighbours aside",
+  "lines": 107,
+  "props": [
+   {
+    "name": "itemSize",
+    "type": "number",
+    "required": false,
+    "default": "40",
+    "description": "Icon size at rest."
+   },
+   {
+    "name": "zoom",
+    "type": "number",
+    "required": false,
+    "default": "1.6",
+    "description": "How much the nearest icon grows."
+   }
+  ],
+  "files": [
+   "laboratory/magnify-dock.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "mesh-gradient",
+  "section": "laboratory",
+  "file": "laboratory/mesh-gradient.tsx",
+  "name": "MeshGradient",
+  "title": "Mesh Gradient",
+  "category": "Light",
+  "description": "Six colors that wander and melt together. Hold a finger down and they gather round it.",
+  "tags": [
+   "shader",
+   "gradient",
+   "touch"
+  ],
+  "keep": "blending by inverse distance, so no color ever shows an edge",
+  "lines": 72,
+  "props": [
+   {
+    "name": "speed",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": ""
+   },
+   {
+    "name": "grain",
+    "type": "number",
+    "required": false,
+    "default": "0.07",
+    "description": "Film grain, 0 to 0.3."
+   }
+  ],
+  "files": [
+   "laboratory/mesh-gradient.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -6999,6 +7454,53 @@
   ]
  },
  {
+  "slug": "page-curl",
+  "section": "laboratory",
+  "file": "laboratory/page-curl.tsx",
+  "name": "PageCurl",
+  "title": "Page Curl",
+  "category": "Light",
+  "description": "A page that rolls over your finger, with the print showing through its back.",
+  "tags": [
+   "shader",
+   "gesture",
+   "book"
+  ],
+  "keep": "the paper wrapped round a real cylinder, not a drawn shadow",
+  "lines": 113,
+  "props": [
+   {
+    "name": "roll",
+    "type": "number",
+    "required": false,
+    "default": "46",
+    "description": "Radius of the roll."
+   }
+  ],
+  "files": [
+   "laboratory/page-curl.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "paper-fold",
   "section": "laboratory",
   "file": "laboratory/paper-fold.tsx",
@@ -7045,6 +7547,210 @@
   ]
  },
  {
+  "slug": "particle-shapes",
+  "section": "laboratory",
+  "file": "laboratory/particle-shapes.tsx",
+  "name": "ParticleShapes",
+  "title": "Particle Shapes",
+  "category": "Space",
+  "description": "One swarm of dots that becomes a ring, a heart, a cube and a star. Tap for the next, drag to turn.",
+  "tags": [
+   "skia",
+   "3d",
+   "particles",
+   "morph"
+  ],
+  "keep": "every dot leaving at a slightly different moment",
+  "lines": 109,
+  "props": [
+   {
+    "name": "count",
+    "type": "number",
+    "required": false,
+    "default": "620",
+    "description": ""
+   },
+   {
+    "name": "dot",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "Size of a dot."
+   }
+  ],
+  "files": [
+   "laboratory/particle-shapes.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "pendulum-wave",
+  "section": "laboratory",
+  "file": "laboratory/pendulum-wave.tsx",
+  "name": "PendulumWave",
+  "title": "Pendulum Wave",
+  "category": "Physics",
+  "description": "Pendulums that start together, drift into snakes and crossings, and meet again after a minute. Tap to restart.",
+  "tags": [
+   "skia",
+   "physics",
+   "loop"
+  ],
+  "keep": "every pendulum making exactly one more swing than its neighbour",
+  "lines": 64,
+  "props": [
+   {
+    "name": "count",
+    "type": "number",
+    "required": false,
+    "default": "16",
+    "description": ""
+   },
+   {
+    "name": "cycle",
+    "type": "number",
+    "required": false,
+    "default": "60",
+    "description": "Seconds until they line up again."
+   }
+  ],
+  "files": [
+   "laboratory/pendulum-wave.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "photo-expand",
+  "section": "laboratory",
+  "file": "laboratory/photo-expand.tsx",
+  "name": "PhotoExpand",
+  "title": "Photo Expand",
+  "category": "Interface",
+  "description": "A grid tile that grows into the whole screen. Pull it down and it shrinks back into its place.",
+  "tags": [
+   "gesture",
+   "layout",
+   "gallery"
+  ],
+  "keep": "the tile hidden in the grid while its copy is flying",
+  "lines": 107,
+  "props": [
+   {
+    "name": "count",
+    "type": "number",
+    "required": false,
+    "default": "8",
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/photo-expand.tsx",
+   "laboratory/kit.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "pull-refresh",
+  "section": "laboratory",
+  "file": "laboratory/pull-refresh.tsx",
+  "name": "PullRefresh",
+  "title": "Pull to Refresh",
+  "category": "Interface",
+  "description": "Pull the list down and a sun climbs out from behind it, spins while it loads, then sets.",
+  "tags": [
+   "gesture",
+   "list",
+   "loading"
+  ],
+  "keep": "the pull getting heavier the further it goes",
+  "lines": 91,
+  "props": [
+   {
+    "name": "onRefresh",
+    "type": "() => Promise<unknown>",
+    "required": false,
+    "default": null,
+    "description": "Runs on release. The sun stays up until it settles."
+   }
+  ],
+  "files": [
+   "laboratory/pull-refresh.tsx",
+   "components/avatar.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "radial-menu",
   "section": "laboratory",
   "file": "laboratory/radial-menu.tsx",
@@ -7076,6 +7782,66 @@
   ],
   "files": [
    "laboratory/radial-menu.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "reaction-bar",
+  "section": "laboratory",
+  "file": "laboratory/reaction-bar.tsx",
+  "name": "ReactionBar",
+  "title": "Reaction Bar",
+  "category": "Interface",
+  "description": "Hold a message, slide across the bar and let go on a reaction.",
+  "tags": [
+   "gesture",
+   "chat",
+   "hold"
+  ],
+  "keep": "one gesture for the whole thing, from the hold to the pick",
+  "lines": 105,
+  "props": [
+   {
+    "name": "reactions",
+    "type": "IconName[]",
+    "required": false,
+    "default": "['heart', 'star', 'bolt', 'sun', 'moon']",
+    "description": ""
+   },
+   {
+    "name": "message",
+    "type": "string",
+    "required": false,
+    "default": "'The boat leaves at six. Bring the good bread.'",
+    "description": ""
+   },
+   {
+    "name": "onReact",
+    "type": "(reaction: IconName) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/reaction-bar.tsx",
    "components/icon.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -7251,6 +8017,186 @@
   ]
  },
  {
+  "slug": "scratch-card",
+  "section": "laboratory",
+  "file": "laboratory/scratch-card.tsx",
+  "name": "ScratchCard",
+  "title": "Scratch Card",
+  "category": "Drawing",
+  "description": "Rub the foil off with your finger. Once most of it is gone, the rest gives up.",
+  "tags": [
+   "skia",
+   "mask",
+   "touch"
+  ],
+  "keep": "the foil on a layer of its own, so scratching only clears the foil",
+  "lines": 114,
+  "props": [
+   {
+    "name": "prize",
+    "type": "string",
+    "required": false,
+    "default": "'Free coffee'",
+    "description": ""
+   },
+   {
+    "name": "brush",
+    "type": "number",
+    "required": false,
+    "default": "46",
+    "description": "Width of a scratch."
+   },
+   {
+    "name": "onReveal",
+    "type": "() => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/scratch-card.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "sky-switch",
+  "section": "laboratory",
+  "file": "laboratory/sky-switch.tsx",
+  "name": "SkySwitch",
+  "title": "Sky Switch",
+  "category": "Controls",
+  "description": "A switch with weather. The sun rolls over into a cratered moon and the stars come out.",
+  "tags": [
+   "switch",
+   "theme",
+   "gesture"
+  ],
+  "keep": "the moon sliding across the sun inside one clipped circle",
+  "lines": 93,
+  "props": [
+   {
+    "name": "width",
+    "type": "number",
+    "required": false,
+    "default": "230",
+    "description": ""
+   },
+   {
+    "name": "onChange",
+    "type": "(night: boolean) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/sky-switch.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "sleep-dial",
+  "section": "laboratory",
+  "file": "laboratory/sleep-dial.tsx",
+  "name": "SleepDial",
+  "title": "Sleep Dial",
+  "category": "Controls",
+  "description": "Drag either end of the arc, or the arc itself, to set when the night starts and stops.",
+  "tags": [
+   "gesture",
+   "dial",
+   "time"
+  ],
+  "keep": "turning by the change in angle, so nothing jumps when you grab it off center",
+  "lines": 159,
+  "props": [
+   {
+    "name": "value",
+    "type": "[number, number]",
+    "required": false,
+    "default": "[1380, 420]",
+    "description": "Start and end in minutes after midnight."
+   },
+   {
+    "name": "step",
+    "type": "number",
+    "required": false,
+    "default": "5",
+    "description": "Minutes per step."
+   },
+   {
+    "name": "onChange",
+    "type": "(value: [number, number]) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/sleep-dial.tsx",
+   "components/icon.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "slide-to-unlock",
   "section": "laboratory",
   "file": "laboratory/slide-to-unlock.tsx",
@@ -7374,6 +8320,60 @@
   "props": [],
   "files": [
    "laboratory/soft-solids.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "sound-ring",
+  "section": "laboratory",
+  "file": "laboratory/sound-ring.tsx",
+  "name": "SoundRing",
+  "title": "Sound Ring",
+  "category": "Drawing",
+  "description": "A ring of bars that dances to a made-up beat. Hold it to turn the volume up. Pass real levels when you have them.",
+  "tags": [
+   "skia",
+   "music",
+   "touch"
+  ],
+  "keep": "the low notes at the bottom and the same bars mirrored on both sides",
+  "lines": 74,
+  "props": [
+   {
+    "name": "levels",
+    "type": "SharedValue<number[]>",
+    "required": false,
+    "default": null,
+    "description": "Levels from 0 to 1, lowest note first. Leave it out for a made-up beat."
+   },
+   {
+    "name": "bars",
+    "type": "number",
+    "required": false,
+    "default": "40",
+    "description": "Bars on each side."
+   }
+  ],
+  "files": [
+   "laboratory/sound-ring.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -7606,6 +8606,60 @@
    "react-native-reanimated",
    "react-native-safe-area-context",
    "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "tunnel",
+  "section": "laboratory",
+  "file": "laboratory/tunnel.tsx",
+  "name": "Tunnel",
+  "title": "Tunnel",
+  "category": "Space",
+  "description": "Flying down a tube of glowing tiles that bends as it goes. Drag to steer.",
+  "tags": [
+   "shader",
+   "3d",
+   "touch"
+  ],
+  "keep": "the depth coming from one over the distance to the middle",
+  "lines": 69,
+  "props": [
+   {
+    "name": "speed",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": ""
+   },
+   {
+    "name": "sides",
+    "type": "number",
+    "required": false,
+    "default": "18",
+    "description": "Tiles around the tube."
+   }
+  ],
+  "files": [
+   "laboratory/tunnel.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
    "react-native-worklets"
   ]
  },
