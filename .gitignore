@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+*.log
+.DS_Store
+apps/showcase/ios/
+apps/showcase/android/
+*.tsbuildinfo
+expo-env.d.ts
+.env*

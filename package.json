@@ -1,0 +1,25 @@
+{
+  "name": "kinora-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Animated, touch-first components, charts and templates for React Native, built on Skia and Reanimated.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run start --workspace apps/showcase",
+    "web": "npm run web --workspace apps/showcase",
+    "ios": "npm run ios --workspace apps/showcase",
+    "android": "npm run android --workspace apps/showcase",
+    "registry": "node scripts/build-registry.mjs",
+    "typecheck": "tsc --noEmit -p apps/showcase",
+    "test": "node --test scripts/*.test.mjs packages/cli/test/*.test.mjs",
+    "build:web": "npm run registry && npm run export --workspace apps/showcase"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "typescript": "~6.0.3"
+  }
+}

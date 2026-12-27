@@ -1,0 +1,2903 @@
+[
+ {
+  "slug": "area-chart",
+  "section": "charts",
+  "file": "charts/area-chart.tsx",
+  "name": "AreaChart",
+  "title": "Area Chart",
+  "category": "Trends",
+  "description": "A line chart with a gradient that falls to the baseline, for volume over time.",
+  "tags": [
+   "skia",
+   "gesture",
+   "gradient"
+  ],
+  "keep": "the gradient fading to fully transparent at the baseline",
+  "lines": 15,
+  "props": [
+   {
+    "name": "data",
+    "type": "Row[]",
+    "required": true,
+    "default": null,
+    "description": "One object per point on the x axis."
+   },
+   {
+    "name": "x",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Key of the category in each row."
+   },
+   {
+    "name": "series",
+    "type": "Series[]",
+    "required": true,
+    "default": null,
+    "description": "The lines to draw. Tap the legend to hide one."
+   },
+   {
+    "name": "curve",
+    "type": "Curve",
+    "required": false,
+    "default": "'smooth'",
+    "description": "`smooth` never overshoots the data."
+   },
+   {
+    "name": "zero",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Starts the y axis at zero."
+   },
+   {
+    "name": "showGrid",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "showXAxis",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "showYAxis",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "showLegend",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Shown by default when there are two or more series."
+   },
+   {
+    "name": "strokeWidth",
+    "type": "number",
+    "required": false,
+    "default": "2",
+    "description": "Width of each line."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/area-chart.tsx",
+   "charts/core.tsx",
+   "charts/line-chart.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "bar-chart",
+  "section": "charts",
+  "file": "charts/bar-chart.tsx",
+  "name": "BarChart",
+  "title": "Bar Chart",
+  "category": "Comparison",
+  "description": "Horizontal bars for ranked categories with long names. Bars slide out in order and each value rides at its tip.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "keep": "the value label moving with the tip of its bar, and one color for one series",
+  "lines": 106,
+  "props": [
+   {
+    "name": "data",
+    "type": "Slice[]",
+    "required": true,
+    "default": null,
+    "description": "One bar per entry. Sort them yourself, largest first reads best."
+   },
+   {
+    "name": "rowHeight",
+    "type": "number",
+    "required": false,
+    "default": "44",
+    "description": "Height of one row, label included."
+   },
+   {
+    "name": "barHeight",
+    "type": "number",
+    "required": false,
+    "default": "12",
+    "description": "Thickness of each bar."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Value of a full-width bar. Defaults to the largest value."
+   },
+   {
+    "name": "showTrack",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Shows an empty track behind each bar."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/bar-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "bubble-chart",
+  "section": "charts",
+  "file": "charts/bubble-chart.tsx",
+  "name": "BubbleChart",
+  "title": "Bubble Chart",
+  "category": "Relationships",
+  "description": "A scatter chart whose dots carry a third measure in their area. Bubbles inflate with a slight overshoot.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "keep": "area (not radius) scaling with the value, and the surface ring where bubbles overlap",
+  "lines": 20,
+  "props": [
+   {
+    "name": "data",
+    "type": "(ScatterPoint & { size: number })[]",
+    "required": true,
+    "default": null,
+    "description": "Points with a `size`."
+   },
+   {
+    "name": "maxRadius",
+    "type": "number",
+    "required": false,
+    "default": "30",
+    "description": "Radius of the largest bubble."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "groups",
+    "type": "{ label: string; color?: string }[]",
+    "required": false,
+    "default": null,
+    "description": "Names of the color groups. Three at most stay easy to tell apart."
+   },
+   {
+    "name": "xLabel",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Name of the x measure, used under the axis and in the tooltip."
+   },
+   {
+    "name": "yLabel",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Name of the y measure."
+   },
+   {
+    "name": "sizeLabel",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Name of the size measure."
+   },
+   {
+    "name": "fillOpacity",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "Fill opacity. Lower it when marks overlap."
+   }
+  ],
+  "files": [
+   "charts/bubble-chart.tsx",
+   "charts/core.tsx",
+   "charts/scatter-chart.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "candlestick-chart",
+  "section": "charts",
+  "file": "charts/candlestick-chart.tsx",
+  "name": "CandlestickChart",
+  "title": "Candlestick Chart",
+  "category": "Finance",
+  "description": "Open, high, low and close for each period. Candles stretch out of their midpoint, drag to read one, pinch to zoom.",
+  "tags": [
+   "skia",
+   "gesture",
+   "pinch"
+  ],
+  "keep": "hollow bodies for rising candles so direction never depends on color alone",
+  "lines": 151,
+  "props": [
+   {
+    "name": "data",
+    "type": "Candle[]",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "visible",
+    "type": "number",
+    "required": false,
+    "default": "28",
+    "description": "How many candles fit on screen at first. Pinch changes it."
+   },
+   {
+    "name": "upColor",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Color of rising candles. Defaults to the theme's `good`."
+   },
+   {
+    "name": "downColor",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Color of falling candles. Defaults to the theme's `critical`."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/candlestick-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "chart-container",
+  "section": "charts",
+  "file": "charts/chart-container.tsx",
+  "name": "ChartContainer",
+  "title": "Chart Container",
+  "category": "Layout",
+  "description": "A card for any chart: title, figure, change, and a switch that shows the same data as a table.",
+  "tags": [
+   "layout",
+   "accessibility"
+  ],
+  "keep": "the table view, which gives screen reader users every value",
+  "lines": 71,
+  "props": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Headline figure, already formatted."
+   },
+   {
+    "name": "delta",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Change against the last period, in percent."
+   },
+   {
+    "name": "table",
+    "type": "(string | number)[][]",
+    "required": false,
+    "default": null,
+    "description": "Rows for the table view. The first row is the header."
+   },
+   {
+    "name": "footer",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/chart-container.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "column-chart",
+  "section": "charts",
+  "file": "charts/column-chart.tsx",
+  "name": "ColumnChart",
+  "title": "Column Chart",
+  "category": "Comparison",
+  "description": "Vertical columns, one series or several side by side. Columns spring up in sequence and the one you touch comes forward.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "keep": "the 24pt cap on column width, the rounded top with a square foot, and the stagger",
+  "lines": 135,
+  "props": [
+   {
+    "name": "data",
+    "type": "Row[]",
+    "required": true,
+    "default": null,
+    "description": "One object per category."
+   },
+   {
+    "name": "x",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Key of the category in each row."
+   },
+   {
+    "name": "series",
+    "type": "Series[]",
+    "required": true,
+    "default": null,
+    "description": "One series, or a few to compare side by side."
+   },
+   {
+    "name": "maxBarWidth",
+    "type": "number",
+    "required": false,
+    "default": "24",
+    "description": "Widest a column may get."
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "default": "4",
+    "description": "Corner radius at the top of each column."
+   },
+   {
+    "name": "showGrid",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "showYAxis",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/column-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "columns-3d-chart",
+  "section": "charts",
+  "file": "charts/columns-3d-chart.tsx",
+  "name": "Columns3dChart",
+  "title": "3D Columns Chart",
+  "category": "3D",
+  "description": "A field of extruded columns you can spin. Drag to orbit, tap a column to read it, let go and it keeps some momentum.",
+  "tags": [
+   "skia",
+   "3d",
+   "gesture"
+  ],
+  "keep": "the painter's sort (far columns first), the three shades per column, and the clamp on tilt",
+  "lines": 223,
+  "props": [
+   {
+    "name": "data",
+    "type": "number[][]",
+    "required": true,
+    "default": null,
+    "description": "Values by row (front to back), then column (left to right)."
+   },
+   {
+    "name": "rows",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Names of the rows."
+   },
+   {
+    "name": "columns",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Names of the columns."
+   },
+   {
+    "name": "rotation",
+    "type": "number",
+    "required": false,
+    "default": "35",
+    "description": "Starting angle in degrees."
+   },
+   {
+    "name": "tilt",
+    "type": "number",
+    "required": false,
+    "default": "32",
+    "description": "Starting tilt in degrees, 10 to 80."
+   },
+   {
+    "name": "fill",
+    "type": "number",
+    "required": false,
+    "default": "0.68",
+    "description": "Column width as a share of its cell."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/columns-3d-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "doughnut-chart",
+  "section": "charts",
+  "file": "charts/doughnut-chart.tsx",
+  "name": "DoughnutChart",
+  "title": "Doughnut Chart",
+  "category": "Parts of a whole",
+  "description": "A ring of parts with the total in the middle. The number in the hole follows the slice you touch.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "keep": "the center readout switching between the total and the touched slice",
+  "lines": 47,
+  "props": [
+   {
+    "name": "data",
+    "type": "Slice[]",
+    "required": true,
+    "default": null,
+    "description": "Slices, drawn clockwise from the top. Six or fewer reads best."
+   },
+   {
+    "name": "thickness",
+    "type": "number",
+    "required": false,
+    "default": "0.3",
+    "description": "Ring thickness as a share of the radius."
+   },
+   {
+    "name": "totalLabel",
+    "type": "string",
+    "required": false,
+    "default": "'Total'",
+    "description": "Label under the total."
+   },
+   {
+    "name": "center",
+    "type": "(active: Slice | undefined, total: number) => ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Replaces the default readout in the hole."
+   },
+   {
+    "name": "showLegend",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "corner",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "Corner radius of each slice."
+   }
+  ],
+  "files": [
+   "charts/doughnut-chart.tsx",
+   "charts/core.tsx",
+   "charts/pie-chart.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "gauge-chart",
+  "section": "charts",
+  "file": "charts/gauge-chart.tsx",
+  "name": "GaugeChart",
+  "title": "Gauge Chart",
+  "category": "Progress",
+  "description": "One value on a dial. The needle swings past its mark and settles, and dragging the dial sets the value.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "keep": "the needle's overshoot, and ticks that light up as it passes",
+  "lines": 101,
+  "props": [
+   {
+    "name": "value",
+    "type": "number",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "min",
+    "type": "number",
+    "required": false,
+    "default": "0",
+    "description": ""
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "default": "100",
+    "description": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Caption under the value."
+   },
+   {
+    "name": "onChange",
+    "type": "(value: number) => void",
+    "required": false,
+    "default": null,
+    "description": "Makes the dial draggable and reports the new value."
+   },
+   {
+    "name": "ticks",
+    "type": "number",
+    "required": false,
+    "default": "41",
+    "description": "Number of tick marks."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/gauge-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "heatmap-chart",
+  "section": "charts",
+  "file": "charts/heatmap-chart.tsx",
+  "name": "HeatmapChart",
+  "title": "Heatmap Chart",
+  "category": "Patterns",
+  "description": "A grid where color carries the value. Cells ripple in from one corner, and dragging across them reads each one.",
+  "tags": [
+   "skia",
+   "gesture",
+   "stagger"
+  ],
+  "keep": "one hue from light to dark, and the diagonal ripple",
+  "lines": 129,
+  "props": [
+   {
+    "name": "data",
+    "type": "number[][]",
+    "required": true,
+    "default": null,
+    "description": "Values by row, then column."
+   },
+   {
+    "name": "rows",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Names of the rows, shown on the left."
+   },
+   {
+    "name": "columns",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Names of the columns, shown underneath."
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "Space between cells."
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "default": "4",
+    "description": "Corner radius of each cell."
+   },
+   {
+    "name": "maxCell",
+    "type": "number",
+    "required": false,
+    "default": "34",
+    "description": "Tallest a cell may get. Cells are square until then."
+   },
+   {
+    "name": "showScale",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Shows the light to dark key."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/heatmap-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "line-chart",
+  "section": "charts",
+  "file": "charts/line-chart.tsx",
+  "name": "LineChart",
+  "title": "Line Chart",
+  "category": "Trends",
+  "description": "Trends over time. The line draws itself in, a marker rides the curve under your finger, and changed data morphs into place.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "keep": "the monotone curve maths, the clip that dims the line after the finger, and the 2px stroke",
+  "lines": 178,
+  "props": [
+   {
+    "name": "data",
+    "type": "Row[]",
+    "required": true,
+    "default": null,
+    "description": "One object per point on the x axis."
+   },
+   {
+    "name": "x",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Key of the category in each row."
+   },
+   {
+    "name": "series",
+    "type": "Series[]",
+    "required": true,
+    "default": null,
+    "description": "The lines to draw. Tap the legend to hide one."
+   },
+   {
+    "name": "curve",
+    "type": "Curve",
+    "required": false,
+    "default": "'smooth'",
+    "description": "`smooth` never overshoots the data."
+   },
+   {
+    "name": "fill",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Fades a gradient from each line down to the baseline."
+   },
+   {
+    "name": "zero",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Starts the y axis at zero."
+   },
+   {
+    "name": "showGrid",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "showXAxis",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "showYAxis",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "showLegend",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Shown by default when there are two or more series."
+   },
+   {
+    "name": "strokeWidth",
+    "type": "number",
+    "required": false,
+    "default": "2",
+    "description": "Width of each line."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/line-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "pie-chart",
+  "section": "charts",
+  "file": "charts/pie-chart.tsx",
+  "name": "PieChart",
+  "title": "Pie Chart",
+  "category": "Parts of a whole",
+  "description": "Slices fan open clockwise. Touch one and it lifts out of the circle while the others step back.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "keep": "the 2px gap between slices, and hit testing by angle so thin slices are easy to touch",
+  "lines": 120,
+  "props": [
+   {
+    "name": "data",
+    "type": "Slice[]",
+    "required": true,
+    "default": null,
+    "description": "Slices, drawn clockwise from the top. Six or fewer reads best."
+   },
+   {
+    "name": "hole",
+    "type": "number",
+    "required": false,
+    "default": "0",
+    "description": "Hole size as a share of the radius, 0 to 0.95."
+   },
+   {
+    "name": "corner",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "Corner radius of each slice."
+   },
+   {
+    "name": "showLegend",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "showReadout",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Shows the value and share of the touched slice above the chart."
+   },
+   {
+    "name": "center",
+    "type": "(active: Slice | undefined, total: number) => ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Drawn in the hole. Receives the touched slice, if any."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/pie-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "polar-area-chart",
+  "section": "charts",
+  "file": "charts/polar-area-chart.tsx",
+  "name": "PolarAreaChart",
+  "title": "Polar Area Chart",
+  "category": "Parts of a whole",
+  "description": "Equal angles, different reach. Petals bloom from the center one after another.",
+  "tags": [
+   "skia",
+   "gesture",
+   "stagger"
+  ],
+  "keep": "radius growing with the square root of the value, so area stays honest",
+  "lines": 98,
+  "props": [
+   {
+    "name": "data",
+    "type": "Slice[]",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "rings",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "Number of guide rings."
+   },
+   {
+    "name": "showLegend",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/polar-area-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "progress-ring-chart",
+  "section": "charts",
+  "file": "charts/progress-ring-chart.tsx",
+  "name": "ProgressRingChart",
+  "title": "Progress Ring Chart",
+  "category": "Progress",
+  "description": "Concentric rings that wind up to their goals. A ring past 100% laps itself with a shadow under its tip.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "keep": "the round caps, the lighter track of the same hue, and the overlap shadow past 100%",
+  "lines": 110,
+  "props": [
+   {
+    "name": "data",
+    "type": "Ring[]",
+    "required": true,
+    "default": null,
+    "description": "Rings, from the outside in."
+   },
+   {
+    "name": "thickness",
+    "type": "number",
+    "required": false,
+    "default": "18",
+    "description": "Thickness of each ring."
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "required": false,
+    "default": "4",
+    "description": "Space between rings."
+   },
+   {
+    "name": "showLegend",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/progress-ring-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "radar-chart",
+  "section": "charts",
+  "file": "charts/radar-chart.tsx",
+  "name": "RadarChart",
+  "title": "Radar Chart",
+  "category": "Comparison",
+  "description": "Several measures on spokes. Shapes stretch out from the center, and dragging around the web reads one spoke at a time.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "keep": "one shared scale for every spoke, and selection by angle",
+  "lines": 153,
+  "props": [
+   {
+    "name": "data",
+    "type": "Row[]",
+    "required": true,
+    "default": null,
+    "description": "One row per spoke. Five to eight spokes read best."
+   },
+   {
+    "name": "x",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Key of the spoke's name in each row."
+   },
+   {
+    "name": "series",
+    "type": "Series[]",
+    "required": true,
+    "default": null,
+    "description": "Shapes to draw. Keep it to three."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Value at the rim. Defaults to a round number above the largest value."
+   },
+   {
+    "name": "grid",
+    "type": "'polygon' | 'circle'",
+    "required": false,
+    "default": "'polygon'",
+    "description": "Straight web lines, or circles."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/radar-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "radial-bar-chart",
+  "section": "charts",
+  "file": "charts/radial-bar-chart.tsx",
+  "name": "RadialBarChart",
+  "title": "Radial Bar Chart",
+  "category": "Comparison",
+  "description": "Bars bent around a circle on one shared scale, with names at the starting line.",
+  "tags": [
+   "skia",
+   "gesture",
+   "stagger"
+  ],
+  "keep": "the 270 degree span, so names have the open quarter to themselves",
+  "lines": 92,
+  "props": [
+   {
+    "name": "data",
+    "type": "Slice[]",
+    "required": true,
+    "default": null,
+    "description": "Bars, from the outside in."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Value of a full 270 degree bar. Defaults to the largest value."
+   },
+   {
+    "name": "colorful",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Gives every bar its own color. Off, they share the first one."
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "required": false,
+    "default": "5",
+    "description": "Space between bars."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/radial-bar-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "scatter-chart",
+  "section": "charts",
+  "file": "charts/scatter-chart.tsx",
+  "name": "ScatterChart",
+  "title": "Scatter Chart",
+  "category": "Relationships",
+  "description": "Two measures against each other. Dots pop in from left to right, and your finger snaps to the nearest one.",
+  "tags": [
+   "skia",
+   "gesture",
+   "nearest-point"
+  ],
+  "keep": "nearest-point selection instead of exact hits, and at most three color groups",
+  "lines": 168,
+  "props": [
+   {
+    "name": "data",
+    "type": "ScatterPoint[]",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "groups",
+    "type": "{ label: string; color?: string }[]",
+    "required": false,
+    "default": null,
+    "description": "Names of the color groups. Three at most stay easy to tell apart."
+   },
+   {
+    "name": "xLabel",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Name of the x measure, used under the axis and in the tooltip."
+   },
+   {
+    "name": "yLabel",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Name of the y measure."
+   },
+   {
+    "name": "sizeLabel",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Name of the size measure."
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "default": "5",
+    "description": "Dot radius, or the largest bubble's radius when points have a `size`."
+   },
+   {
+    "name": "fillOpacity",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "Fill opacity. Lower it when marks overlap."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/scatter-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "sparkline",
+  "section": "charts",
+  "file": "charts/sparkline.tsx",
+  "name": "Sparkline",
+  "title": "Sparkline",
+  "category": "Trends",
+  "description": "A word-sized trend. No axes, one accent dot, and a drag that reads values in place.",
+  "tags": [
+   "skia",
+   "gesture"
+  ],
+  "keep": "the missing axes, and the single dot on the latest value",
+  "lines": 54,
+  "props": [
+   {
+    "name": "data",
+    "type": "number[]",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "strokeWidth",
+    "type": "number",
+    "required": false,
+    "default": "2",
+    "description": ""
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/sparkline.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "stacked-area-chart",
+  "section": "charts",
+  "file": "charts/stacked-area-chart.tsx",
+  "name": "StackedAreaChart",
+  "title": "Stacked Area Chart",
+  "category": "Trends",
+  "description": "Parts that add up to a total over time. Layers rise from the baseline one after another, and hiding one lets the rest settle.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "keep": "the 2px surface-colored gap between layers, and the stacking order",
+  "lines": 129,
+  "props": [
+   {
+    "name": "data",
+    "type": "Row[]",
+    "required": true,
+    "default": null,
+    "description": "One object per point on the x axis."
+   },
+   {
+    "name": "x",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Key of the category in each row."
+   },
+   {
+    "name": "series",
+    "type": "Series[]",
+    "required": true,
+    "default": null,
+    "description": "Layers, from the bottom up."
+   },
+   {
+    "name": "percent",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Shows each layer as a share of the total."
+   },
+   {
+    "name": "curve",
+    "type": "Curve",
+    "required": false,
+    "default": "'smooth'",
+    "description": ""
+   },
+   {
+    "name": "showGrid",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": ""
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/stacked-area-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "stacked-bar-chart",
+  "section": "charts",
+  "file": "charts/stacked-bar-chart.tsx",
+  "name": "StackedBarChart",
+  "title": "Stacked Bar Chart",
+  "category": "Comparison",
+  "description": "Columns or bars split into parts. Segments grow from the baseline in turn, and hiding a series lets the stack close up.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "keep": "the 2px gap between segments, and only the outer end being rounded",
+  "lines": 161,
+  "props": [
+   {
+    "name": "data",
+    "type": "Row[]",
+    "required": true,
+    "default": null,
+    "description": "One object per bar."
+   },
+   {
+    "name": "x",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Key of the category in each row."
+   },
+   {
+    "name": "series",
+    "type": "Series[]",
+    "required": true,
+    "default": null,
+    "description": "Segments, from the baseline outwards."
+   },
+   {
+    "name": "direction",
+    "type": "'vertical' | 'horizontal'",
+    "required": false,
+    "default": "'vertical'",
+    "description": "`vertical` draws columns, `horizontal` draws bars."
+   },
+   {
+    "name": "maxBarWidth",
+    "type": "number",
+    "required": false,
+    "default": "24",
+    "description": "Thickest a bar may get."
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "default": "4",
+    "description": "Corner radius of the outer end."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/stacked-bar-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "surface-3d-chart",
+  "section": "charts",
+  "file": "charts/surface-3d-chart.tsx",
+  "name": "Surface3dChart",
+  "title": "3D Surface Chart",
+  "category": "3D",
+  "description": "A landscape made of your numbers. It rises out of a flat sheet, and one finger orbits it.",
+  "tags": [
+   "skia",
+   "3d",
+   "gesture",
+   "vertices"
+  ],
+  "keep": "the vertex mesh colored by height, and drawing quads from back to front",
+  "lines": 158,
+  "props": [
+   {
+    "name": "data",
+    "type": "number[][]",
+    "required": true,
+    "default": null,
+    "description": "Heights by row, then column. 16 by 16 to 32 by 32 looks best."
+   },
+   {
+    "name": "rotation",
+    "type": "number",
+    "required": false,
+    "default": "40",
+    "description": "Starting angle in degrees."
+   },
+   {
+    "name": "tilt",
+    "type": "number",
+    "required": false,
+    "default": "38",
+    "description": "Starting tilt in degrees, 12 to 80."
+   },
+   {
+    "name": "wireframe",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Draws the mesh lines."
+   },
+   {
+    "name": "relief",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "Height of the relief, 0 to 2."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/surface-3d-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "treemap-chart",
+  "section": "charts",
+  "file": "charts/treemap-chart.tsx",
+  "name": "TreemapChart",
+  "title": "Treemap Chart",
+  "category": "Parts of a whole",
+  "description": "Tiles sized by value and packed to stay close to square. Tap a tile and it takes the stage while the rest repack around it.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "keep": "the squarified layout, the 2px gap, and labels that only show when they fit",
+  "lines": 154,
+  "props": [
+   {
+    "name": "data",
+    "type": "Slice[]",
+    "required": true,
+    "default": null,
+    "description": "Tiles. Up to eight get their own color."
+   },
+   {
+    "name": "focusable",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Lets a tap enlarge one tile."
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "default": "6",
+    "description": "Corner radius of each tile."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "240",
+    "description": "Height in points, axis labels included."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Plays the entrance, and morphs marks when the data changes."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "900",
+    "description": "Length of the entrance in milliseconds."
+   },
+   {
+    "name": "interactive",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turns touch, drag and hover on."
+   },
+   {
+    "name": "formatValue",
+    "type": "(value: number) => string",
+    "required": false,
+    "default": null,
+    "description": "Formats values on axes, labels and tooltips."
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(index: number | null) => void",
+    "required": false,
+    "default": null,
+    "description": "Called with the index under the finger, and with `null` when it leaves."
+   },
+   {
+    "name": "colors",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Series colors, in order. Defaults to the theme's `chart-1` to `chart-8`."
+   },
+   {
+    "name": "style",
+    "type": "StyleProp<ViewStyle>",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "charts/treemap-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ }
+]

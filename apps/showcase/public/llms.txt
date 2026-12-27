@@ -1,0 +1,28 @@
+# Kinora
+
+> Animated, touch-first components, charts and templates for React Native, built on Skia and Reanimated. You own the code: `npx kinora add <slug>` copies it in.
+
+## Charts
+
+- [Area Chart](/r/area-chart.json): A line chart with a gradient that falls to the baseline, for volume over time.
+- [Bar Chart](/r/bar-chart.json): Horizontal bars for ranked categories with long names. Bars slide out in order and each value rides at its tip.
+- [Bubble Chart](/r/bubble-chart.json): A scatter chart whose dots carry a third measure in their area. Bubbles inflate with a slight overshoot.
+- [Candlestick Chart](/r/candlestick-chart.json): Open, high, low and close for each period. Candles stretch out of their midpoint, drag to read one, pinch to zoom.
+- [Chart Container](/r/chart-container.json): A card for any chart: title, figure, change, and a switch that shows the same data as a table.
+- [Column Chart](/r/column-chart.json): Vertical columns, one series or several side by side. Columns spring up in sequence and the one you touch comes forward.
+- [3D Columns Chart](/r/columns-3d-chart.json): A field of extruded columns you can spin. Drag to orbit, tap a column to read it, let go and it keeps some momentum.
+- [Doughnut Chart](/r/doughnut-chart.json): A ring of parts with the total in the middle. The number in the hole follows the slice you touch.
+- [Gauge Chart](/r/gauge-chart.json): One value on a dial. The needle swings past its mark and settles, and dragging the dial sets the value.
+- [Heatmap Chart](/r/heatmap-chart.json): A grid where color carries the value. Cells ripple in from one corner, and dragging across them reads each one.
+- [Line Chart](/r/line-chart.json): Trends over time. The line draws itself in, a marker rides the curve under your finger, and changed data morphs into place.
+- [Pie Chart](/r/pie-chart.json): Slices fan open clockwise. Touch one and it lifts out of the circle while the others step back.
+- [Polar Area Chart](/r/polar-area-chart.json): Equal angles, different reach. Petals bloom from the center one after another.
+- [Progress Ring Chart](/r/progress-ring-chart.json): Concentric rings that wind up to their goals. A ring past 100% laps itself with a shadow under its tip.
+- [Radar Chart](/r/radar-chart.json): Several measures on spokes. Shapes stretch out from the center, and dragging around the web reads one spoke at a time.
+- [Radial Bar Chart](/r/radial-bar-chart.json): Bars bent around a circle on one shared scale, with names at the starting line.
+- [Scatter Chart](/r/scatter-chart.json): Two measures against each other. Dots pop in from left to right, and your finger snaps to the nearest one.
+- [Sparkline](/r/sparkline.json): A word-sized trend. No axes, one accent dot, and a drag that reads values in place.
+- [Stacked Area Chart](/r/stacked-area-chart.json): Parts that add up to a total over time. Layers rise from the baseline one after another, and hiding one lets the rest settle.
+- [Stacked Bar Chart](/r/stacked-bar-chart.json): Columns or bars split into parts. Segments grow from the baseline in turn, and hiding a series lets the stack close up.
+- [3D Surface Chart](/r/surface-3d-chart.json): A landscape made of your numbers. It rises out of a flat sheet, and one finger orbits it.
+- [Treemap Chart](/r/treemap-chart.json): Tiles sized by value and packed to stay close to square. Tap a tile and it takes the stage while the rest repack around it.

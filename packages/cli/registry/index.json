@@ -1,0 +1,814 @@
+[
+ {
+  "slug": "area-chart",
+  "section": "charts",
+  "file": "charts/area-chart.tsx",
+  "name": "AreaChart",
+  "title": "Area Chart",
+  "category": "Trends",
+  "description": "A line chart with a gradient that falls to the baseline, for volume over time.",
+  "tags": [
+   "skia",
+   "gesture",
+   "gradient"
+  ],
+  "lines": 15,
+  "files": [
+   "charts/area-chart.tsx",
+   "charts/core.tsx",
+   "charts/line-chart.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "bar-chart",
+  "section": "charts",
+  "file": "charts/bar-chart.tsx",
+  "name": "BarChart",
+  "title": "Bar Chart",
+  "category": "Comparison",
+  "description": "Horizontal bars for ranked categories with long names. Bars slide out in order and each value rides at its tip.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "lines": 106,
+  "files": [
+   "charts/bar-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "bubble-chart",
+  "section": "charts",
+  "file": "charts/bubble-chart.tsx",
+  "name": "BubbleChart",
+  "title": "Bubble Chart",
+  "category": "Relationships",
+  "description": "A scatter chart whose dots carry a third measure in their area. Bubbles inflate with a slight overshoot.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "lines": 20,
+  "files": [
+   "charts/bubble-chart.tsx",
+   "charts/core.tsx",
+   "charts/scatter-chart.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "candlestick-chart",
+  "section": "charts",
+  "file": "charts/candlestick-chart.tsx",
+  "name": "CandlestickChart",
+  "title": "Candlestick Chart",
+  "category": "Finance",
+  "description": "Open, high, low and close for each period. Candles stretch out of their midpoint, drag to read one, pinch to zoom.",
+  "tags": [
+   "skia",
+   "gesture",
+   "pinch"
+  ],
+  "lines": 151,
+  "files": [
+   "charts/candlestick-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "chart-container",
+  "section": "charts",
+  "file": "charts/chart-container.tsx",
+  "name": "ChartContainer",
+  "title": "Chart Container",
+  "category": "Layout",
+  "description": "A card for any chart: title, figure, change, and a switch that shows the same data as a table.",
+  "tags": [
+   "layout",
+   "accessibility"
+  ],
+  "lines": 71,
+  "files": [
+   "charts/chart-container.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "column-chart",
+  "section": "charts",
+  "file": "charts/column-chart.tsx",
+  "name": "ColumnChart",
+  "title": "Column Chart",
+  "category": "Comparison",
+  "description": "Vertical columns, one series or several side by side. Columns spring up in sequence and the one you touch comes forward.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "lines": 135,
+  "files": [
+   "charts/column-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "columns-3d-chart",
+  "section": "charts",
+  "file": "charts/columns-3d-chart.tsx",
+  "name": "Columns3dChart",
+  "title": "3D Columns Chart",
+  "category": "3D",
+  "description": "A field of extruded columns you can spin. Drag to orbit, tap a column to read it, let go and it keeps some momentum.",
+  "tags": [
+   "skia",
+   "3d",
+   "gesture"
+  ],
+  "lines": 223,
+  "files": [
+   "charts/columns-3d-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "doughnut-chart",
+  "section": "charts",
+  "file": "charts/doughnut-chart.tsx",
+  "name": "DoughnutChart",
+  "title": "Doughnut Chart",
+  "category": "Parts of a whole",
+  "description": "A ring of parts with the total in the middle. The number in the hole follows the slice you touch.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "lines": 47,
+  "files": [
+   "charts/doughnut-chart.tsx",
+   "charts/core.tsx",
+   "charts/pie-chart.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "gauge-chart",
+  "section": "charts",
+  "file": "charts/gauge-chart.tsx",
+  "name": "GaugeChart",
+  "title": "Gauge Chart",
+  "category": "Progress",
+  "description": "One value on a dial. The needle swings past its mark and settles, and dragging the dial sets the value.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "lines": 101,
+  "files": [
+   "charts/gauge-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "heatmap-chart",
+  "section": "charts",
+  "file": "charts/heatmap-chart.tsx",
+  "name": "HeatmapChart",
+  "title": "Heatmap Chart",
+  "category": "Patterns",
+  "description": "A grid where color carries the value. Cells ripple in from one corner, and dragging across them reads each one.",
+  "tags": [
+   "skia",
+   "gesture",
+   "stagger"
+  ],
+  "lines": 129,
+  "files": [
+   "charts/heatmap-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "line-chart",
+  "section": "charts",
+  "file": "charts/line-chart.tsx",
+  "name": "LineChart",
+  "title": "Line Chart",
+  "category": "Trends",
+  "description": "Trends over time. The line draws itself in, a marker rides the curve under your finger, and changed data morphs into place.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "lines": 178,
+  "files": [
+   "charts/line-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "pie-chart",
+  "section": "charts",
+  "file": "charts/pie-chart.tsx",
+  "name": "PieChart",
+  "title": "Pie Chart",
+  "category": "Parts of a whole",
+  "description": "Slices fan open clockwise. Touch one and it lifts out of the circle while the others step back.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "lines": 120,
+  "files": [
+   "charts/pie-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "polar-area-chart",
+  "section": "charts",
+  "file": "charts/polar-area-chart.tsx",
+  "name": "PolarAreaChart",
+  "title": "Polar Area Chart",
+  "category": "Parts of a whole",
+  "description": "Equal angles, different reach. Petals bloom from the center one after another.",
+  "tags": [
+   "skia",
+   "gesture",
+   "stagger"
+  ],
+  "lines": 98,
+  "files": [
+   "charts/polar-area-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "progress-ring-chart",
+  "section": "charts",
+  "file": "charts/progress-ring-chart.tsx",
+  "name": "ProgressRingChart",
+  "title": "Progress Ring Chart",
+  "category": "Progress",
+  "description": "Concentric rings that wind up to their goals. A ring past 100% laps itself with a shadow under its tip.",
+  "tags": [
+   "skia",
+   "gesture",
+   "spring"
+  ],
+  "lines": 110,
+  "files": [
+   "charts/progress-ring-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "radar-chart",
+  "section": "charts",
+  "file": "charts/radar-chart.tsx",
+  "name": "RadarChart",
+  "title": "Radar Chart",
+  "category": "Comparison",
+  "description": "Several measures on spokes. Shapes stretch out from the center, and dragging around the web reads one spoke at a time.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "lines": 153,
+  "files": [
+   "charts/radar-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "radial-bar-chart",
+  "section": "charts",
+  "file": "charts/radial-bar-chart.tsx",
+  "name": "RadialBarChart",
+  "title": "Radial Bar Chart",
+  "category": "Comparison",
+  "description": "Bars bent around a circle on one shared scale, with names at the starting line.",
+  "tags": [
+   "skia",
+   "gesture",
+   "stagger"
+  ],
+  "lines": 92,
+  "files": [
+   "charts/radial-bar-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "scatter-chart",
+  "section": "charts",
+  "file": "charts/scatter-chart.tsx",
+  "name": "ScatterChart",
+  "title": "Scatter Chart",
+  "category": "Relationships",
+  "description": "Two measures against each other. Dots pop in from left to right, and your finger snaps to the nearest one.",
+  "tags": [
+   "skia",
+   "gesture",
+   "nearest-point"
+  ],
+  "lines": 168,
+  "files": [
+   "charts/scatter-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "sparkline",
+  "section": "charts",
+  "file": "charts/sparkline.tsx",
+  "name": "Sparkline",
+  "title": "Sparkline",
+  "category": "Trends",
+  "description": "A word-sized trend. No axes, one accent dot, and a drag that reads values in place.",
+  "tags": [
+   "skia",
+   "gesture"
+  ],
+  "lines": 54,
+  "files": [
+   "charts/sparkline.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "stacked-area-chart",
+  "section": "charts",
+  "file": "charts/stacked-area-chart.tsx",
+  "name": "StackedAreaChart",
+  "title": "Stacked Area Chart",
+  "category": "Trends",
+  "description": "Parts that add up to a total over time. Layers rise from the baseline one after another, and hiding one lets the rest settle.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "lines": 129,
+  "files": [
+   "charts/stacked-area-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "stacked-bar-chart",
+  "section": "charts",
+  "file": "charts/stacked-bar-chart.tsx",
+  "name": "StackedBarChart",
+  "title": "Stacked Bar Chart",
+  "category": "Comparison",
+  "description": "Columns or bars split into parts. Segments grow from the baseline in turn, and hiding a series lets the stack close up.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "lines": 161,
+  "files": [
+   "charts/stacked-bar-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "surface-3d-chart",
+  "section": "charts",
+  "file": "charts/surface-3d-chart.tsx",
+  "name": "Surface3dChart",
+  "title": "3D Surface Chart",
+  "category": "3D",
+  "description": "A landscape made of your numbers. It rises out of a flat sheet, and one finger orbits it.",
+  "tags": [
+   "skia",
+   "3d",
+   "gesture",
+   "vertices"
+  ],
+  "lines": 158,
+  "files": [
+   "charts/surface-3d-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "treemap-chart",
+  "section": "charts",
+  "file": "charts/treemap-chart.tsx",
+  "name": "TreemapChart",
+  "title": "Treemap Chart",
+  "category": "Parts of a whole",
+  "description": "Tiles sized by value and packed to stay close to square. Tap a tile and it takes the stage while the rest repack around it.",
+  "tags": [
+   "skia",
+   "gesture",
+   "morph"
+  ],
+  "lines": 154,
+  "files": [
+   "charts/treemap-chart.tsx",
+   "charts/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ }
+]

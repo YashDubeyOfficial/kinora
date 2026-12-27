@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Kinora",
+    "slug": "kinora",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "kinora",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "dev.kinora.showcase" },
+    "android": { "package": "dev.kinora.showcase", "predictiveBackGestureEnabled": false },
+    "web": { "output": "single", "bundler": "metro", "favicon": "./assets/favicon.png" },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": false }
+  }
+}

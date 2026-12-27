@@ -1,0 +1,1 @@
+{ "name": "kinora", "version": "0.1.0", "description": "Add Kinora components to a React Native app.", "license": "MIT", "type": "module", "bin": { "kinora": "bin/kinora.mjs" }, "files": ["bin", "registry"], "engines": { "node": ">=20" } }
