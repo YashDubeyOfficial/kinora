@@ -2082,6 +2082,44 @@
   ]
  },
  {
+  "slug": "action-tray",
+  "section": "laboratory",
+  "file": "laboratory/action-tray.tsx",
+  "name": "ActionTray",
+  "title": "Action Tray",
+  "category": "Interface",
+  "description": "One card that changes size as it moves between steps, instead of stacking sheet on sheet.",
+  "tags": [
+   "sheet",
+   "layout",
+   "flow"
+  ],
+  "lines": 91,
+  "files": [
+   "laboratory/action-tray.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "aurora",
   "section": "laboratory",
   "file": "laboratory/aurora.tsx",
@@ -2096,6 +2134,42 @@
   "lines": 70,
   "files": [
    "laboratory/aurora.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "balance-slider",
+  "section": "laboratory",
+  "file": "laboratory/balance-slider.tsx",
+  "name": "BalanceSlider",
+  "title": "Balance Slider",
+  "category": "Interface",
+  "description": "Split an amount between two people. Each side grows, and its number with it.",
+  "tags": [
+   "gesture",
+   "slider"
+  ],
+  "lines": 91,
+  "files": [
+   "laboratory/balance-slider.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -2155,6 +2229,42 @@
   ]
  },
  {
+  "slug": "clock-picker",
+  "section": "laboratory",
+  "file": "laboratory/clock-picker.tsx",
+  "name": "ClockPicker",
+  "title": "Clock Picker",
+  "category": "Interface",
+  "description": "Drag the hands around the dial. The hour hand knows about the minutes.",
+  "tags": [
+   "gesture",
+   "time",
+   "skia"
+  ],
+  "lines": 100,
+  "files": [
+   "laboratory/clock-picker.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "cloth",
   "section": "laboratory",
   "file": "laboratory/cloth.tsx",
@@ -2171,6 +2281,42 @@
   "files": [
    "laboratory/cloth.tsx",
    "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "dial-knob",
+  "section": "laboratory",
+  "file": "laboratory/dial-knob.tsx",
+  "name": "DialKnob",
+  "title": "Dial Knob",
+  "category": "Interface",
+  "description": "A volume knob with weight. Lights around it follow, and it clicks into each step.",
+  "tags": [
+   "gesture",
+   "input",
+   "skia"
+  ],
+  "lines": 93,
+  "files": [
+   "laboratory/dial-knob.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -2262,6 +2408,42 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "drag-to-sort",
+  "section": "laboratory",
+  "file": "laboratory/drag-to-sort.tsx",
+  "name": "DragToSort",
+  "title": "Drag to Sort",
+  "category": "Interface",
+  "description": "Hold a row, carry it, and the others step out of the way.",
+  "tags": [
+   "gesture",
+   "list",
+   "reorder"
+  ],
+  "lines": 125,
+  "files": [
+   "laboratory/drag-to-sort.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
    "react-native-worklets"
   ]
  },
@@ -2377,6 +2559,40 @@
   ]
  },
  {
+  "slug": "hold-to-confirm",
+  "section": "laboratory",
+  "file": "laboratory/hold-to-confirm.tsx",
+  "name": "HoldToConfirm",
+  "title": "Hold to Confirm",
+  "category": "Interface",
+  "description": "A dangerous button that fills while you hold it and drains when you change your mind.",
+  "tags": [
+   "button",
+   "hold"
+  ],
+  "lines": 72,
+  "files": [
+   "laboratory/hold-to-confirm.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "holo-card",
   "section": "laboratory",
   "file": "laboratory/holo-card.tsx",
@@ -2450,6 +2666,41 @@
   ]
  },
  {
+  "slug": "jelly-tab-bar",
+  "section": "laboratory",
+  "file": "laboratory/jelly-tab-bar.tsx",
+  "name": "JellyTabBar",
+  "title": "Jelly Tab Bar",
+  "category": "Interface",
+  "description": "The marker stretches toward the next tab, then snaps after it.",
+  "tags": [
+   "navigation",
+   "spring"
+  ],
+  "lines": 65,
+  "files": [
+   "laboratory/jelly-tab-bar.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "liquid-lens",
   "section": "laboratory",
   "file": "laboratory/liquid-lens.tsx",
@@ -2483,6 +2734,43 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "loading-button",
+  "section": "laboratory",
+  "file": "laboratory/loading-button.tsx",
+  "name": "LoadingButton",
+  "title": "Loading Button",
+  "category": "Interface",
+  "description": "Shrinks to a ring while it works, then opens again with the answer.",
+  "tags": [
+   "button",
+   "morph",
+   "state"
+  ],
+  "lines": 59,
+  "files": [
+   "laboratory/loading-button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
    "react-native-worklets"
   ]
  },
@@ -2560,6 +2848,194 @@
   ]
  },
  {
+  "slug": "mini-player",
+  "section": "laboratory",
+  "file": "laboratory/mini-player.tsx",
+  "name": "MiniPlayer",
+  "title": "Mini Player",
+  "category": "Interface",
+  "description": "A small player at the bottom that grows into a full screen as you drag it up.",
+  "tags": [
+   "gesture",
+   "layout",
+   "music"
+  ],
+  "lines": 110,
+  "files": [
+   "laboratory/mini-player.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/slider.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "notice-stack",
+  "section": "laboratory",
+  "file": "laboratory/notice-stack.tsx",
+  "name": "NoticeStack",
+  "title": "Notice Stack",
+  "category": "Interface",
+  "description": "Notifications in a pile. Tap to fan them out, swipe one to clear it.",
+  "tags": [
+   "gesture",
+   "list",
+   "stack"
+  ],
+  "lines": 93,
+  "files": [
+   "laboratory/notice-stack.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "paper-fold",
+  "section": "laboratory",
+  "file": "laboratory/paper-fold.tsx",
+  "name": "PaperFold",
+  "title": "Paper Fold",
+  "category": "Space",
+  "description": "A letter folded in three. Drag up to fold it away, down to open it flat.",
+  "tags": [
+   "3d",
+   "gesture"
+  ],
+  "lines": 79,
+  "files": [
+   "laboratory/paper-fold.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "radial-menu",
+  "section": "laboratory",
+  "file": "laboratory/radial-menu.tsx",
+  "name": "RadialMenu",
+  "title": "Radial Menu",
+  "category": "Interface",
+  "description": "Press the button and slide to an action without lifting. A tap opens it and leaves it open.",
+  "tags": [
+   "gesture",
+   "menu"
+  ],
+  "lines": 128,
+  "files": [
+   "laboratory/radial-menu.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "record-button",
+  "section": "laboratory",
+  "file": "laboratory/record-button.tsx",
+  "name": "RecordButton",
+  "title": "Record Button",
+  "category": "Interface",
+  "description": "Starts as a dot, becomes a square, and draws your voice as it goes.",
+  "tags": [
+   "audio",
+   "morph"
+  ],
+  "lines": 91,
+  "files": [
+   "laboratory/record-button.tsx",
+   "components/shared.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "ribbon-knot",
   "section": "laboratory",
   "file": "laboratory/ribbon-knot.tsx",
@@ -2572,7 +3048,7 @@
    "3d",
    "gesture"
   ],
-  "lines": 74,
+  "lines": 81,
   "files": [
    "laboratory/ribbon-knot.tsx",
    "laboratory/kit.tsx",
@@ -2629,6 +3105,41 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "slide-to-unlock",
+  "section": "laboratory",
+  "file": "laboratory/slide-to-unlock.tsx",
+  "name": "SlideToUnlock",
+  "title": "Slide to Unlock",
+  "category": "Interface",
+  "description": "A thumb that has to go the whole way. The label is wiped as it passes, and a short slide springs back.",
+  "tags": [
+   "gesture",
+   "button"
+  ],
+  "lines": 80,
+  "files": [
+   "laboratory/slide-to-unlock.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
    "react-native-worklets"
   ]
  },
@@ -2781,6 +3292,77 @@
   ]
  },
  {
+  "slug": "stretchy-header",
+  "section": "laboratory",
+  "file": "laboratory/stretchy-header.tsx",
+  "name": "StretchyHeader",
+  "title": "Stretchy Header",
+  "category": "Interface",
+  "description": "A cover that stretches when you pull, folds into a bar when you scroll, and shows how far you have read.",
+  "tags": [
+   "scroll",
+   "header"
+  ],
+  "lines": 68,
+  "files": [
+   "laboratory/stretchy-header.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "theme-ripple",
+  "section": "laboratory",
+  "file": "laboratory/theme-ripple.tsx",
+  "name": "ThemeRipple",
+  "title": "Theme Ripple",
+  "category": "Interface",
+  "description": "Tap anywhere and the other theme spreads out from your finger.",
+  "tags": [
+   "theme",
+   "reveal"
+  ],
+  "lines": 93,
+  "files": [
+   "laboratory/theme-ripple.tsx",
+   "components/avatar.tsx",
+   "components/icon.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "water-ripple",
   "section": "laboratory",
   "file": "laboratory/water-ripple.tsx",
@@ -2851,6 +3433,270 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "product-page",
+  "section": "templates",
+  "file": "templates/product-page.tsx",
+  "name": "ProductPage",
+  "title": "Product Page",
+  "category": "Shop",
+  "description": "Swipe the product around, choose a color and size, and the bag counts up.",
+  "tags": [
+   "shop",
+   "carousel",
+   "form"
+  ],
+  "lines": 100,
+  "files": [
+   "templates/product-page.tsx",
+   "components/accordion.tsx",
+   "components/badge.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/rating.tsx",
+   "components/segmented-control.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "components/stepper.tsx",
+   "motion/core.tsx",
+   "motion/coverflow.tsx",
+   "templates/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "sales-dashboard",
+  "section": "templates",
+  "file": "templates/sales-dashboard.tsx",
+  "name": "SalesDashboard",
+  "title": "Sales Dashboard",
+  "category": "Work",
+  "description": "One number to watch, how it moved, where it came from and when people buy.",
+  "tags": [
+   "analytics",
+   "charts"
+  ],
+  "lines": 72,
+  "files": [
+   "templates/sales-dashboard.tsx",
+   "charts/core.tsx",
+   "charts/doughnut-chart.tsx",
+   "charts/heatmap-chart.tsx",
+   "charts/line-chart.tsx",
+   "charts/pie-chart.tsx",
+   "charts/sparkline.tsx",
+   "components/icon.tsx",
+   "components/segmented-control.tsx",
+   "motion/odometer.tsx",
+   "templates/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "sign-up",
+  "section": "templates",
+  "file": "templates/sign-up.tsx",
+  "name": "SignUp",
+  "title": "Sign Up",
+  "category": "Start",
+  "description": "Name, email and password on one page, then a code. It checks as you type and only complains once you are done.",
+  "tags": [
+   "form",
+   "auth",
+   "validation"
+  ],
+  "lines": 103,
+  "files": [
+   "templates/sign-up.tsx",
+   "components/button.tsx",
+   "components/checkbox.tsx",
+   "components/icon.tsx",
+   "components/input.tsx",
+   "components/otp-input.tsx",
+   "components/progress-bar.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "motion/text-reveal.tsx",
+   "templates/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "travel-onboarding",
+  "section": "templates",
+  "file": "templates/travel-onboarding.tsx",
+  "name": "TravelOnboarding",
+  "title": "Travel Onboarding",
+  "category": "Start",
+  "description": "Three pages you can drag, with a landscape that moves at its own pace behind the words.",
+  "tags": [
+   "onboarding",
+   "parallax",
+   "gesture"
+  ],
+  "lines": 89,
+  "files": [
+   "templates/travel-onboarding.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "wallet-home",
+  "section": "templates",
+  "file": "templates/wallet-home.tsx",
+  "name": "WalletHome",
+  "title": "Wallet Home",
+  "category": "Money",
+  "description": "Balance, cards you can tilt, spending by week and the latest payments.",
+  "tags": [
+   "finance",
+   "cards",
+   "chart"
+  ],
+  "lines": 97,
+  "files": [
+   "templates/wallet-home.tsx",
+   "charts/column-chart.tsx",
+   "charts/core.tsx",
+   "components/avatar.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "motion/odometer.tsx",
+   "motion/tilt-card.tsx",
+   "templates/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "weather-today",
+  "section": "templates",
+  "file": "templates/weather-today.tsx",
+  "name": "WeatherToday",
+  "title": "Weather Today",
+  "category": "Life",
+  "description": "Drag through the day. The sky, the sun and the numbers follow the hour.",
+  "tags": [
+   "weather",
+   "gesture",
+   "skia"
+  ],
+  "lines": 109,
+  "files": [
+   "templates/weather-today.tsx",
+   "charts/core.tsx",
+   "motion/odometer.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-worklets"
   ]
  }

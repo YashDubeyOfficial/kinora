@@ -3,6 +3,7 @@ import { charts } from './charts';
 import { components } from './components';
 import { laboratory } from './laboratory';
 import { motion } from './motion';
+import { templates } from './templates';
 import type { Demo, RegistryItem, Section } from './types';
 
 export type { Control, Demo, RegistryItem, Section, Values } from './types';
@@ -19,7 +20,7 @@ export interface CatalogItem extends RegistryItem {
   demo: Demo;
 }
 
-const demos: Demo[] = [...charts, ...components, ...motion, ...laboratory];
+const demos: Demo[] = [...charts, ...components, ...motion, ...laboratory, ...templates];
 const bySlug = new Map((registry as RegistryItem[]).map((r) => [r.slug, r]));
 
 /** Every item that has both source and a preview, in display order. */

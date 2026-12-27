@@ -46,24 +46,29 @@ export function RibbonKnot({ p = 2, q = 3, thickness = 34 }: RibbonKnotProps) {
       }
       const order = Array.from({ length: steps }, (_, i) => i).sort((a, b) => points[b][2] - points[a][2]);
       paint.setStyle(1);
+      paint.setStrokeCap(1);
+      paint.setStrokeJoin(1);
+      // Neighbours are redrawn on top of each edge, or every cap would leave a ring.
+      const run = (from: number, to: number, dx: number, dy: number) => {
+        const path = Skia.PathBuilder.Make();
+        for (let k = from; k <= to; k++) {
+          const [x, y] = points[(k + steps) % steps];
+          k === from ? path.moveTo(x + dx, y + dy) : path.lineTo(x + dx, y + dy);
+        }
+        return path.build();
+      };
       for (const i of order) {
-        const [x1, y1, z] = points[i];
-        const [nx, ny] = points[i + 1];
-        // Reach a little into the next piece so no seam shows.
-        const x2 = nx + (nx - x1) * 0.35;
-        const y2 = ny + (ny - y1) * 0.35;
-        const zoom = 7 / (7 + z);
+        const w = (thickness * 7) / (7 + points[i][2]);
         const shade = shades[Math.floor((i / steps) * 24) % 24];
-        const w = thickness * zoom;
         paint.setStrokeWidth(w);
         paint.setColor(shade.dark);
-        canvas.drawLine(x1, y1, x2, y2, paint);
+        canvas.drawPath(run(i, i + 1, 0, 0), paint);
         paint.setStrokeWidth(w * 0.78);
         paint.setColor(shade.body);
-        canvas.drawLine(x1 - w * 0.05, y1 - w * 0.07, x2 - w * 0.05, y2 - w * 0.07, paint);
-        paint.setStrokeWidth(w * 0.16);
+        canvas.drawPath(run(i - 4, i + 5, -w * 0.05, -w * 0.07), paint);
+        paint.setStrokeWidth(w * 0.14);
         paint.setColor(shade.light);
-        canvas.drawLine(x1 - w * 0.16, y1 - w * 0.2, x2 - w * 0.16, y2 - w * 0.2, paint);
+        canvas.drawPath(run(i - 4, i + 5, -w * 0.17, -w * 0.2), paint);
       }
     });
   });

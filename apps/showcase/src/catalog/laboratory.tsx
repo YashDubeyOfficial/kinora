@@ -20,6 +20,22 @@ import { MagnetGrid } from '@kinora/ui/laboratory/magnet-grid';
 import { Cloth } from '@kinora/ui/laboratory/cloth';
 import { BallPit } from '@kinora/ui/laboratory/ball-pit';
 import { SnakeGame } from '@kinora/ui/laboratory/snake-game';
+import { PaperFold } from '@kinora/ui/laboratory/paper-fold';
+import { ActionTray } from '@kinora/ui/laboratory/action-tray';
+import { ThemeRipple } from '@kinora/ui/laboratory/theme-ripple';
+import { MiniPlayer } from '@kinora/ui/laboratory/mini-player';
+import { DragToSort } from '@kinora/ui/laboratory/drag-to-sort';
+import { NoticeStack } from '@kinora/ui/laboratory/notice-stack';
+import { RadialMenu } from '@kinora/ui/laboratory/radial-menu';
+import { JellyTabBar } from '@kinora/ui/laboratory/jelly-tab-bar';
+import { BalanceSlider } from '@kinora/ui/laboratory/balance-slider';
+import { SlideToUnlock } from '@kinora/ui/laboratory/slide-to-unlock';
+import { HoldToConfirm } from '@kinora/ui/laboratory/hold-to-confirm';
+import { LoadingButton } from '@kinora/ui/laboratory/loading-button';
+import { RecordButton } from '@kinora/ui/laboratory/record-button';
+import { ClockPicker } from '@kinora/ui/laboratory/clock-picker';
+import { DialKnob } from '@kinora/ui/laboratory/dial-knob';
+import { StretchyHeader } from '@kinora/ui/laboratory/stretchy-header';
 import type { Control, Demo } from './types';
 
 const range = (name: string, min: number, max: number, value: number, step = 1): Control => ({ type: 'number', name, min, max, step, value });
@@ -59,4 +75,20 @@ export const laboratory: Demo[] = [
   lab('cloth', Cloth, { controls: [range('gravity', 0, 3, 1, 0.1), range('wind', 0, 3, 0.5, 0.1)] }),
   lab('ball-pit', BallPit, { controls: [range('bounce', 0, 0.95, 0.5, 0.05)] }),
   lab('snake-game', SnakeGame, { controls: [range('speed', 2, 14, 6)] }),
+  lab('paper-fold', PaperFold, { controls: [range('panels', 2, 5, 3)] }),
+  lab('action-tray', ActionTray),
+  lab('theme-ripple', ThemeRipple, { controls: [range('duration', 200, 3000, 750, 50)] }),
+  lab('mini-player', MiniPlayer),
+  lab('drag-to-sort', DragToSort),
+  lab('notice-stack', NoticeStack),
+  lab('radial-menu', RadialMenu),
+  lab('jelly-tab-bar', JellyTabBar),
+  lab('balance-slider', BalanceSlider, { controls: [range('total', 20, 900, 120, 10)] }),
+  lab('slide-to-unlock', SlideToUnlock),
+  lab('hold-to-confirm', HoldToConfirm, { controls: [range('duration', 300, 4000, 1200, 100)] }),
+  lab('loading-button', LoadingButton),
+  lab('record-button', RecordButton),
+  lab('clock-picker', ClockPicker, { controls: [range('step', 1, 30, 5)] }),
+  lab('dial-knob', DialKnob),
+  lab('stretchy-header', StretchyHeader, { ink: 'light' }),
 ];

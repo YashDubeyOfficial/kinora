@@ -75,7 +75,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
         </XStack>
         <Paragraph fontSize="5" maxW={620}>{item.description}</Paragraph>
         <XStack gap="1.5" flexWrap="wrap" mt="1">
-          <Chip accent>Expo SDK 54 or newer</Chip>
+          <Chip accent>Made with Expo SDK 58</Chip>
           {item.tags.map((t) => <Chip key={t}>{t}</Chip>)}
         </XStack>
       </YStack>

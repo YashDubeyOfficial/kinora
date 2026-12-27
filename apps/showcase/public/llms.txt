@@ -73,24 +73,49 @@
 
 ## Laboratory
 
+- [Action Tray](/r/action-tray.json): One card that changes size as it moves between steps, instead of stacking sheet on sheet.
 - [Aurora](/r/aurora.json): Curtains of light over a dark horizon. Your finger pulls the glow along.
+- [Balance Slider](/r/balance-slider.json): Split an amount between two people. Each side grows, and its number with it.
 - [Ball Pit](/r/ball-pit.json): Balls that pile up, push each other and scatter from your finger. Tap to drop one more.
+- [Clock Picker](/r/clock-picker.json): Drag the hands around the dial. The hour hand knows about the minutes.
 - [Cloth](/r/cloth.json): A flag pinned along the top. Grab it anywhere, pull hard, let it swing.
+- [Dial Knob](/r/dial-knob.json): A volume knob with weight. Lights around it follow, and it clicks into each step.
 - [Dot Sphere](/r/dot-sphere.json): Points spread evenly over a ball with the golden angle. Spin it, or tap to send a wave across.
 - [Double Helix](/r/double-helix.json): Two strands winding round each other. Drag sideways to wind it, up to stretch it.
+- [Drag to Sort](/r/drag-to-sort.json): Hold a row, carry it, and the others step out of the way.
 - [Fourier Sketch](/r/fourier-sketch.json): Draw one line. A chain of spinning circles works out how to draw it back.
 - [Fractal Glass](/r/fractal-glass.json): Soft color behind ribbed glass. Move your finger and the color follows it through the ribs.
 - [Halftone](/r/halftone.json): A print screen made of living dots. Press to push a bulge through it.
+- [Hold to Confirm](/r/hold-to-confirm.json): A dangerous button that fills while you hold it and drains when you change your mind.
 - [Holo Card](/r/holo-card.json): A foil trading card. Tilt it and the rainbow, the sparkle and the light all move differently.
 - [Ink Marble](/r/ink-marble.json): Ink drifting through water, folded by its own noise. Drag to stir it.
+- [Jelly Tab Bar](/r/jelly-tab-bar.json): The marker stretches toward the next tab, then snaps after it.
 - [Liquid Lens](/r/liquid-lens.json): A drop of glass over a page. It magnifies, splits color at the rim and stretches with the speed of your finger.
+- [Loading Button](/r/loading-button.json): Shrinks to a ring while it works, then opens again with the answer.
 - [Magnet Grid](/r/magnet-grid.json): A field of needles that all turn to look at your finger.
 - [Metaballs](/r/metaballs.json): Drops that melt together when they get close. One of them is yours to drag.
+- [Mini Player](/r/mini-player.json): A small player at the bottom that grows into a full screen as you drag it up.
+- [Notice Stack](/r/notice-stack.json): Notifications in a pile. Tap to fan them out, swipe one to clear it.
+- [Paper Fold](/r/paper-fold.json): A letter folded in three. Drag up to fold it away, down to open it flat.
+- [Radial Menu](/r/radial-menu.json): Press the button and slide to an action without lifting. A tap opens it and leaves it open.
+- [Record Button](/r/record-button.json): Starts as a dot, becomes a square, and draws your voice as it goes.
 - [Ribbon Knot](/r/ribbon-knot.json): A tube tied through itself, drawn as short strokes from back to front.
 - [Scene Dissolve](/r/scene-dissolve.json): Four ways for one scene to become the next: burn, pixel, ripple and blinds. Tap to play them in turn.
+- [Slide to Unlock](/r/slide-to-unlock.json): A thumb that has to go the whole way. The label is wiped as it passes, and a short slide springs back.
 - [Snake Game](/r/snake-game.json): The phone classic, steered with swipes. The body flows through corners instead of jumping between squares.
 - [Soft Solids](/r/soft-solids.json): Real 3D from one shader. A ring, a box and a ball take turns, and you can spin them.
 - [Spiro Wheel](/r/spiro-wheel.json): The gear toy from the kitchen table. Drag to change the gears and watch the flower rebuild.
 - [Star Warp](/r/star-warp.json): Flying through stars. Hold to jump to light speed and steer with your finger.
+- [Stretchy Header](/r/stretchy-header.json): A cover that stretches when you pull, folds into a bar when you scroll, and shows how far you have read.
+- [Theme Ripple](/r/theme-ripple.json): Tap anywhere and the other theme spreads out from your finger.
 - [Water Ripple](/r/water-ripple.json): Tap the pool. Rings spread, cross each other and catch the light.
 - [Wave Field](/r/wave-field.json): A sea of posts seen from above. Your finger is a stone moving under the surface.
+
+## Templates
+
+- [Product Page](/r/product-page.json): Swipe the product around, choose a color and size, and the bag counts up.
+- [Sales Dashboard](/r/sales-dashboard.json): One number to watch, how it moved, where it came from and when people buy.
+- [Sign Up](/r/sign-up.json): Name, email and password on one page, then a code. It checks as you type and only complains once you are done.
+- [Travel Onboarding](/r/travel-onboarding.json): Three pages you can drag, with a landscape that moves at its own pace behind the words.
+- [Wallet Home](/r/wallet-home.json): Balance, cards you can tilt, spending by week and the latest payments.
+- [Weather Today](/r/weather-today.json): Drag through the day. The sky, the sun and the numbers follow the hour.
