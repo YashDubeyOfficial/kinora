@@ -29,10 +29,28 @@
 
 ## Components
 
+- [Accordion](/r/accordion.json): Rows that open in place. The height springs to the real size of the content and the chevron turns with it.
+- [Alert](/r/alert.json): A message in the page with an icon and an optional action. Dismiss it and the space closes smoothly.
+- [Avatar](/r/avatar.json): A picture or initials in a steady color per name. A group of them fans out when you press it.
+- [Badge](/r/badge.json): A small label for a status or a count. Counts roll to the new number and bump once.
+- [Bottom Sheet](/r/bottom-sheet.json): A panel you pull up from the bottom. It stops at the heights you set and a hard flick closes it.
 - [Button](/r/button.json): Gives a little when pressed and springs back. Four looks, three sizes, and a loading state that keeps its width.
 - [Checkbox](/r/checkbox.json): The box fills from the middle, then the tick draws itself.
+- [Chip Group](/r/chip-group.json): Filters you can switch on together. A tick slides in and the row makes room for it.
+- [Dialog](/r/dialog.json): A question that needs an answer. It springs up from the middle while the screen behind dims.
 - [Icon](/r/icon.json): A small set of line icons on a 24pt grid, colored by the theme.
+- [Input](/r/input.json): The label lifts out of the way when you focus. An error shakes once and says what to fix.
+- [OTP Input](/r/otp-input.json): A one-time code in separate boxes. Digits pop in, a wrong code shakes and a right one ripples across.
+- [Progress Bar](/r/progress-bar.json): A bar that springs to its value. With no value it runs back and forth until you have one.
+- [Radio Group](/r/radio-group.json): One choice from a list of rows. The dot springs in and a soft panel slides to the chosen row.
+- [Rating](/r/rating.json): Slide across the stars to rate. Each one fills to the exact point under your finger and hops as it completes.
 - [Segmented Control](/r/segmented-control.json): One choice out of a few. The pill slides to your choice, stretching while it travels.
+- [Select](/r/select.json): A field that opens into its own list. Slide down the options without lifting your finger, then let go.
+- [Skeleton](/r/skeleton.json): Holds the place of content while it loads. One sheen crosses each block, then the content fades in.
 - [Slider](/r/slider.json): Drag anywhere on the track. The value floats up while you hold it, and the track stretches if you pull past the end.
 - [Spinner](/r/spinner.json): An arc that stretches and catches up with itself while it turns.
+- [Stepper](/r/stepper.json): Adds and removes one at a time. The number rolls the way you are counting, and holding a button speeds it up.
+- [Swipe Row](/r/swipe-row.json): A list row with actions behind it. Pull further and the last action takes over the whole width.
 - [Switch](/r/switch.json): The thumb stretches as you hold it and can be dragged across.
+- [Tabs](/r/tabs.json): Panels you can swipe between. The underline follows your finger and takes the width of each label on the way.
+- [Toast](/r/toast.json): Short messages that stack like cards at the top of the screen. Flick one up to dismiss it.

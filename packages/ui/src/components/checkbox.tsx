@@ -6,7 +6,7 @@
  * @keep the tick starting after the fill
  */
 import { useEffect } from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Animated, { createAnimatedComponent, useAnimatedProps, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { ease, spring, Text, useTheme } from '../design';
@@ -47,9 +47,11 @@ export function Checkbox({ checked, onCheckedChange, label, size = 24, disabled 
     >
       <Animated.View style={{ width: size, height: size, borderRadius: size * 0.3, borderWidth: 1.5, borderColor: checked ? theme['accent-9'] : theme['color-7'], overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
         <Animated.View style={[{ position: 'absolute', width: size, height: size, borderRadius: size * 0.3, backgroundColor: theme['accent-9'] }, inside]} />
+        <View>
         <Svg width={size * 0.78} height={size * 0.78} viewBox="0 0 24 24">
           <AnimatedPath d="M5 12.5 10 17.5 19.5 7" fill="none" stroke={theme['on-accent']} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={[LENGTH, LENGTH]} animatedProps={draw} />
         </Svg>
+        </View>
       </Animated.View>
       {label ? <Text fontSize="4">{label}</Text> : null}
     </Pressable>

@@ -2901,6 +2901,362 @@
   ]
  },
  {
+  "slug": "accordion",
+  "section": "components",
+  "file": "components/accordion.tsx",
+  "name": "Accordion",
+  "title": "Accordion",
+  "category": "Navigation",
+  "description": "Rows that open in place. The height springs to the real size of the content and the chevron turns with it.",
+  "tags": [
+   "spring",
+   "layout"
+  ],
+  "keep": "measuring the content once and animating the clip, not the content",
+  "lines": 59,
+  "props": [
+   {
+    "name": "items",
+    "type": "{ key: string; title: string; content: ReactNode }[]",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "multiple",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Lets several rows stay open."
+   },
+   {
+    "name": "initial",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Keys that start open."
+   }
+  ],
+  "files": [
+   "components/accordion.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "alert",
+  "section": "components",
+  "file": "components/alert.tsx",
+  "name": "Alert",
+  "title": "Alert",
+  "category": "Feedback",
+  "description": "A message in the page with an icon and an optional action. Dismiss it and the space closes smoothly.",
+  "tags": [
+   "layout",
+   "status"
+  ],
+  "keep": "the icon beside the color, so the meaning never depends on color alone",
+  "lines": 73,
+  "props": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "More detail under the title."
+   },
+   {
+    "name": "tone",
+    "type": "keyof typeof TONES",
+    "required": false,
+    "default": "'info'",
+    "description": ""
+   },
+   {
+    "name": "action",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Text of the action."
+   },
+   {
+    "name": "onAction",
+    "type": "() => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "dismissible",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Adds a close button."
+   },
+   {
+    "name": "onDismiss",
+    "type": "() => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "components/alert.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "avatar",
+  "section": "components",
+  "file": "components/avatar.tsx",
+  "name": "Avatar",
+  "title": "Avatar",
+  "category": "Basics",
+  "description": "A picture or initials in a steady color per name. A group of them fans out when you press it.",
+  "tags": [
+   "spring",
+   "group"
+  ],
+  "keep": "the color picked from the name, so one person always looks the same",
+  "lines": 85,
+  "props": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Full name. Initials and color come from it."
+   },
+   {
+    "name": "source",
+    "type": "ImageSourcePropType",
+    "required": false,
+    "default": null,
+    "description": "Picture. Initials show until it loads."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "44",
+    "description": "Diameter in points."
+   },
+   {
+    "name": "status",
+    "type": "'online' | 'away' | 'offline'",
+    "required": false,
+    "default": null,
+    "description": "Presence dot."
+   }
+  ],
+  "files": [
+   "components/avatar.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "badge",
+  "section": "components",
+  "file": "components/badge.tsx",
+  "name": "Badge",
+  "title": "Badge",
+  "category": "Basics",
+  "description": "A small label for a status or a count. Counts roll to the new number and bump once.",
+  "tags": [
+   "spring",
+   "variants"
+  ],
+  "keep": "the bump only firing when the count goes up",
+  "lines": 77,
+  "props": [
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Label text. Leave it out when you pass `count`."
+   },
+   {
+    "name": "count",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "A number that animates when it changes."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "default": "99",
+    "description": "Counts above this show as `99+`."
+   },
+   {
+    "name": "look",
+    "type": "'soft' | 'solid' | 'outline'",
+    "required": false,
+    "default": "'soft'",
+    "description": ""
+   },
+   {
+    "name": "theme",
+    "type": "string",
+    "required": false,
+    "default": "'accent'",
+    "description": "Color theme, for example `green`."
+   },
+   {
+    "name": "dot",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Shows a small dot before the label."
+   }
+  ],
+  "files": [
+   "components/badge.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "bottom-sheet",
+  "section": "components",
+  "file": "components/bottom-sheet.tsx",
+  "name": "BottomSheet",
+  "title": "Bottom Sheet",
+  "category": "Overlays",
+  "description": "A panel you pull up from the bottom. It stops at the heights you set and a hard flick closes it.",
+  "tags": [
+   "gesture",
+   "spring",
+   "overlay"
+  ],
+  "keep": "the speed of the flick choosing the stop, and the pull resisting above the top stop",
+  "lines": 91,
+  "props": [
+   {
+    "name": "open",
+    "type": "boolean",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onClose",
+    "type": "() => void",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "stops",
+    "type": "number[]",
+    "required": false,
+    "default": "[0.45, 0.9]",
+    "description": "Heights it stops at, low to high, as shares of the screen."
+   },
+   {
+    "name": "initial",
+    "type": "number",
+    "required": false,
+    "default": "0",
+    "description": "Which stop it opens at."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "components/bottom-sheet.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "button",
   "section": "components",
   "file": "components/button.tsx",
@@ -3088,6 +3444,141 @@
   ]
  },
  {
+  "slug": "chip-group",
+  "section": "components",
+  "file": "components/chip-group.tsx",
+  "name": "ChipGroup",
+  "title": "Chip Group",
+  "category": "Inputs",
+  "description": "Filters you can switch on together. A tick slides in and the row makes room for it.",
+  "tags": [
+   "layout",
+   "spring"
+  ],
+  "keep": "the neighbours moving over instead of jumping",
+  "lines": 52,
+  "props": [
+   {
+    "name": "options",
+    "type": "readonly T[]",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "value",
+    "type": "T[]",
+    "required": true,
+    "default": null,
+    "description": "The chosen options."
+   },
+   {
+    "name": "onValueChange",
+    "type": "(value: T[]) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "single",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Allows only one at a time."
+   }
+  ],
+  "files": [
+   "components/chip-group.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "dialog",
+  "section": "components",
+  "file": "components/dialog.tsx",
+  "name": "Dialog",
+  "title": "Dialog",
+  "category": "Overlays",
+  "description": "A question that needs an answer. It springs up from the middle while the screen behind dims.",
+  "tags": [
+   "spring",
+   "overlay"
+  ],
+  "keep": "the buttons saying what they do, and the backdrop closing it",
+  "lines": 44,
+  "props": [
+   {
+    "name": "open",
+    "type": "boolean",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onClose",
+    "type": "() => void",
+    "required": true,
+    "default": null,
+    "description": "Called when the backdrop is pressed."
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Buttons, or anything else that goes under the text."
+   }
+  ],
+  "files": [
+   "components/dialog.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "icon",
   "section": "components",
   "file": "components/icon.tsx",
@@ -3158,6 +3649,370 @@
   ]
  },
  {
+  "slug": "input",
+  "section": "components",
+  "file": "components/input.tsx",
+  "name": "Input",
+  "title": "Input",
+  "category": "Inputs",
+  "description": "The label lifts out of the way when you focus. An error shakes once and says what to fix.",
+  "tags": [
+   "spring",
+   "form"
+  ],
+  "keep": "the label staying readable above the text, so nobody loses track of the field",
+  "lines": 86,
+  "props": [
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Name of the field. It sits inside until you type."
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onChangeText",
+    "type": "(text: string) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "help",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Hint below the field."
+   },
+   {
+    "name": "error",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "What is wrong and how to fix it. Replaces the hint."
+   },
+   {
+    "name": "icon",
+    "type": "IconName",
+    "required": false,
+    "default": null,
+    "description": "Icon at the start of the field."
+   },
+   {
+    "name": "secure",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Hides the text and adds a button to show it."
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": ""
+   }
+  ],
+  "files": [
+   "components/input.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "otp-input",
+  "section": "components",
+  "file": "components/otp-input.tsx",
+  "name": "OtpInput",
+  "title": "OTP Input",
+  "category": "Inputs",
+  "description": "A one-time code in separate boxes. Digits pop in, a wrong code shakes and a right one ripples across.",
+  "tags": [
+   "spring",
+   "form"
+  ],
+  "keep": "one real text field behind the boxes, so paste and autofill work",
+  "lines": 89,
+  "props": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onChangeText",
+    "type": "(code: string) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onComplete",
+    "type": "(code: string) => void",
+    "required": false,
+    "default": null,
+    "description": "Called once every box is full."
+   },
+   {
+    "name": "length",
+    "type": "number",
+    "required": false,
+    "default": "6",
+    "description": "Number of digits."
+   },
+   {
+    "name": "status",
+    "type": "'idle' | 'wrong' | 'right'",
+    "required": false,
+    "default": "'idle'",
+    "description": "Set by your check. `wrong` shakes, `right` ripples."
+   }
+  ],
+  "files": [
+   "components/otp-input.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "progress-bar",
+  "section": "components",
+  "file": "components/progress-bar.tsx",
+  "name": "ProgressBar",
+  "title": "Progress Bar",
+  "category": "Feedback",
+  "description": "A bar that springs to its value. With no value it runs back and forth until you have one.",
+  "tags": [
+   "spring",
+   "loop"
+  ],
+  "keep": "the fill keeping its position when it goes from waiting to a real value",
+  "lines": 59,
+  "props": [
+   {
+    "name": "value",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "0 to 100. Leave it out while the length is unknown."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Text above the bar, and the spoken name."
+   },
+   {
+    "name": "showValue",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Shows the percentage at the end of the label row."
+   },
+   {
+    "name": "thickness",
+    "type": "number",
+    "required": false,
+    "default": "8",
+    "description": ""
+   }
+  ],
+  "files": [
+   "components/progress-bar.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "radio-group",
+  "section": "components",
+  "file": "components/radio-group.tsx",
+  "name": "RadioGroup",
+  "title": "Radio Group",
+  "category": "Inputs",
+  "description": "One choice from a list of rows. The dot springs in and a soft panel slides to the chosen row.",
+  "tags": [
+   "spring",
+   "layout"
+  ],
+  "keep": "the panel moving between rows instead of fading",
+  "lines": 77,
+  "props": [
+   {
+    "name": "options",
+    "type": "readonly { value: T; label: string; description?: string }[]",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "value",
+    "type": "T",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onValueChange",
+    "type": "(value: T) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Spoken name for screen readers."
+   }
+  ],
+  "files": [
+   "components/radio-group.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "rating",
+  "section": "components",
+  "file": "components/rating.tsx",
+  "name": "Rating",
+  "title": "Rating",
+  "category": "Inputs",
+  "description": "Slide across the stars to rate. Each one fills to the exact point under your finger and hops as it completes.",
+  "tags": [
+   "gesture",
+   "spring",
+   "svg"
+  ],
+  "keep": "the partial fill while dragging, and the hop",
+  "lines": 98,
+  "props": [
+   {
+    "name": "value",
+    "type": "number",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onValueChange",
+    "type": "(value: number) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "count",
+    "type": "number",
+    "required": false,
+    "default": "5",
+    "description": "Number of stars."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "36",
+    "description": "Star size in points."
+   },
+   {
+    "name": "step",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "Smallest step, for example 0.5."
+   }
+  ],
+  "files": [
+   "components/rating.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "segmented-control",
   "section": "components",
   "file": "components/segmented-control.tsx",
@@ -3211,6 +4066,150 @@
   "files": [
    "components/segmented-control.tsx",
    "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "select",
+  "section": "components",
+  "file": "components/select.tsx",
+  "name": "Select",
+  "title": "Select",
+  "category": "Inputs",
+  "description": "A field that opens into its own list. Slide down the options without lifting your finger, then let go.",
+  "tags": [
+   "gesture",
+   "spring"
+  ],
+  "keep": "the list growing out of the field, and the highlight following a held finger",
+  "lines": 94,
+  "props": [
+   {
+    "name": "options",
+    "type": "readonly { value: T; label: string }[]",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "value",
+    "type": "T | null",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onValueChange",
+    "type": "(value: T) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "placeholder",
+    "type": "string",
+    "required": false,
+    "default": "'Choose one'",
+    "description": "Shown while nothing is chosen."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Spoken name for screen readers."
+   }
+  ],
+  "files": [
+   "components/select.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "skeleton",
+  "section": "components",
+  "file": "components/skeleton.tsx",
+  "name": "Skeleton",
+  "title": "Skeleton",
+  "category": "Feedback",
+  "description": "Holds the place of content while it loads. One sheen crosses each block, then the content fades in.",
+  "tags": [
+   "svg",
+   "loop"
+  ],
+  "keep": "the same size as the real content, so nothing jumps when it arrives",
+  "lines": 59,
+  "props": [
+   {
+    "name": "loading",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Shows the placeholder while true."
+   },
+   {
+    "name": "width",
+    "type": "DimensionValue",
+    "required": false,
+    "default": "'100%'",
+    "description": ""
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "16",
+    "description": ""
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "default": "8",
+    "description": "Corner radius."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "What to show once loading is done."
+   }
+  ],
+  "files": [
+   "components/skeleton.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -3386,6 +4385,146 @@
   ]
  },
  {
+  "slug": "stepper",
+  "section": "components",
+  "file": "components/stepper.tsx",
+  "name": "Stepper",
+  "title": "Stepper",
+  "category": "Inputs",
+  "description": "Adds and removes one at a time. The number rolls the way you are counting, and holding a button speeds it up.",
+  "tags": [
+   "spring",
+   "hold"
+  ],
+  "keep": "the roll direction, and the repeat getting faster while held",
+  "lines": 78,
+  "props": [
+   {
+    "name": "value",
+    "type": "number",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onValueChange",
+    "type": "(value: number) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "min",
+    "type": "number",
+    "required": false,
+    "default": "0",
+    "description": ""
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "default": "99",
+    "description": ""
+   },
+   {
+    "name": "step",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": ""
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Spoken name for screen readers."
+   }
+  ],
+  "files": [
+   "components/stepper.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "swipe-row",
+  "section": "components",
+  "file": "components/swipe-row.tsx",
+  "name": "SwipeRow",
+  "title": "Swipe Row",
+  "category": "Navigation",
+  "description": "A list row with actions behind it. Pull further and the last action takes over the whole width.",
+  "tags": [
+   "gesture",
+   "spring",
+   "list"
+  ],
+  "keep": "the last action growing once you pass the half-way point",
+  "lines": 103,
+  "props": [
+   {
+    "name": "actions",
+    "type": "SwipeAction[]",
+    "required": true,
+    "default": null,
+    "description": "Actions behind the row, left to right. A full swipe runs the last one."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "actionWidth",
+    "type": "number",
+    "required": false,
+    "default": "76",
+    "description": "Width of each action."
+   }
+  ],
+  "files": [
+   "components/swipe-row.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "switch",
   "section": "components",
   "file": "components/switch.tsx",
@@ -3453,6 +4592,124 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "tabs",
+  "section": "components",
+  "file": "components/tabs.tsx",
+  "name": "Tabs",
+  "title": "Tabs",
+  "category": "Navigation",
+  "description": "Panels you can swipe between. The underline follows your finger and takes the width of each label on the way.",
+  "tags": [
+   "gesture",
+   "spring"
+  ],
+  "keep": "the underline reading the same shared value as the panels",
+  "lines": 108,
+  "props": [
+   {
+    "name": "items",
+    "type": "{ key: string; label: string; content: ReactNode }[]",
+    "required": true,
+    "default": null,
+    "description": "Tabs with a label and the content of their panel."
+   },
+   {
+    "name": "initial",
+    "type": "number",
+    "required": false,
+    "default": "0",
+    "description": "Index of the first tab shown."
+   },
+   {
+    "name": "onChange",
+    "type": "(index: number) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "180",
+    "description": "Height of the panels."
+   }
+  ],
+  "files": [
+   "components/tabs.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "toast",
+  "section": "components",
+  "file": "components/toast.tsx",
+  "name": "Toast",
+  "title": "Toast",
+  "category": "Feedback",
+  "description": "Short messages that stack like cards at the top of the screen. Flick one up to dismiss it.",
+  "tags": [
+   "gesture",
+   "spring",
+   "stack"
+  ],
+  "keep": "older toasts shrinking behind the newest one, and the timer pausing while you hold it",
+  "lines": 113,
+  "props": [
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "visible",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "How many stay visible at once."
+   }
+  ],
+  "files": [
+   "components/toast.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
    "react-native-worklets"
   ]
  }

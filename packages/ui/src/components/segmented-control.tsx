@@ -48,7 +48,8 @@ export function SegmentedControl<T extends string>({ options, value, onValueChan
 
   const pill = useAnimatedStyle(() => ({ opacity: shown.value, width: Math.max(0, right.value - left.value), transform: [{ translateX: left.value }] }));
   return (
-    <RNView accessibilityRole="tablist" style={{ flexDirection: 'row', alignSelf: full ? 'stretch' : 'flex-start', padding: 3, borderRadius: height / 3 + 3, backgroundColor: theme['color-3'] }}>
+    <RNView style={{ alignItems: full ? 'stretch' : 'flex-start' }}>
+    <RNView accessibilityRole="tablist" style={{ flexDirection: 'row', padding: 3, borderRadius: height / 3 + 3, backgroundColor: theme['color-3'] }}>
       <Animated.View style={[{ position: 'absolute', top: 3, left: 0, height, borderRadius: height / 3, backgroundColor: theme['background-strong'], boxShadow: `0 1px 4px ${theme['shadow-color']}` }, pill]} />
       {items.map((item) => {
         const on = item.value === value;
@@ -71,6 +72,7 @@ export function SegmentedControl<T extends string>({ options, value, onValueChan
           </Pressable>
         );
       })}
+    </RNView>
     </RNView>
   );
 }

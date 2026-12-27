@@ -812,6 +812,172 @@
   ]
  },
  {
+  "slug": "accordion",
+  "section": "components",
+  "file": "components/accordion.tsx",
+  "name": "Accordion",
+  "title": "Accordion",
+  "category": "Navigation",
+  "description": "Rows that open in place. The height springs to the real size of the content and the chevron turns with it.",
+  "tags": [
+   "spring",
+   "layout"
+  ],
+  "lines": 59,
+  "files": [
+   "components/accordion.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "alert",
+  "section": "components",
+  "file": "components/alert.tsx",
+  "name": "Alert",
+  "title": "Alert",
+  "category": "Feedback",
+  "description": "A message in the page with an icon and an optional action. Dismiss it and the space closes smoothly.",
+  "tags": [
+   "layout",
+   "status"
+  ],
+  "lines": 73,
+  "files": [
+   "components/alert.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "avatar",
+  "section": "components",
+  "file": "components/avatar.tsx",
+  "name": "Avatar",
+  "title": "Avatar",
+  "category": "Basics",
+  "description": "A picture or initials in a steady color per name. A group of them fans out when you press it.",
+  "tags": [
+   "spring",
+   "group"
+  ],
+  "lines": 85,
+  "files": [
+   "components/avatar.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "badge",
+  "section": "components",
+  "file": "components/badge.tsx",
+  "name": "Badge",
+  "title": "Badge",
+  "category": "Basics",
+  "description": "A small label for a status or a count. Counts roll to the new number and bump once.",
+  "tags": [
+   "spring",
+   "variants"
+  ],
+  "lines": 77,
+  "files": [
+   "components/badge.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "bottom-sheet",
+  "section": "components",
+  "file": "components/bottom-sheet.tsx",
+  "name": "BottomSheet",
+  "title": "Bottom Sheet",
+  "category": "Overlays",
+  "description": "A panel you pull up from the bottom. It stops at the heights you set and a hard flick closes it.",
+  "tags": [
+   "gesture",
+   "spring",
+   "overlay"
+  ],
+  "lines": 91,
+  "files": [
+   "components/bottom-sheet.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "button",
   "section": "components",
   "file": "components/button.tsx",
@@ -881,6 +1047,72 @@
   ]
  },
  {
+  "slug": "chip-group",
+  "section": "components",
+  "file": "components/chip-group.tsx",
+  "name": "ChipGroup",
+  "title": "Chip Group",
+  "category": "Inputs",
+  "description": "Filters you can switch on together. A tick slides in and the row makes room for it.",
+  "tags": [
+   "layout",
+   "spring"
+  ],
+  "lines": 52,
+  "files": [
+   "components/chip-group.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "dialog",
+  "section": "components",
+  "file": "components/dialog.tsx",
+  "name": "Dialog",
+  "title": "Dialog",
+  "category": "Overlays",
+  "description": "A question that needs an answer. It springs up from the middle while the screen behind dims.",
+  "tags": [
+   "spring",
+   "overlay"
+  ],
+  "lines": 44,
+  "files": [
+   "components/dialog.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "icon",
   "section": "components",
   "file": "components/icon.tsx",
@@ -913,6 +1145,173 @@
   ]
  },
  {
+  "slug": "input",
+  "section": "components",
+  "file": "components/input.tsx",
+  "name": "Input",
+  "title": "Input",
+  "category": "Inputs",
+  "description": "The label lifts out of the way when you focus. An error shakes once and says what to fix.",
+  "tags": [
+   "spring",
+   "form"
+  ],
+  "lines": 86,
+  "files": [
+   "components/input.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "otp-input",
+  "section": "components",
+  "file": "components/otp-input.tsx",
+  "name": "OtpInput",
+  "title": "OTP Input",
+  "category": "Inputs",
+  "description": "A one-time code in separate boxes. Digits pop in, a wrong code shakes and a right one ripples across.",
+  "tags": [
+   "spring",
+   "form"
+  ],
+  "lines": 89,
+  "files": [
+   "components/otp-input.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "progress-bar",
+  "section": "components",
+  "file": "components/progress-bar.tsx",
+  "name": "ProgressBar",
+  "title": "Progress Bar",
+  "category": "Feedback",
+  "description": "A bar that springs to its value. With no value it runs back and forth until you have one.",
+  "tags": [
+   "spring",
+   "loop"
+  ],
+  "lines": 59,
+  "files": [
+   "components/progress-bar.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "radio-group",
+  "section": "components",
+  "file": "components/radio-group.tsx",
+  "name": "RadioGroup",
+  "title": "Radio Group",
+  "category": "Inputs",
+  "description": "One choice from a list of rows. The dot springs in and a soft panel slides to the chosen row.",
+  "tags": [
+   "spring",
+   "layout"
+  ],
+  "lines": 77,
+  "files": [
+   "components/radio-group.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "rating",
+  "section": "components",
+  "file": "components/rating.tsx",
+  "name": "Rating",
+  "title": "Rating",
+  "category": "Inputs",
+  "description": "Slide across the stars to rate. Each one fills to the exact point under your finger and hops as it completes.",
+  "tags": [
+   "gesture",
+   "spring",
+   "svg"
+  ],
+  "lines": 98,
+  "files": [
+   "components/rating.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "segmented-control",
   "section": "components",
   "file": "components/segmented-control.tsx",
@@ -928,6 +1327,74 @@
   "files": [
    "components/segmented-control.tsx",
    "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "select",
+  "section": "components",
+  "file": "components/select.tsx",
+  "name": "Select",
+  "title": "Select",
+  "category": "Inputs",
+  "description": "A field that opens into its own list. Slide down the options without lifting your finger, then let go.",
+  "tags": [
+   "gesture",
+   "spring"
+  ],
+  "lines": 94,
+  "files": [
+   "components/select.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "skeleton",
+  "section": "components",
+  "file": "components/skeleton.tsx",
+  "name": "Skeleton",
+  "title": "Skeleton",
+  "category": "Feedback",
+  "description": "Holds the place of content while it loads. One sheen crosses each block, then the content fades in.",
+  "tags": [
+   "svg",
+   "loop"
+  ],
+  "lines": 59,
+  "files": [
+   "components/skeleton.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -1013,6 +1480,77 @@
   ]
  },
  {
+  "slug": "stepper",
+  "section": "components",
+  "file": "components/stepper.tsx",
+  "name": "Stepper",
+  "title": "Stepper",
+  "category": "Inputs",
+  "description": "Adds and removes one at a time. The number rolls the way you are counting, and holding a button speeds it up.",
+  "tags": [
+   "spring",
+   "hold"
+  ],
+  "lines": 78,
+  "files": [
+   "components/stepper.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "swipe-row",
+  "section": "components",
+  "file": "components/swipe-row.tsx",
+  "name": "SwipeRow",
+  "title": "Swipe Row",
+  "category": "Navigation",
+  "description": "A list row with actions behind it. Pull further and the last action takes over the whole width.",
+  "tags": [
+   "gesture",
+   "spring",
+   "list"
+  ],
+  "lines": 103,
+  "files": [
+   "components/swipe-row.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "switch",
   "section": "components",
   "file": "components/switch.tsx",
@@ -1042,6 +1580,76 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "tabs",
+  "section": "components",
+  "file": "components/tabs.tsx",
+  "name": "Tabs",
+  "title": "Tabs",
+  "category": "Navigation",
+  "description": "Panels you can swipe between. The underline follows your finger and takes the width of each label on the way.",
+  "tags": [
+   "gesture",
+   "spring"
+  ],
+  "lines": 108,
+  "files": [
+   "components/tabs.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "toast",
+  "section": "components",
+  "file": "components/toast.tsx",
+  "name": "Toast",
+  "title": "Toast",
+  "category": "Feedback",
+  "description": "Short messages that stack like cards at the top of the screen. Flick one up to dismiss it.",
+  "tags": [
+   "gesture",
+   "spring",
+   "stack"
+  ],
+  "lines": 113,
+  "files": [
+   "components/toast.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
    "react-native-worklets"
   ]
  }

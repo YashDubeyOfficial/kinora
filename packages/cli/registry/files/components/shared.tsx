@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import { createAnimatedComponent, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
-import { spring } from '../design';
+import { resolveFace, spring, useConfig } from '../design';
 
 const AnimatedPressable = createAnimatedComponent(Pressable);
 
@@ -36,3 +36,9 @@ export function PressScale({ to = 0.96, style, children, onPressIn, onPressOut, 
   );
 }
 
+
+/** Font styles for a `TextInput`, which cannot use the themed `Text`. */
+export function useFieldFont(weight: '400' | '500' | '600' = '400') {
+  const { fonts } = useConfig();
+  return resolveFace(fonts.body, weight);
+}
