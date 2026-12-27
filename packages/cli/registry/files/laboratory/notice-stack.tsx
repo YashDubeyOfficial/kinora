@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Button } from '../components/button';
 import { Icon, type IconName } from '../components/icon';
@@ -34,10 +35,11 @@ export interface NoticeStackProps {
 }
 
 export function NoticeStack({ notices = NOTICES }: NoticeStackProps) {
+  const insets = useSafeAreaInsets();
   const [list, setList] = useState(notices);
   const [open, setOpen] = useState(false);
   return (
-    <YStack flex={1} bg="background" px="4" pt={84} gap="4">
+    <YStack flex={1} bg="background" px="4" style={{ paddingTop: insets.top + 34 }} gap="4">
       <XStack justify="space-between" items="center" h={36}>
         <Text fontFamily="heading" fontSize="7" fontWeight="700">Notifications</Text>
         {open && list.length > 0 ? <Button size="sm" look="soft" round onPress={() => setOpen(false)}>Stack</Button> : null}
@@ -55,8 +57,8 @@ export function NoticeStack({ notices = NOTICES }: NoticeStackProps) {
 function Card({ notice, index, open, onPress, onClear }: { notice: Notice; index: number; open: boolean; onPress: () => void; onClear: () => void }) {
   const theme = useTheme();
   const colors = useSeriesColors();
-  const place = useDerivedValue(() => withSpring(open ? index * (CARD + 10) : Math.min(index, 3) * 11, spring({ duration: 480 + index * 40, bounce: 0.22 })), [open, index]);
-  const depth = useDerivedValue(() => withSpring(open ? 0 : Math.min(index, 3), spring('medium')), [open, index]);
+  const place = useDerivedValue(() => withSpring(open ? index * (CARD + 10) : Math.min(index, 3) * 11, spring({ duration: 480 + index * 40, bounce: 0.22 })));
+  const depth = useDerivedValue(() => withSpring(open ? 0 : Math.min(index, 3), spring('medium')));
   const x = useSharedValue(0);
   const pan = usePanGesture({
     enabled: open || index === 0,

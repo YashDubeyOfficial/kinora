@@ -87,6 +87,7 @@ export function ScatterChart({
     }
     return best;
   }, { enabled: interactive, onActiveChange, axis: 'both' });
+  const { index: scrubAt, x: scrubX, y: scrubY } = scrub;
 
   const drawGroup = (at: number[], progress: number, group: number, grow: number) => {
     'worklet';
@@ -99,9 +100,9 @@ export function ScatterChart({
     return b.build();
   };
 
-  const hx = useDerivedValue(() => (scrub.index.value >= 0 ? withSpring(px[scrub.index.value], spring('quick')) : scrub.x.value));
-  const hy = useDerivedValue(() => (scrub.index.value >= 0 ? withSpring(py[scrub.index.value], spring('quick')) : scrub.y.value));
-  const hr = useDerivedValue(() => withSpring(scrub.index.value >= 0 ? radii[scrub.index.value] + 5 : 0, spring('snappy')));
+  const hx = useDerivedValue(() => (scrubAt.value >= 0 ? withSpring(px[scrubAt.value], spring('quick')) : scrubX.value));
+  const hy = useDerivedValue(() => (scrubAt.value >= 0 ? withSpring(py[scrubAt.value], spring('quick')) : scrubY.value));
+  const hr = useDerivedValue(() => withSpring(scrubAt.value >= 0 ? radii[scrubAt.value] + 5 : 0, spring('snappy')));
   const vLine = useDerivedValue(() => rect(hx.value - 0.5, hy.value, 1, Math.max(0, plot.bottom - hy.value)));
   const hLine = useDerivedValue(() => rect(plot.left, hy.value - 0.5, Math.max(0, hx.value - plot.left), 1));
   const grid = useMemo(() => gridPath(plot, yTicks.map(y)), [plot.left, plot.right, y, yTicks.join()]);

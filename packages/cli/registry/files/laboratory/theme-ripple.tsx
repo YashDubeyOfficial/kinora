@@ -8,6 +8,7 @@
 import { useState, type ReactNode } from 'react';
 import { useTapGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Avatar } from '../components/avatar';
 import { Icon } from '../components/icon';
@@ -71,8 +72,9 @@ export function ThemeRipple({ duration = 750, children }: ThemeRippleProps) {
 }
 
 function Sample({ dark }: { dark: boolean }) {
+  const insets = useSafeAreaInsets();
   return (
-    <YStack flex={1} px="5" pt={90} gap="4">
+    <YStack flex={1} px="5" style={{ paddingTop: insets.top + 40 }} gap="4">
       <Icon name={dark ? 'moon' : 'sun'} size={44} color="accent-9" />
       <Heading level={1}>{dark ? 'Good evening' : 'Good morning'}</Heading>
       <Paragraph fontSize="5">Tap anywhere and the page turns from where you touched it.</Paragraph>

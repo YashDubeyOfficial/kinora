@@ -299,7 +299,7 @@ export const components: Demo[] = [
     slug: 'select',
     frame: 'fill',
     render: () => (
-      <YStack flex={1} px="5" pt="12">
+      <YStack flex={1} px="5" style={{ paddingTop: 130 }}>
         <Live start={null as string | null}>
           {(value, set) => <Select label="Room" value={value} onValueChange={set} placeholder="Choose a room" options={['Greenhouse', 'Library', 'Workshop', 'Roof', 'Cellar'].map((label) => ({ value: label, label }))} />}
         </Live>

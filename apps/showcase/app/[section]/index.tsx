@@ -21,8 +21,8 @@ export default function SectionPage() {
         {byCategory(inSection(meta.id)).map(([category, items]) => (
           <YStack key={category} gap="3">
             <Heading level={4}>{category}</Heading>
-            <XStack flexWrap="wrap" gap="3" mx="-2">
-              {items.map((i) => <ItemCard key={i.slug} item={i} width={240} />)}
+            <XStack flexWrap="wrap" rowGap="3" mx="-2">
+              {items.map((i) => <ItemCard key={i.slug} item={i} />)}
             </XStack>
           </YStack>
         ))}

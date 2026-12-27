@@ -65,6 +65,7 @@ export function CandlestickChart({
     'worklet';
     return px > plot.right ? -1 : nearest(centers, px);
   }, { enabled: interactive, onActiveChange });
+  const { index: scrubAt, x: scrubX, y: scrubY } = scrub;
   const started = useSharedValue(count);
   const pinch = usePinchGesture({
     enabled: interactive,
@@ -102,9 +103,9 @@ export function CandlestickChart({
   const downWicks = useDerivedValue(() => draw(levels.value, false, 'wick'));
   const downBodies = useDerivedValue(() => draw(levels.value, false, 'body'));
 
-  const cx = useDerivedValue(() => withSpring(centers[scrub.index.value] ?? centers[nearest(centers, scrub.x.value)] ?? 0, spring('quickest')));
+  const cx = useDerivedValue(() => withSpring(centers[scrubAt.value] ?? centers[nearest(centers, scrubX.value)] ?? 0, spring('quickest')));
   const band = useDerivedValue(() => rect(cx.value - slot / 2, plot.top, slot, plot.height));
-  const level = useDerivedValue(() => rect(plot.left, Math.max(plot.top, Math.min(plot.bottom, scrub.y.value)) - 0.5, plot.width, 1));
+  const level = useDerivedValue(() => rect(plot.left, Math.max(plot.top, Math.min(plot.bottom, scrubY.value)) - 0.5, plot.width, 1));
   const grid = useMemo(() => gridPath(plot, ticks.map(y)), [plot.left, plot.right, y, ticks.join()]);
 
   const focus = shown[scrub.active] ?? shown[shown.length - 1];

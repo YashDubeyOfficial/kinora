@@ -31,9 +31,10 @@ export function Sparkline({ data, strokeWidth = 2, height = 44, animated = true,
     'worklet';
     return nearest(xs, px);
   }, { enabled: interactive, onActiveChange });
+  const { index: scrubAt } = scrub;
   const path = useDerivedValue(() => linePath(xs, ys.value));
   const end = useDerivedValue(() => 1 - (1 - entrance.value) ** 3);
-  const x = useDerivedValue(() => withSpring(xs[scrub.index.value] ?? xs[xs.length - 1] ?? 0, spring('quick')));
+  const x = useDerivedValue(() => withSpring(xs[scrubAt.value] ?? xs[xs.length - 1] ?? 0, spring('quick')));
   const y = useDerivedValue(() => curveAt(xs, ys.value, x.value));
   const r = useDerivedValue(() => Math.max(0, entrance.value * 5 - 4) * 4);
   const ring = useDerivedValue(() => (r.value > 0 ? r.value + 2 : 0));

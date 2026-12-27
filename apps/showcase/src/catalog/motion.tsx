@@ -41,8 +41,8 @@ const usage = (name: string, slug: string, jsx: string) => `import { ${name} } f
 const list = (name: string, extra = '') => `<${name}\n  data={places}\n  renderItem={(place) => <Poster place={place} />}${extra}$props\n/>`;
 
 /** Title of the item in the middle, under a carousel. */
-function Titled({ children }: { children: (onIndexChange: (i: number) => void) => React.ReactNode }) {
-  const [i, setI] = useState(0);
+function Titled({ initial = 0, children }: { initial?: number; children: (onIndexChange: (i: number) => void) => React.ReactNode }) {
+  const [i, setI] = useState(initial);
   return (
     <YStack mx="-3" gap="3">
       {children(setI)}
@@ -96,7 +96,7 @@ export const motion: Demo[] = [
   {
     slug: 'coverflow',
     controls: [range('turn', 0, 85, 58), range('spacing', 16, 100, 46), range('perspective', 300, 1600, 700, 50)],
-    render: (v) => <Titled>{(set) => <Coverflow data={scenes} keyExtractor={byKey} renderItem={(s) => <Card scene={s} words={false} />} onIndexChange={set} initial={2} itemHeight={240} {...v} />}</Titled>,
+    render: (v) => <Titled initial={2}>{(set) => <Coverflow data={scenes} keyExtractor={byKey} renderItem={(s) => <Card scene={s} words={false} />} onIndexChange={set} initial={2} itemHeight={240} {...v} />}</Titled>,
     usage: usage('Coverflow', 'coverflow', list('Coverflow')),
   },
   {

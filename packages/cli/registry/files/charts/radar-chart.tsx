@@ -62,11 +62,12 @@ export function RadarChart({
     const turn = (Math.atan2(px - cx, cy - py) / (Math.PI * 2) + 1) % 1;
     return Math.round(turn * n) % n;
   }, { enabled: interactive, onActiveChange, axis: 'both' });
+  const { index: scrubAt } = scrub;
   const ray = useDerivedValue(() => {
-    const [sx, sy] = spoke(Math.max(0, scrub.index.value));
+    const [sx, sy] = spoke(Math.max(0, scrubAt.value));
     return Skia.PathBuilder.Make().moveTo(cx, cy).lineTo(cx + sx * radius, cy + sy * radius).build();
   });
-  const tipX = useDerivedValue(() => cx + spoke(Math.max(0, scrub.index.value))[0] * radius * 0.6);
+  const tipX = useDerivedValue(() => cx + spoke(Math.max(0, scrubAt.value))[0] * radius * 0.6);
   const active = scrub.active >= 0 ? data[scrub.active] : undefined;
 
   return (

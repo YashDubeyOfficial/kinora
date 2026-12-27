@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { interpolate, interpolateColor, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '../components/icon';
 import { PressScale } from '../components/shared';
 import { Slider } from '../components/slider';
@@ -25,6 +26,7 @@ export interface MiniPlayerProps {
 }
 
 export function MiniPlayer({ title = 'Salt and Neon', artist = 'Odd Lanterns' }: MiniPlayerProps) {
+  const insets = useSafeAreaInsets();
   const theme = useTheme();
   const colors = useSeriesColors();
   const [size, onLayout] = useStage();
@@ -75,7 +77,7 @@ export function MiniPlayer({ title = 'Salt and Neon', artist = 'Odd Lanterns' }:
   );
   return (
     <View flex={1} bg="background" overflow="hidden" onLayout={onLayout}>
-      <Animated.View style={[{ flex: 1, paddingHorizontal: 20, paddingTop: 76, gap: 14 }, list]}>
+      <Animated.View style={[{ flex: 1, paddingHorizontal: 20, paddingTop: insets.top + 26, gap: 14 }, list]}>
         <Heading level={2}>Evening mix</Heading>
         {SONGS.map((s, i) => (
           <XStack key={s} items="center" gap="3">

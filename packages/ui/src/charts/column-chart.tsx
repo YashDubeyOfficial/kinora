@@ -58,9 +58,10 @@ export function ColumnChart({
     'worklet';
     return nearest(centers, px);
   }, { enabled: interactive, onActiveChange });
+  const { index: scrubAt, presence: scrubShown, x: scrubX } = scrub;
   const cursor = useDerivedValue(() => {
-    const target = (centers[scrub.index.value] ?? centers[nearest(centers, scrub.x.value)] ?? 0) + group / 2 - 6;
-    return scrub.presence.value < 0.05 ? target : withSpring(target, spring('quick'));
+    const target = (centers[scrubAt.value] ?? centers[nearest(centers, scrubX.value)] ?? 0) + group / 2 - 6;
+    return scrubShown.value < 0.05 ? target : withSpring(target, spring('quick'));
   });
   const grid = useMemo(() => gridPath(plot, ticks.map(y)), [plot.left, plot.right, y, ticks.join()]);
   const active = scrub.active >= 0 ? data[scrub.active] : undefined;

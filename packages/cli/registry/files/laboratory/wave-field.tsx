@@ -50,6 +50,7 @@ export function WaveField({ columns = 22, speed = 1 }: WaveFieldProps) {
     const [fx, fy, h] = [x.value, y.value, held.value];
     return paintPicture((canvas, paint) => {
       'worklet';
+      if (size.width === 0) return;
       paint.setStrokeCap(1);
       paint.setStyle(1);
       for (let r = 0; r < rows; r++) {

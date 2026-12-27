@@ -57,9 +57,10 @@ export function HeatmapChart({
     const r = Math.floor(py / (ch + gap));
     return c < 0 || c >= nCols || r < 0 || r >= nRows ? -1 : r * nCols + c;
   }, { enabled: interactive, onActiveChange, axis: 'both' });
+  const { index: scrubAt } = scrub;
 
-  const sx = useDerivedValue(() => withSpring(left + (Math.max(0, scrub.index.value) % nCols) * (cw + gap), spring('quickest')));
-  const sy = useDerivedValue(() => withSpring(Math.floor(Math.max(0, scrub.index.value) / nCols) * (ch + gap), spring('quickest')));
+  const sx = useDerivedValue(() => withSpring(left + (Math.max(0, scrubAt.value) % nCols) * (cw + gap), spring('quickest')));
+  const sy = useDerivedValue(() => withSpring(Math.floor(Math.max(0, scrubAt.value) / nCols) * (ch + gap), spring('quickest')));
   const tipX = useDerivedValue(() => sx.value + cw / 2);
   const ar = Math.floor(scrub.active / nCols);
   const ac = scrub.active % nCols;

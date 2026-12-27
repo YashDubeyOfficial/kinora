@@ -66,9 +66,10 @@ export function LineChart({
     'worklet';
     return nearest(xs, px);
   }, { enabled: interactive, onActiveChange });
+  const { index: scrubAt, presence: scrubShown, x: scrubX } = scrub;
   const cursor = useDerivedValue(() => {
-    const target = xs[scrub.index.value] ?? xs[nearest(xs, scrub.x.value)] ?? 0;
-    return scrub.presence.value < 0.05 ? target : withSpring(target, spring('quick'));
+    const target = xs[scrubAt.value] ?? xs[nearest(xs, scrubX.value)] ?? 0;
+    return scrubShown.value < 0.05 ? target : withSpring(target, spring('quick'));
   });
   const crosshair = useDerivedValue(() => rect(cursor.value - 0.5, plot.top, 1, plot.height));
   const grid = useMemo(() => gridPath(plot, ticks.map(y)), [plot.left, plot.right, y, ticks.join()]);

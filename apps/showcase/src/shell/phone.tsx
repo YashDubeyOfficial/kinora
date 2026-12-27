@@ -52,7 +52,7 @@ export function Screen({ frame = 'scroll', inset = true, children }: { frame?: D
 }
 
 const styles = StyleSheet.create({
-  body: { width: PHONE.width, padding: PHONE.bezel, borderRadius: PHONE.radius, backgroundColor: '#151514', borderWidth: 1, borderColor: '#3a3a38' },
+  body: { width: '100%', maxWidth: PHONE.width, padding: PHONE.bezel, borderRadius: PHONE.radius, backgroundColor: '#151514', borderWidth: 1, borderColor: '#3a3a38' },
   screen: { flex: 1, borderRadius: PHONE.radius - PHONE.bezel, overflow: 'hidden' },
   status: { position: 'absolute', top: 0, left: 0, right: 0, height: 50, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   island: { width: 96, height: 28, borderRadius: 14, backgroundColor: '#000000' },

@@ -20,7 +20,7 @@ export function ActionTray() {
   const [step, setStep] = useState<Step | null>('menu');
   const [heights, setHeights] = useState<Partial<Record<Step, number>>>({});
   const target = step ? (heights[step] ?? 0) : 0;
-  const height = useDerivedValue(() => (target > 0 ? withSpring(target, spring('snappy')) : 0), [target]);
+  const height = useDerivedValue(() => (target > 0 ? withSpring(target, spring('snappy')) : 0));
   const box = useAnimatedStyle(() => (height.value > 0 ? { height: height.value } : {}));
   const row = (icon: IconName, label: string, to: Step, danger = false) => (
     <PressScale onPress={() => setStep(to)} accessibilityRole="button" accessibilityLabel={label}>

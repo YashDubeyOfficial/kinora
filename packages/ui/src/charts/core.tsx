@@ -384,9 +384,12 @@ export function useScrub(locate: (x: number, y: number) => number, { enabled = t
     y.value = py;
     index.value = locate(px, py);
   };
+  // What a tap left selected. Hover selects too, so a click must not undo it.
+  const kept = useSharedValue(-1);
   const leave = () => {
     'worklet';
     index.value = -1;
+    kept.value = -1;
   };
 
   const pan = usePanGesture({
@@ -415,8 +418,9 @@ export function useScrub(locate: (x: number, y: number) => number, { enabled = t
       'worklet';
       if (e.canceled) return;
       const next = locate(e.x, e.y);
-      if (next === index.value) leave();
-      else move(e.x, e.y);
+      if (next === kept.value) return leave();
+      move(e.x, e.y);
+      kept.value = next;
     },
   });
   const hover = useHoverGesture({

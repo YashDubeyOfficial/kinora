@@ -49,8 +49,9 @@ export function GaugeChart({ value, min = 0, max = 100, label, onChange, ticks =
     const deg = (Math.atan2(px - cx, cy - py) * 180) / Math.PI;
     return Math.round(Math.min(1, Math.max(0, (deg + SWEEP / 2) / SWEEP)) * 1000);
   }, { enabled: interactive && !!onChange, axis: 'both' });
+  const { index: scrubAt } = scrub;
   useAnimatedReaction(
-    () => scrub.index.value,
+    () => scrubAt.value,
     (now, before) => {
       if (onChange && now >= 0 && now !== before) scheduleOnRN(onChange, Math.round(min + (now / 1000) * (max - min)));
     },

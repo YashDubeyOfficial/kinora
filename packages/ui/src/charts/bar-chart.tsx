@@ -43,6 +43,7 @@ export function BarChart({
     'worklet';
     return nearest(centers, py);
   }, { enabled: interactive, onActiveChange, axis: 'x' });
+  const { index: scrubAt, presence: scrubShown } = scrub;
 
   const track = Skia.PathBuilder.Make();
   if (showTrack) for (const y of barY) track.addRRect(Skia.RRectXY(Skia.XYWHRect(0, y, plot.width, barHeight), 4, 4));
@@ -53,11 +54,11 @@ export function BarChart({
   });
   const touched = useDerivedValue(() => {
     const b = Skia.PathBuilder.Make();
-    const i = scrub.index.value;
+    const i = scrubAt.value;
     if (i >= 0) traceBarH(b, barY[i], 0, barHeight, widths.value[i] ?? 0);
     return b.build();
   });
-  const dim = useDerivedValue(() => 1 - scrub.presence.value * 0.62);
+  const dim = useDerivedValue(() => 1 - scrubShown.value * 0.62);
 
   return (
     <View style={style}>

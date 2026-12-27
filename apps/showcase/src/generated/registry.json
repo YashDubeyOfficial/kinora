@@ -180,7 +180,7 @@
    "spring"
   ],
   "keep": "the value label moving with the tip of its bar, and one color for one series",
-  "lines": 106,
+  "lines": 107,
   "props": [
    {
     "name": "data",
@@ -450,7 +450,7 @@
    "pinch"
   ],
   "keep": "hollow bodies for rising candles so direction never depends on color alone",
-  "lines": 151,
+  "lines": 152,
   "props": [
    {
     "name": "data",
@@ -658,7 +658,7 @@
    "spring"
   ],
   "keep": "the 24pt cap on column width, the rounded top with a square foot, and the stagger",
-  "lines": 135,
+  "lines": 136,
   "props": [
    {
     "name": "data",
@@ -1080,7 +1080,7 @@
    "spring"
   ],
   "keep": "the needle's overshoot, and ticks that light up as it passes",
-  "lines": 101,
+  "lines": 102,
   "props": [
    {
     "name": "value",
@@ -1211,7 +1211,7 @@
    "stagger"
   ],
   "keep": "one hue from light to dark, and the diagonal ripple",
-  "lines": 129,
+  "lines": 130,
   "props": [
    {
     "name": "data",
@@ -1349,7 +1349,7 @@
    "morph"
   ],
   "keep": "the monotone curve maths, the clip that dims the line after the finger, and the 2px stroke",
-  "lines": 178,
+  "lines": 179,
   "props": [
    {
     "name": "data",
@@ -1894,7 +1894,7 @@
    "morph"
   ],
   "keep": "one shared scale for every spoke, and selection by angle",
-  "lines": 153,
+  "lines": 154,
   "props": [
    {
     "name": "data",
@@ -2149,7 +2149,7 @@
    "nearest-point"
   ],
   "keep": "nearest-point selection instead of exact hits, and at most three color groups",
-  "lines": 168,
+  "lines": 169,
   "props": [
    {
     "name": "data",
@@ -2293,7 +2293,7 @@
    "gesture"
   ],
   "keep": "the missing axes, and the single dot on the latest value",
-  "lines": 54,
+  "lines": 55,
   "props": [
    {
     "name": "data",
@@ -2403,7 +2403,7 @@
    "morph"
   ],
   "keep": "the 2px surface-colored gap between layers, and the stacking order",
-  "lines": 129,
+  "lines": 130,
   "props": [
    {
     "name": "data",
@@ -2541,7 +2541,7 @@
    "morph"
   ],
   "keep": "the 2px gap between segments, and only the outer end being rounded",
-  "lines": 161,
+  "lines": 162,
   "props": [
    {
     "name": "data",
@@ -6903,7 +6903,7 @@
    "music"
   ],
   "keep": "one number from 0 to 1 that drives every part",
-  "lines": 110,
+  "lines": 112,
   "props": [
    {
     "name": "title",
@@ -6943,6 +6943,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -6961,7 +6962,7 @@
    "stack"
   ],
   "keep": "only three cards showing in the pile",
-  "lines": 93,
+  "lines": 95,
   "props": [
    {
     "name": "notices",
@@ -6992,6 +6993,7 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -7563,7 +7565,7 @@
    "reveal"
   ],
   "keep": "the growing circle holding a second full copy of the page",
-  "lines": 93,
+  "lines": 95,
   "props": [
    {
     "name": "duration",
@@ -7602,6 +7604,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -7659,7 +7662,7 @@
    "touch"
   ],
   "keep": "the back rows drawn first",
-  "lines": 81,
+  "lines": 82,
   "props": [
    {
     "name": "columns",

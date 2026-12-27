@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from '@kinora/ui/design';
 import { findItem } from '@/catalog';
 import { defaultsOf } from '@/shell/knobs';
@@ -17,7 +17,9 @@ export default function Preview() {
   if (!item) return <Missing />;
   return (
     <View flex={1} bg="background">
-      <Screen frame={item.demo.frame} inset={false}>{item.demo.render(defaultsOf(item.demo.controls), 0)}</Screen>
+      <SafeAreaInsetsContext.Provider value={isWeb ? insets : { ...insets, top: insets.top + 48 }}>
+        <Screen frame={item.demo.frame} inset={false}>{item.demo.render(defaultsOf(item.demo.controls), 0)}</Screen>
+      </SafeAreaInsetsContext.Provider>
       {isWeb ? null : (
         <LinkBox href={`/${item.section}/${item.slug}`} position="absolute" top={insets.top + 8} left={12} w={38} h={38} rounded="full" bg="background-strong" items="center" justify="center" accessibilityLabel="Back">
           <Icon name="chevron-left" />

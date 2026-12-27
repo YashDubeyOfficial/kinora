@@ -31,7 +31,7 @@ export function agentPrompt(item: RegistryItem): string {
 
 export function DetailPage({ item }: { item: CatalogItem }) {
   const { demo } = item;
-  const { gtLg, gtMd } = useMedia();
+  const { gtLg, gtMd, gtSm } = useMedia();
   const [values, setValues] = useState(() => defaultsOf(demo.controls));
   const [seed, setSeed] = useState(0);
   const [take, setTake] = useState(0);
@@ -46,7 +46,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
 
   const stage = (
     <YStack gap="4" items="center" w={gtLg ? 414 : '100%'} style={gtLg ? webStyle({ position: 'sticky', top: 24 }) : undefined}>
-      <View w="100%" bg="color-2" rounded="7" py="5" items="center" gap="4" borderWidth={1} borderColor="border-color">
+      <View w="100%" py={gtSm ? '5' : '0'} items="center" gap="4" {...(gtSm ? { bg: 'color-2', rounded: '7', borderWidth: 1, borderColor: 'border-color' } : null)}>
         <Swatches />
         <Phone key={take} ink={demo.ink}>
           <Screen frame={demo.frame}>{preview}</Screen>
@@ -96,7 +96,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
             <YStack gap="3">
               <Paragraph>One command copies the source into your project. Shared files come along once.</Paragraph>
               <CodeBlock title="Add it" code={`${brand.cli} add ${item.slug}`} />
-              <CodeBlock title="Packages it uses" code={`npx expo install ${item.packages.join(' ')}`} />
+              <CodeBlock prose title="Packages it uses" code={`npx expo install ${item.packages.join(' ')}`} />
             </YStack>
           ) : (
             <Source item={item} />
@@ -133,7 +133,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
 
       {related.length ? (
         <Block title="More like this">
-          <XStack flexWrap="wrap" gap="3">
+          <XStack flexWrap="wrap" mx="-2">
             {related.map((r) => <ItemCard key={r.slug} item={r} />)}
           </XStack>
         </Block>
@@ -247,9 +247,10 @@ function Neighbour({ item, icon, label }: { item?: CatalogItem; icon: IconName; 
 }
 
 /** Card used on the section pages and under "More like this". */
-export function ItemCard({ item, width = 210 }: { item: CatalogItem; width?: number }) {
+export function ItemCard({ item }: { item: CatalogItem }) {
+  const { gtSm, gtLg } = useMedia();
   return (
-    <LinkBox href={hrefFor(item)} width={width} grow={1} maxW={320} gap="2.5" p="2" rounded="6" bg="transparent hover:color-2 press:color-3">
+    <LinkBox href={hrefFor(item)} width={gtLg ? '25%' : gtSm ? '33.33%' : '50%'} gap="2.5" p="2" rounded="6" bg="transparent hover:color-2 press:color-3">
       <Thumb item={item} />
       <YStack px="1.5" pb="1.5">
         <Text fontSize="4" fontWeight="600">{item.title}</Text>

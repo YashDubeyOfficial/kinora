@@ -50,7 +50,7 @@
    "gesture",
    "spring"
   ],
-  "lines": 106,
+  "lines": 107,
   "files": [
    "charts/bar-chart.tsx",
    "charts/core.tsx",
@@ -125,7 +125,7 @@
    "gesture",
    "pinch"
   ],
-  "lines": 151,
+  "lines": 152,
   "files": [
    "charts/candlestick-chart.tsx",
    "charts/core.tsx",
@@ -194,7 +194,7 @@
    "gesture",
    "spring"
   ],
-  "lines": 135,
+  "lines": 136,
   "files": [
    "charts/column-chart.tsx",
    "charts/core.tsx",
@@ -306,7 +306,7 @@
    "gesture",
    "spring"
   ],
-  "lines": 101,
+  "lines": 102,
   "files": [
    "charts/gauge-chart.tsx",
    "charts/core.tsx",
@@ -343,7 +343,7 @@
    "gesture",
    "stagger"
   ],
-  "lines": 129,
+  "lines": 130,
   "files": [
    "charts/heatmap-chart.tsx",
    "charts/core.tsx",
@@ -380,7 +380,7 @@
    "gesture",
    "morph"
   ],
-  "lines": 178,
+  "lines": 179,
   "files": [
    "charts/line-chart.tsx",
    "charts/core.tsx",
@@ -528,7 +528,7 @@
    "gesture",
    "morph"
   ],
-  "lines": 153,
+  "lines": 154,
   "files": [
    "charts/radar-chart.tsx",
    "charts/core.tsx",
@@ -602,7 +602,7 @@
    "gesture",
    "nearest-point"
   ],
-  "lines": 168,
+  "lines": 169,
   "files": [
    "charts/scatter-chart.tsx",
    "charts/core.tsx",
@@ -638,7 +638,7 @@
    "skia",
    "gesture"
   ],
-  "lines": 54,
+  "lines": 55,
   "files": [
    "charts/sparkline.tsx",
    "charts/core.tsx",
@@ -675,7 +675,7 @@
    "gesture",
    "morph"
   ],
-  "lines": 129,
+  "lines": 130,
   "files": [
    "charts/stacked-area-chart.tsx",
    "charts/core.tsx",
@@ -712,7 +712,7 @@
    "gesture",
    "morph"
   ],
-  "lines": 161,
+  "lines": 162,
   "files": [
    "charts/stacked-bar-chart.tsx",
    "charts/core.tsx",
@@ -2860,7 +2860,7 @@
    "layout",
    "music"
   ],
-  "lines": 110,
+  "lines": 112,
   "files": [
    "laboratory/mini-player.tsx",
    "components/icon.tsx",
@@ -2884,6 +2884,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -2901,7 +2902,7 @@
    "list",
    "stack"
   ],
-  "lines": 93,
+  "lines": 95,
   "files": [
    "laboratory/notice-stack.tsx",
    "components/button.tsx",
@@ -2923,6 +2924,7 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -3335,7 +3337,7 @@
    "theme",
    "reveal"
   ],
-  "lines": 93,
+  "lines": 95,
   "files": [
    "laboratory/theme-ripple.tsx",
    "components/avatar.tsx",
@@ -3358,6 +3360,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -3412,7 +3415,7 @@
    "3d",
    "touch"
   ],
-  "lines": 81,
+  "lines": 82,
   "files": [
    "laboratory/wave-field.tsx",
    "laboratory/kit.tsx",

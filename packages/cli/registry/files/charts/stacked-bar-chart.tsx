@@ -66,10 +66,11 @@ export function StackedBarChart({
     'worklet';
     return nearest(centers, flat ? py : px);
   }, { enabled: interactive, onActiveChange, axis: flat ? 'both' : 'x' });
+  const { index: scrubAt, presence: scrubShown, x: scrubX, y: scrubY } = scrub;
   const cursor = useDerivedValue(() => {
-    const i = scrub.index.value >= 0 ? scrub.index.value : nearest(centers, flat ? scrub.y.value : scrub.x.value);
-    const target = flat ? Math.max(plot.left, scrub.x.value) : (centers[i] ?? 0) + bar / 2 - 6;
-    return scrub.presence.value < 0.05 ? target : withSpring(target, spring('quick'));
+    const i = scrubAt.value >= 0 ? scrubAt.value : nearest(centers, flat ? scrubY.value : scrubX.value);
+    const target = flat ? Math.max(plot.left, scrubX.value) : (centers[i] ?? 0) + bar / 2 - 6;
+    return scrubShown.value < 0.05 ? target : withSpring(target, spring('quick'));
   });
   const grid = useMemo(() => {
     if (!flat) return gridPath(plot, ticks.map(y));
