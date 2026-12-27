@@ -2,6 +2,6 @@
 export const brand = {
   name: 'Kinora',
   tagline: 'Components for React Native that move under your thumb.',
-  repo: 'https://github.com/YASH6004/kinora',
+  repo: 'https://github.com/YashDubeyOfficial/kinora',
   cli: 'npx kinora',
 };
