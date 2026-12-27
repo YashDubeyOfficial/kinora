@@ -1,0 +1,62 @@
+import type { ComponentType } from 'react';
+import { Aurora } from '@kinora/ui/laboratory/aurora';
+import { FractalGlass } from '@kinora/ui/laboratory/fractal-glass';
+import { Halftone } from '@kinora/ui/laboratory/halftone';
+import { HoloCard } from '@kinora/ui/laboratory/holo-card';
+import { InkMarble } from '@kinora/ui/laboratory/ink-marble';
+import { LiquidLens } from '@kinora/ui/laboratory/liquid-lens';
+import { Metaballs } from '@kinora/ui/laboratory/metaballs';
+import { SceneDissolve } from '@kinora/ui/laboratory/scene-dissolve';
+import { SoftSolids } from '@kinora/ui/laboratory/soft-solids';
+import { WaterRipple } from '@kinora/ui/laboratory/water-ripple';
+import { DotSphere } from '@kinora/ui/laboratory/dot-sphere';
+import { WaveField } from '@kinora/ui/laboratory/wave-field';
+import { RibbonKnot } from '@kinora/ui/laboratory/ribbon-knot';
+import { StarWarp } from '@kinora/ui/laboratory/star-warp';
+import { DoubleHelix } from '@kinora/ui/laboratory/double-helix';
+import { FourierSketch } from '@kinora/ui/laboratory/fourier-sketch';
+import { SpiroWheel } from '@kinora/ui/laboratory/spiro-wheel';
+import { MagnetGrid } from '@kinora/ui/laboratory/magnet-grid';
+import { Cloth } from '@kinora/ui/laboratory/cloth';
+import { BallPit } from '@kinora/ui/laboratory/ball-pit';
+import { SnakeGame } from '@kinora/ui/laboratory/snake-game';
+import type { Control, Demo } from './types';
+
+const range = (name: string, min: number, max: number, value: number, step = 1): Control => ({ type: 'number', name, min, max, step, value });
+
+/** Every experiment fills the screen and needs no data, so one line is enough. */
+function lab(slug: string, Component: ComponentType<any>, options: { controls?: Control[]; ink?: Demo['ink']; name?: string } = {}): Demo {
+  const name = options.name ?? slug.split('-').map((s) => s[0].toUpperCase() + s.slice(1)).join('');
+  return {
+    slug,
+    frame: 'fill',
+    ink: options.ink,
+    controls: options.controls,
+    render: (values) => <Component {...values} />,
+    usage: `import { ${name} } from './kinora/laboratory/${slug}';\n\n// Fills its parent\n<${name}${options.controls ? '$props\n' : ' '}/>`,
+  };
+}
+
+export const laboratory: Demo[] = [
+  lab('metaballs', Metaballs, { controls: [range('radius', 30, 110, 62), range('speed', 0, 3, 1, 0.1)] }),
+  lab('liquid-lens', LiquidLens, { controls: [range('radius', 40, 140, 78), range('power', 0, 0.8, 0.45, 0.05)] }),
+  lab('water-ripple', WaterRipple, { ink: 'light' }),
+  lab('ink-marble', InkMarble, { controls: [range('scale', 1, 6, 2.6, 0.1), range('speed', 0, 4, 1, 0.1)] }),
+  lab('aurora', Aurora, { ink: 'light', controls: [range('speed', 0, 4, 1, 0.1)] }),
+  lab('fractal-glass', FractalGlass, { controls: [range('ribs', 4, 40, 14), range('bend', 0, 0.6, 0.24, 0.02)] }),
+  lab('halftone', Halftone, { ink: 'dark', controls: [range('cell', 6, 28, 12)] }),
+  lab('scene-dissolve', SceneDissolve, { ink: 'light', controls: [range('duration', 400, 4000, 1300, 100)] }),
+  lab('holo-card', HoloCard),
+  lab('soft-solids', SoftSolids),
+  lab('dot-sphere', DotSphere, { controls: [range('count', 100, 1200, 620, 20), range('dot', 1, 8, 3.4, 0.2)] }),
+  lab('wave-field', WaveField, { controls: [range('columns', 10, 34, 22), range('speed', 0, 3, 1, 0.1)] }),
+  lab('ribbon-knot', RibbonKnot, { controls: [range('p', 1, 5, 2), range('q', 1, 7, 3), range('thickness', 8, 54, 34)] }),
+  lab('star-warp', StarWarp, { ink: 'light', controls: [range('count', 60, 500, 260, 20)] }),
+  lab('double-helix', DoubleHelix, { controls: [range('rungs', 12, 48, 30)] }),
+  lab('fourier-sketch', FourierSketch, { controls: [range('circles', 1, 100, 48)] }),
+  lab('spiro-wheel', SpiroWheel),
+  lab('magnet-grid', MagnetGrid, { controls: [range('spacing', 16, 48, 27)] }),
+  lab('cloth', Cloth, { controls: [range('gravity', 0, 3, 1, 0.1), range('wind', 0, 3, 0.5, 0.1)] }),
+  lab('ball-pit', BallPit, { controls: [range('bounce', 0, 0.95, 0.5, 0.05)] }),
+  lab('snake-game', SnakeGame, { controls: [range('speed', 2, 14, 6)] }),
+];

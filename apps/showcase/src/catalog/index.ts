@@ -1,6 +1,8 @@
 import registry from '../generated/registry.json';
 import { charts } from './charts';
 import { components } from './components';
+import { laboratory } from './laboratory';
+import { motion } from './motion';
 import type { Demo, RegistryItem, Section } from './types';
 
 export type { Control, Demo, RegistryItem, Section, Values } from './types';
@@ -17,7 +19,7 @@ export interface CatalogItem extends RegistryItem {
   demo: Demo;
 }
 
-const demos: Demo[] = [...charts, ...components];
+const demos: Demo[] = [...charts, ...components, ...motion, ...laboratory];
 const bySlug = new Map((registry as RegistryItem[]).map((r) => [r.slug, r]));
 
 /** Every item that has both source and a preview, in display order. */

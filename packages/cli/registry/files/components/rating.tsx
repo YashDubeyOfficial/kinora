@@ -6,6 +6,7 @@
  * @keep the partial fill while dragging, and the hop
  */
 import { useEffect } from 'react';
+import { View } from 'react-native';
 import { GestureDetector, usePanGesture, useSimultaneousGestures, useTapGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -56,8 +57,10 @@ export function Rating({ value, onValueChange, count = 5, size = 36, step = 1 }:
       scheduleOnRN(commit, Math.min(count, Math.max(step, Math.ceil(e.x / cell / step) * step)));
     },
   });
+  const gesture = useSimultaneousGestures(pan, tap);
   return (
-    <GestureDetector gesture={useSimultaneousGestures(pan, tap)}>
+    <View style={{ alignItems: 'flex-start' }}>
+    <GestureDetector gesture={gesture}>
       <Animated.View
         accessible
         accessibilityRole="adjustable"
@@ -65,11 +68,12 @@ export function Rating({ value, onValueChange, count = 5, size = 36, step = 1 }:
         accessibilityValue={{ min: 0, max: count, now: value, text: `${value} of ${count}` }}
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={(e) => commit(Math.min(count, Math.max(0, value + (e.nativeEvent.actionName === 'increment' ? step : -step))))}
-        style={{ flexDirection: 'row', alignSelf: 'flex-start', height: size + 10, alignItems: 'center' }}
+        style={{ flexDirection: 'row', height: size + 10, alignItems: 'center' }}
       >
         {Array.from({ length: count }, (_, i) => <Star key={i} index={i} at={at} size={size} cell={cell} />)}
       </Animated.View>
     </GestureDetector>
+    </View>
   );
 }
 

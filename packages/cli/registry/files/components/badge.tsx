@@ -59,7 +59,7 @@ export function Badge({ children, count, max = 99, look = 'soft', theme = 'accen
   const label = count === undefined ? children : count > max ? `${max}+` : String(count);
   return (
     <Theme name={theme}>
-      <Animated.View style={[{ alignSelf: 'flex-start' }, bump]}>
+      <Animated.View style={bump}>
         <Frame look={look} accessibilityLabel={count === undefined ? undefined : String(count)}>
           {dot ? <View w={6} h={6} rounded="full" bg={look === 'solid' ? 'on-color' : 'color-9'} /> : null}
           {count === undefined ? (

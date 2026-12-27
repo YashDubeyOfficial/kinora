@@ -1025,7 +1025,7 @@
    "svg",
    "spring"
   ],
-  "lines": 58,
+  "lines": 60,
   "files": [
    "components/checkbox.tsx",
    "design/animations.ts",
@@ -1288,7 +1288,7 @@
    "spring",
    "svg"
   ],
-  "lines": 98,
+  "lines": 102,
   "files": [
    "components/rating.tsx",
    "components/icon.tsx",
@@ -1323,7 +1323,7 @@
    "spring",
    "layout"
   ],
-  "lines": 77,
+  "lines": 79,
   "files": [
    "components/segmented-control.tsx",
    "components/icon.tsx",
@@ -1491,7 +1491,7 @@
    "spring",
    "hold"
   ],
-  "lines": 78,
+  "lines": 80,
   "files": [
    "components/stepper.tsx",
    "components/icon.tsx",
@@ -1650,6 +1650,1207 @@
    "react-native-reanimated",
    "react-native-safe-area-context",
    "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "arc-carousel",
+  "section": "motion",
+  "file": "motion/arc-carousel.tsx",
+  "name": "ArcCarousel",
+  "title": "Arc Carousel",
+  "category": "Carousels",
+  "description": "Cards ride the rim of a wheel far below the screen. Drag to turn it, flick to send several past.",
+  "tags": [
+   "gesture",
+   "3d",
+   "loop"
+  ],
+  "lines": 72,
+  "files": [
+   "motion/arc-carousel.tsx",
+   "motion/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "card-deck",
+  "section": "motion",
+  "file": "motion/card-deck.tsx",
+  "name": "CardDeck",
+  "title": "Card Deck",
+  "category": "Cards",
+  "description": "A pile you deal from. Throw the top card either way and it slides back in underneath.",
+  "tags": [
+   "gesture",
+   "spring",
+   "stack"
+  ],
+  "lines": 108,
+  "files": [
+   "motion/card-deck.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "coverflow",
+  "section": "motion",
+  "file": "motion/coverflow.tsx",
+  "name": "Coverflow",
+  "title": "Coverflow",
+  "category": "Carousels",
+  "description": "The middle cover faces you, and its neighbours turn away and tuck in behind it.",
+  "tags": [
+   "gesture",
+   "3d"
+  ],
+  "lines": 54,
+  "files": [
+   "motion/coverflow.tsx",
+   "motion/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "cube-carousel",
+  "section": "motion",
+  "file": "motion/cube-carousel.tsx",
+  "name": "CubeCarousel",
+  "title": "Cube Carousel",
+  "category": "Carousels",
+  "description": "Each page is one face of a cube. Swipe to turn it, stop half-way and you see the corner.",
+  "tags": [
+   "gesture",
+   "3d"
+  ],
+  "lines": 58,
+  "files": [
+   "motion/cube-carousel.tsx",
+   "motion/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "flip-card",
+  "section": "motion",
+  "file": "motion/flip-card.tsx",
+  "name": "FlipCard",
+  "title": "Flip Card",
+  "category": "Cards",
+  "description": "Two sides of one card. Tap to turn it, or drag it round and let go anywhere.",
+  "tags": [
+   "gesture",
+   "3d",
+   "spring"
+  ],
+  "lines": 71,
+  "files": [
+   "motion/flip-card.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "flip-reel",
+  "section": "motion",
+  "file": "motion/flip-reel.tsx",
+  "name": "FlipReel",
+  "title": "Flip Reel",
+  "category": "Carousels",
+  "description": "The hand-cranked viewer this library is named after. Frames stand on a spindle and flip past, so dragging plays a film.",
+  "tags": [
+   "gesture",
+   "3d",
+   "loop"
+  ],
+  "lines": 96,
+  "files": [
+   "motion/flip-reel.tsx",
+   "motion/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "marquee",
+  "section": "motion",
+  "file": "motion/marquee.tsx",
+  "name": "Marquee",
+  "title": "Marquee",
+  "category": "Loops",
+  "description": "A row that never ends. Grab it to scrub, throw it, and it eases back to its own pace.",
+  "tags": [
+   "gesture",
+   "loop"
+  ],
+  "lines": 69,
+  "files": [
+   "motion/marquee.tsx",
+   "motion/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "odometer",
+  "section": "motion",
+  "file": "motion/odometer.tsx",
+  "name": "Odometer",
+  "title": "Odometer",
+  "category": "Type",
+  "description": "Digits on wheels. Each one rolls the short way to its new value, the ones on the right first.",
+  "tags": [
+   "spring",
+   "type"
+  ],
+  "lines": 83,
+  "files": [
+   "motion/odometer.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "parallax-carousel",
+  "section": "motion",
+  "file": "motion/parallax-carousel.tsx",
+  "name": "ParallaxCarousel",
+  "title": "Parallax Carousel",
+  "category": "Carousels",
+  "description": "The picture moves slower than its frame, so every card looks like a window.",
+  "tags": [
+   "gesture",
+   "depth"
+  ],
+  "lines": 60,
+  "files": [
+   "motion/parallax-carousel.tsx",
+   "motion/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "scroll-stack",
+  "section": "motion",
+  "file": "motion/scroll-stack.tsx",
+  "name": "ScrollStack",
+  "title": "Scroll Stack",
+  "category": "Cards",
+  "description": "Cards pin to the top as you scroll and shrink back while the next one slides over them.",
+  "tags": [
+   "scroll",
+   "depth"
+  ],
+  "lines": 50,
+  "files": [
+   "motion/scroll-stack.tsx"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "text-reveal",
+  "section": "motion",
+  "file": "motion/text-reveal.tsx",
+  "name": "TextReveal",
+  "title": "Text Reveal",
+  "category": "Type",
+  "description": "Words arrive one after another. Rise, blur, flip or fall into place.",
+  "tags": [
+   "type",
+   "stagger"
+  ],
+  "lines": 72,
+  "files": [
+   "motion/text-reveal.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "tilt-card",
+  "section": "motion",
+  "file": "motion/tilt-card.tsx",
+  "name": "TiltCard",
+  "title": "Tilt Card",
+  "category": "Cards",
+  "description": "The card leans toward your finger and a highlight slides across it. Layers inside float at their own depth.",
+  "tags": [
+   "gesture",
+   "3d",
+   "depth"
+  ],
+  "lines": 104,
+  "files": [
+   "motion/tilt-card.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "wheel-picker",
+  "section": "motion",
+  "file": "motion/wheel-picker.tsx",
+  "name": "WheelPicker",
+  "title": "Wheel Picker",
+  "category": "Loops",
+  "description": "A drum of options you spin with a thumb. Rows bend away at the top and bottom and it stops on a whole one.",
+  "tags": [
+   "gesture",
+   "3d"
+  ],
+  "lines": 65,
+  "files": [
+   "motion/wheel-picker.tsx",
+   "motion/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "aurora",
+  "section": "laboratory",
+  "file": "laboratory/aurora.tsx",
+  "name": "Aurora",
+  "title": "Aurora",
+  "category": "Light",
+  "description": "Curtains of light over a dark horizon. Your finger pulls the glow along.",
+  "tags": [
+   "shader",
+   "touch"
+  ],
+  "lines": 70,
+  "files": [
+   "laboratory/aurora.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "ball-pit",
+  "section": "laboratory",
+  "file": "laboratory/ball-pit.tsx",
+  "name": "BallPit",
+  "title": "Ball Pit",
+  "category": "Physics",
+  "description": "Balls that pile up, push each other and scatter from your finger. Tap to drop one more.",
+  "tags": [
+   "skia",
+   "physics",
+   "touch"
+  ],
+  "lines": 139,
+  "files": [
+   "laboratory/ball-pit.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "cloth",
+  "section": "laboratory",
+  "file": "laboratory/cloth.tsx",
+  "name": "Cloth",
+  "title": "Cloth",
+  "category": "Physics",
+  "description": "A flag pinned along the top. Grab it anywhere, pull hard, let it swing.",
+  "tags": [
+   "skia",
+   "physics",
+   "touch"
+  ],
+  "lines": 149,
+  "files": [
+   "laboratory/cloth.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "dot-sphere",
+  "section": "laboratory",
+  "file": "laboratory/dot-sphere.tsx",
+  "name": "DotSphere",
+  "title": "Dot Sphere",
+  "category": "Space",
+  "description": "Points spread evenly over a ball with the golden angle. Spin it, or tap to send a wave across.",
+  "tags": [
+   "skia",
+   "3d",
+   "gesture"
+  ],
+  "lines": 65,
+  "files": [
+   "laboratory/dot-sphere.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "double-helix",
+  "section": "laboratory",
+  "file": "laboratory/double-helix.tsx",
+  "name": "DoubleHelix",
+  "title": "Double Helix",
+  "category": "Space",
+  "description": "Two strands winding round each other. Drag sideways to wind it, up to stretch it.",
+  "tags": [
+   "skia",
+   "3d",
+   "gesture"
+  ],
+  "lines": 70,
+  "files": [
+   "laboratory/double-helix.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "fourier-sketch",
+  "section": "laboratory",
+  "file": "laboratory/fourier-sketch.tsx",
+  "name": "FourierSketch",
+  "title": "Fourier Sketch",
+  "category": "Drawing",
+  "description": "Draw one line. A chain of spinning circles works out how to draw it back.",
+  "tags": [
+   "skia",
+   "drawing",
+   "maths"
+  ],
+  "lines": 173,
+  "files": [
+   "laboratory/fourier-sketch.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "fractal-glass",
+  "section": "laboratory",
+  "file": "laboratory/fractal-glass.tsx",
+  "name": "FractalGlass",
+  "title": "Fractal Glass",
+  "category": "Light",
+  "description": "Soft color behind ribbed glass. Move your finger and the color follows it through the ribs.",
+  "tags": [
+   "shader",
+   "touch",
+   "glass"
+  ],
+  "lines": 65,
+  "files": [
+   "laboratory/fractal-glass.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "halftone",
+  "section": "laboratory",
+  "file": "laboratory/halftone.tsx",
+  "name": "Halftone",
+  "title": "Halftone",
+  "category": "Light",
+  "description": "A print screen made of living dots. Press to push a bulge through it.",
+  "tags": [
+   "shader",
+   "touch",
+   "print"
+  ],
+  "lines": 73,
+  "files": [
+   "laboratory/halftone.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "holo-card",
+  "section": "laboratory",
+  "file": "laboratory/holo-card.tsx",
+  "name": "HoloCard",
+  "title": "Holo Card",
+  "category": "Light",
+  "description": "A foil trading card. Tilt it and the rainbow, the sparkle and the light all move differently.",
+  "tags": [
+   "shader",
+   "3d",
+   "gesture"
+  ],
+  "lines": 85,
+  "files": [
+   "laboratory/holo-card.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "ink-marble",
+  "section": "laboratory",
+  "file": "laboratory/ink-marble.tsx",
+  "name": "InkMarble",
+  "title": "Ink Marble",
+  "category": "Liquid",
+  "description": "Ink drifting through water, folded by its own noise. Drag to stir it.",
+  "tags": [
+   "shader",
+   "touch"
+  ],
+  "lines": 62,
+  "files": [
+   "laboratory/ink-marble.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "liquid-lens",
+  "section": "laboratory",
+  "file": "laboratory/liquid-lens.tsx",
+  "name": "LiquidLens",
+  "title": "Liquid Lens",
+  "category": "Liquid",
+  "description": "A drop of glass over a page. It magnifies, splits color at the rim and stretches with the speed of your finger.",
+  "tags": [
+   "shader",
+   "touch",
+   "glass"
+  ],
+  "lines": 78,
+  "files": [
+   "laboratory/liquid-lens.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "magnet-grid",
+  "section": "laboratory",
+  "file": "laboratory/magnet-grid.tsx",
+  "name": "MagnetGrid",
+  "title": "Magnet Grid",
+  "category": "Drawing",
+  "description": "A field of needles that all turn to look at your finger.",
+  "tags": [
+   "skia",
+   "touch"
+  ],
+  "lines": 75,
+  "files": [
+   "laboratory/magnet-grid.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "metaballs",
+  "section": "laboratory",
+  "file": "laboratory/metaballs.tsx",
+  "name": "Metaballs",
+  "title": "Metaballs",
+  "category": "Liquid",
+  "description": "Drops that melt together when they get close. One of them is yours to drag.",
+  "tags": [
+   "shader",
+   "touch",
+   "liquid"
+  ],
+  "lines": 72,
+  "files": [
+   "laboratory/metaballs.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "ribbon-knot",
+  "section": "laboratory",
+  "file": "laboratory/ribbon-knot.tsx",
+  "name": "RibbonKnot",
+  "title": "Ribbon Knot",
+  "category": "Space",
+  "description": "A tube tied through itself, drawn as short strokes from back to front.",
+  "tags": [
+   "skia",
+   "3d",
+   "gesture"
+  ],
+  "lines": 74,
+  "files": [
+   "laboratory/ribbon-knot.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "scene-dissolve",
+  "section": "laboratory",
+  "file": "laboratory/scene-dissolve.tsx",
+  "name": "SceneDissolve",
+  "title": "Scene Dissolve",
+  "category": "Light",
+  "description": "Four ways for one scene to become the next: burn, pixel, ripple and blinds. Tap to play them in turn.",
+  "tags": [
+   "shader",
+   "transition"
+  ],
+  "lines": 83,
+  "files": [
+   "laboratory/scene-dissolve.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "snake-game",
+  "section": "laboratory",
+  "file": "laboratory/snake-game.tsx",
+  "name": "SnakeGame",
+  "title": "Snake Game",
+  "category": "Physics",
+  "description": "The phone classic, steered with swipes. The body flows through corners instead of jumping between squares.",
+  "tags": [
+   "skia",
+   "game",
+   "gesture"
+  ],
+  "lines": 134,
+  "files": [
+   "laboratory/snake-game.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "soft-solids",
+  "section": "laboratory",
+  "file": "laboratory/soft-solids.tsx",
+  "name": "SoftSolids",
+  "title": "Soft Solids",
+  "category": "Space",
+  "description": "Real 3D from one shader. A ring, a box and a ball take turns, and you can spin them.",
+  "tags": [
+   "shader",
+   "3d",
+   "gesture"
+  ],
+  "lines": 77,
+  "files": [
+   "laboratory/soft-solids.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "spiro-wheel",
+  "section": "laboratory",
+  "file": "laboratory/spiro-wheel.tsx",
+  "name": "SpiroWheel",
+  "title": "Spiro Wheel",
+  "category": "Drawing",
+  "description": "The gear toy from the kitchen table. Drag to change the gears and watch the flower rebuild.",
+  "tags": [
+   "skia",
+   "drawing",
+   "maths"
+  ],
+  "lines": 79,
+  "files": [
+   "laboratory/spiro-wheel.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "star-warp",
+  "section": "laboratory",
+  "file": "laboratory/star-warp.tsx",
+  "name": "StarWarp",
+  "title": "Star Warp",
+  "category": "Space",
+  "description": "Flying through stars. Hold to jump to light speed and steer with your finger.",
+  "tags": [
+   "skia",
+   "3d",
+   "hold"
+  ],
+  "lines": 79,
+  "files": [
+   "laboratory/star-warp.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "water-ripple",
+  "section": "laboratory",
+  "file": "laboratory/water-ripple.tsx",
+  "name": "WaterRipple",
+  "title": "Water Ripple",
+  "category": "Liquid",
+  "description": "Tap the pool. Rings spread, cross each other and catch the light.",
+  "tags": [
+   "shader",
+   "touch",
+   "liquid"
+  ],
+  "lines": 75,
+  "files": [
+   "laboratory/water-ripple.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "wave-field",
+  "section": "laboratory",
+  "file": "laboratory/wave-field.tsx",
+  "name": "WaveField",
+  "title": "Wave Field",
+  "category": "Space",
+  "description": "A sea of posts seen from above. Your finger is a stone moving under the surface.",
+  "tags": [
+   "skia",
+   "3d",
+   "touch"
+  ],
+  "lines": 81,
+  "files": [
+   "laboratory/wave-field.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
    "react-native-worklets"
   ]
  }

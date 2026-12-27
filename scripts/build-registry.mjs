@@ -13,7 +13,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'packages/ui/src');
 const SECTIONS = ['charts', 'components', 'motion', 'laboratory', 'templates'];
 /** Shared files that are copied with a component but are not listed on their own. */
-const HELPERS = new Set(['charts/core.tsx', 'laboratory/kit.tsx', 'components/shared.tsx', 'templates/shared.tsx']);
+const HELPERS = new Set(['charts/core.tsx', 'motion/core.tsx', 'laboratory/kit.tsx', 'components/shared.tsx', 'templates/shared.tsx']);
 /** Always part of a React Native app. */
 const BUILT_IN = new Set(['react', 'react-native', 'react/jsx-runtime']);
 

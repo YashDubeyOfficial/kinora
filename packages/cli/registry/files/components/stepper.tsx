@@ -64,7 +64,8 @@ export function Stepper({ value, onValueChange, min = 0, max = 99, step = 1, lab
     </PressScale>
   );
   return (
-    <RNView accessibilityLabel={label} style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', padding: 4, borderRadius: tokens.radius['5'], backgroundColor: theme['color-3'] }}>
+    <RNView style={{ alignItems: 'flex-start' }}>
+    <RNView accessibilityLabel={label} style={{ flexDirection: 'row', alignItems: 'center', padding: 4, borderRadius: tokens.radius['5'], backgroundColor: theme['color-3'] }}>
       {button('minus', -step, value <= min)}
       <RNView style={{ width: 58, height: 40, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
         <Animated.View key={value} entering={(up ? FadeInDown : FadeInUp).duration(170)} exiting={(up ? FadeOutUp : FadeOutDown).duration(130)} style={{ position: 'absolute' }}>
@@ -72,6 +73,7 @@ export function Stepper({ value, onValueChange, min = 0, max = 99, step = 1, lab
         </Animated.View>
       </RNView>
       {button('plus', step, value >= max)}
+    </RNView>
     </RNView>
   );
 }

@@ -54,3 +54,43 @@
 - [Switch](/r/switch.json): The thumb stretches as you hold it and can be dragged across.
 - [Tabs](/r/tabs.json): Panels you can swipe between. The underline follows your finger and takes the width of each label on the way.
 - [Toast](/r/toast.json): Short messages that stack like cards at the top of the screen. Flick one up to dismiss it.
+
+## Motion
+
+- [Arc Carousel](/r/arc-carousel.json): Cards ride the rim of a wheel far below the screen. Drag to turn it, flick to send several past.
+- [Card Deck](/r/card-deck.json): A pile you deal from. Throw the top card either way and it slides back in underneath.
+- [Coverflow](/r/coverflow.json): The middle cover faces you, and its neighbours turn away and tuck in behind it.
+- [Cube Carousel](/r/cube-carousel.json): Each page is one face of a cube. Swipe to turn it, stop half-way and you see the corner.
+- [Flip Card](/r/flip-card.json): Two sides of one card. Tap to turn it, or drag it round and let go anywhere.
+- [Flip Reel](/r/flip-reel.json): The hand-cranked viewer this library is named after. Frames stand on a spindle and flip past, so dragging plays a film.
+- [Marquee](/r/marquee.json): A row that never ends. Grab it to scrub, throw it, and it eases back to its own pace.
+- [Odometer](/r/odometer.json): Digits on wheels. Each one rolls the short way to its new value, the ones on the right first.
+- [Parallax Carousel](/r/parallax-carousel.json): The picture moves slower than its frame, so every card looks like a window.
+- [Scroll Stack](/r/scroll-stack.json): Cards pin to the top as you scroll and shrink back while the next one slides over them.
+- [Text Reveal](/r/text-reveal.json): Words arrive one after another. Rise, blur, flip or fall into place.
+- [Tilt Card](/r/tilt-card.json): The card leans toward your finger and a highlight slides across it. Layers inside float at their own depth.
+- [Wheel Picker](/r/wheel-picker.json): A drum of options you spin with a thumb. Rows bend away at the top and bottom and it stops on a whole one.
+
+## Laboratory
+
+- [Aurora](/r/aurora.json): Curtains of light over a dark horizon. Your finger pulls the glow along.
+- [Ball Pit](/r/ball-pit.json): Balls that pile up, push each other and scatter from your finger. Tap to drop one more.
+- [Cloth](/r/cloth.json): A flag pinned along the top. Grab it anywhere, pull hard, let it swing.
+- [Dot Sphere](/r/dot-sphere.json): Points spread evenly over a ball with the golden angle. Spin it, or tap to send a wave across.
+- [Double Helix](/r/double-helix.json): Two strands winding round each other. Drag sideways to wind it, up to stretch it.
+- [Fourier Sketch](/r/fourier-sketch.json): Draw one line. A chain of spinning circles works out how to draw it back.
+- [Fractal Glass](/r/fractal-glass.json): Soft color behind ribbed glass. Move your finger and the color follows it through the ribs.
+- [Halftone](/r/halftone.json): A print screen made of living dots. Press to push a bulge through it.
+- [Holo Card](/r/holo-card.json): A foil trading card. Tilt it and the rainbow, the sparkle and the light all move differently.
+- [Ink Marble](/r/ink-marble.json): Ink drifting through water, folded by its own noise. Drag to stir it.
+- [Liquid Lens](/r/liquid-lens.json): A drop of glass over a page. It magnifies, splits color at the rim and stretches with the speed of your finger.
+- [Magnet Grid](/r/magnet-grid.json): A field of needles that all turn to look at your finger.
+- [Metaballs](/r/metaballs.json): Drops that melt together when they get close. One of them is yours to drag.
+- [Ribbon Knot](/r/ribbon-knot.json): A tube tied through itself, drawn as short strokes from back to front.
+- [Scene Dissolve](/r/scene-dissolve.json): Four ways for one scene to become the next: burn, pixel, ripple and blinds. Tap to play them in turn.
+- [Snake Game](/r/snake-game.json): The phone classic, steered with swipes. The body flows through corners instead of jumping between squares.
+- [Soft Solids](/r/soft-solids.json): Real 3D from one shader. A ring, a box and a ball take turns, and you can spin them.
+- [Spiro Wheel](/r/spiro-wheel.json): The gear toy from the kitchen table. Drag to change the gears and watch the flower rebuild.
+- [Star Warp](/r/star-warp.json): Flying through stars. Hold to jump to light speed and steer with your finger.
+- [Water Ripple](/r/water-ripple.json): Tap the pool. Rings spread, cross each other and catch the light.
+- [Wave Field](/r/wave-field.json): A sea of posts seen from above. Your finger is a stone moving under the surface.

@@ -1,0 +1,69 @@
+{
+ "slug": "scroll-stack",
+ "section": "motion",
+ "file": "motion/scroll-stack.tsx",
+ "name": "ScrollStack",
+ "title": "Scroll Stack",
+ "category": "Cards",
+ "description": "Cards pin to the top as you scroll and shrink back while the next one slides over them.",
+ "tags": [
+  "scroll",
+  "depth"
+ ],
+ "keep": "driving everything from the scroll offset, with no timers",
+ "lines": 50,
+ "props": [
+  {
+   "name": "data",
+   "type": "readonly T[]",
+   "required": true,
+   "default": null,
+   "description": ""
+  },
+  {
+   "name": "renderItem",
+   "type": "(item: T, index: number) => ReactNode",
+   "required": true,
+   "default": null,
+   "description": ""
+  },
+  {
+   "name": "itemHeight",
+   "type": "number",
+   "required": false,
+   "default": "300",
+   "description": ""
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "required": false,
+   "default": "16",
+   "description": "Space between cards before they stack."
+  },
+  {
+   "name": "peek",
+   "type": "number",
+   "required": false,
+   "default": "12",
+   "description": "How far each pinned card peeks out."
+  },
+  {
+   "name": "top",
+   "type": "number",
+   "required": false,
+   "default": "60",
+   "description": "Space above the first card."
+  }
+ ],
+ "files": [
+  {
+   "path": "motion/scroll-stack.tsx",
+   "content": "/**\n * @title Scroll Stack\n * @category Cards\n * @description Cards pin to the top as you scroll and shrink back while the next one slides over them.\n * @tags scroll, depth\n * @keep driving everything from the scroll offset, with no timers\n */\nimport type { ReactNode } from 'react';\nimport Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';\n\nexport interface ScrollStackProps<T> {\n  data: readonly T[];\n  renderItem: (item: T, index: number) => ReactNode;\n  /** @default 300 */\n  itemHeight?: number;\n  /** Space between cards before they stack. @default 16 */\n  gap?: number;\n  /** How far each pinned card peeks out. @default 12 */\n  peek?: number;\n  /** Space above the first card. @default 60 */\n  top?: number;\n}\n\nexport function ScrollStack<T>({ data, renderItem, itemHeight = 300, gap = 16, peek = 12, top = 60 }: ScrollStackProps<T>) {\n  const y = useSharedValue(0);\n  const onScroll = useAnimatedScrollHandler((e) => {\n    y.value = e.contentOffset.y;\n  });\n  const step = itemHeight + gap;\n  return (\n    <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: top, paddingHorizontal: 16, paddingBottom: itemHeight * 0.9 }}>\n      {data.map((item, i) => (\n        <Pinned key={i} {...{ y, index: i, count: data.length, step, gap, peek }} height={itemHeight}>\n          {renderItem(item, i)}\n        </Pinned>\n      ))}\n    </Animated.ScrollView>\n  );\n}\n\nfunction Pinned({ y, index, count, step, gap, peek, height, children }: { y: SharedValue<number>; index: number; count: number; step: number; gap: number; peek: number; height: number; children: ReactNode }) {\n  const style = useAnimatedStyle(() => {\n    const pin = index * step - index * peek;\n    const past = Math.max(0, y.value - pin);\n    const covered = Math.min(count - 1 - index, past / (step - peek));\n    return { transform: [{ translateY: past }, { scale: interpolate(covered, [0, 4], [1, 0.8], 'clamp') }], opacity: interpolate(covered, [2.4, 3.4], [1, 0], 'clamp') };\n  });\n  return <Animated.View style={[{ height, marginBottom: gap, zIndex: index, transformOrigin: 'center top' }, style]}>{children}</Animated.View>;\n}\n"
+  }
+ ],
+ "packages": [
+  "react-native-reanimated",
+  "react-native-worklets"
+ ]
+}
