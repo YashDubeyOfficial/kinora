@@ -21,7 +21,7 @@ npm install
 npm run web
 ```
 
-`npm run ios` and `npm run android` open the same app on a simulator or a phone.
+`npm run ios` and `npm run android` open the same app on a simulator or a phone. So far it has been checked in Chrome and on the iOS Simulator, not yet on Android.
 
 ## Add something to your app
 
