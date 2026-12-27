@@ -28,7 +28,7 @@ export function Accordion({ items, multiple = false, initial = [] }: AccordionPr
       {items.map((item, i) => (
         <RNView key={item.key} style={{ borderTopWidth: i === 0 ? 0 : 1, borderTopColor: theme['border-color'] }}>
           <Item title={item.title} open={open.includes(item.key)} onToggle={() => toggle(item.key)}>
-            {item.content}
+            {typeof item.content === 'string' ? <Text color="muted">{item.content}</Text> : item.content}
           </Item>
         </RNView>
       ))}

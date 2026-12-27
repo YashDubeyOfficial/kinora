@@ -76,10 +76,18 @@ const config = ts.getParsedCommandLineOfConfigFile(join(root, 'apps/showcase/tsc
 const program = ts.createProgram(entries.map((e) => join(src, e.file)), { ...config.options, noEmit: true });
 const checker = program.getTypeChecker();
 
+/** The component's own export, which may be cased differently from its file, as in Columns3DChart. */
+function exportOf(file, slug) {
+  const names = checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(join(src, file)))).map((s) => s.name);
+  const hit = names.find((n) => n.toLowerCase() === pascal(slug).toLowerCase()) ?? names.find((n) => n === `${pascal(slug)}Provider`);
+  if (!hit) throw new Error(`${file} does not export ${pascal(slug)}. It has ${names.join(', ')}`);
+  return hit;
+}
+
 function propsOf(file, slug) {
   const source = program.getSourceFile(join(src, file));
   const exported = checker.getExportsOfModule(checker.getSymbolAtLocation(source));
-  const symbol = exported.find((s) => s.name === `${pascal(slug)}Props`) ?? exported.find((s) => s.name.endsWith('Props'));
+  const symbol = exported.find((s) => s.name.toLowerCase() === `${pascal(slug)}Props`.toLowerCase()) ?? exported.find((s) => s.name.endsWith('Props'));
   if (!symbol) return [];
   return checker.getPropertiesOfType(checker.getDeclaredTypeOfSymbol(symbol)).flatMap((prop) => {
     const node = prop.declarations?.[0];
@@ -102,7 +110,7 @@ const items = entries.map(({ section, slug, file }) => {
   for (const field of ['title', 'category', 'description']) if (!meta[field]) throw new Error(`${file} has no @${field} in its header`);
   return {
     slug, section, file,
-    name: pascal(slug).replace(/^(\d)/, '_$1'),
+    name: exportOf(file, slug),
     title: meta.title,
     category: meta.category,
     description: meta.description,
@@ -137,7 +145,9 @@ rmSync(publicR, { recursive: true, force: true });
 for (const item of items) write(join(publicR, `${item.slug}.json`), { ...item, files: item.files.map((path) => ({ path, content: sources[path] })) });
 rmSync(cli, { recursive: true, force: true });
 write(join(cli, 'index.json'), items.map(({ props, keep, ...item }) => item));
-for (const file of new Set([...allFiles, ...readdirSync(join(src, 'design')).map((f) => `design/${f}`)])) {
+const design = readdirSync(join(src, 'design')).map((f) => `design/${f}`);
+write(join(cli, 'design.json'), design);
+for (const file of new Set([...allFiles, ...design])) {
   mkdirSync(dirname(join(cli, 'files', file)), { recursive: true });
   cpSync(join(src, file), join(cli, 'files', file));
 }

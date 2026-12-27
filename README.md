@@ -1,0 +1,73 @@
+# Kinora
+
+Animated components, charts and screens for React Native. They are drawn with Skia, moved by Reanimated and follow your finger. You copy the source into your app, so everything can be changed.
+
+![The Kinora showcase](docs/showcase.png)
+
+| | |
+|---|---|
+| **22 charts** | Line, area, stacked, column, bar, pie, doughnut, radar, radial, polar, scatter, bubble, candlestick, heatmap, treemap, gauge, rings, sparkline, 3D columns and a 3D surface. All of them respond to touch. |
+| **25 components** | Buttons, inputs, sheets, dialogs, tabs, sliders, toasts and the rest of what a screen needs. |
+| **13 motion pieces** | Arc, coverflow, cube and parallax carousels, a flip reel, card decks, wheel pickers, rolling numbers. |
+| **37 experiments** | Shaders, 3D, physics and interface ideas, together in the Laboratory. |
+| **6 templates** | Onboarding, sign up, wallet, sales, product and weather. |
+
+## Run the showcase
+
+You need Node 20 or newer.
+
+```bash
+npm install
+npm run web
+```
+
+`npm run ios` and `npm run android` open the same app on a simulator or a phone.
+
+## Add something to your app
+
+The `kinora` package is not on npm yet. Until it is, run the command from a clone, inside your own app:
+
+```bash
+node ../kinora/packages/cli/bin/kinora.mjs add line-chart arc-carousel
+```
+
+It copies the files into `kinora/`, prints the packages to install, and leaves files you have changed alone. `list` shows every name.
+
+Wrap your app once:
+
+```tsx
+import { createKinora, createThemes, KinoraProvider } from './kinora/design';
+
+const config = createKinora({ themes: createThemes({ accent: '#1f7ae0' }) });
+
+<KinoraProvider config={config}>
+  <App />
+</KinoraProvider>
+```
+
+One accent color produces the full light and dark themes and the chart colors.
+
+## Working on it
+
+```
+packages/ui/src/design       tokens, themes, fonts, primitives, springs
+packages/ui/src/charts       one file per chart, plus core.tsx
+packages/ui/src/components
+packages/ui/src/motion
+packages/ui/src/laboratory
+packages/ui/src/templates
+packages/cli                 the command, and the source it copies
+apps/showcase                the site and the app, built with Expo
+scripts                      builds the registry and takes the stills
+```
+
+To add a component, write one file in the right folder with the header the others have, add a preview in `apps/showcase/src/catalog`, and run `npm run registry`. The detail page, props table, agent prompt and CLI entry come from that. `npm run thumbs` takes its picture while the showcase is running.
+
+```bash
+npm run typecheck
+npm test
+```
+
+## License
+
+MIT

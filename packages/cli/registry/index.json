@@ -222,7 +222,7 @@
   "slug": "columns-3d-chart",
   "section": "charts",
   "file": "charts/columns-3d-chart.tsx",
-  "name": "Columns3dChart",
+  "name": "Columns3DChart",
   "title": "3D Columns Chart",
   "category": "3D",
   "description": "A field of extruded columns you can spin. Drag to orbit, tap a column to read it, let go and it keeps some momentum.",
@@ -740,7 +740,7 @@
   "slug": "surface-3d-chart",
   "section": "charts",
   "file": "charts/surface-3d-chart.tsx",
-  "name": "Surface3dChart",
+  "name": "Surface3DChart",
   "title": "3D Surface Chart",
   "category": "3D",
   "description": "A landscape made of your numbers. It rises out of a flat sheet, and one finger orbits it.",
@@ -1620,7 +1620,7 @@
   "slug": "toast",
   "section": "components",
   "file": "components/toast.tsx",
-  "name": "Toast",
+  "name": "ToastProvider",
   "title": "Toast",
   "category": "Feedback",
   "description": "Short messages that stack like cards at the top of the screen. Flick one up to dismiss it.",
@@ -1666,7 +1666,7 @@
    "3d",
    "loop"
   ],
-  "lines": 72,
+  "lines": 73,
   "files": [
    "motion/arc-carousel.tsx",
    "motion/core.tsx",
@@ -1905,7 +1905,7 @@
    "spring",
    "type"
   ],
-  "lines": 83,
+  "lines": 85,
   "files": [
    "motion/odometer.tsx",
    "design/animations.ts",

@@ -2,7 +2,7 @@
  "slug": "columns-3d-chart",
  "section": "charts",
  "file": "charts/columns-3d-chart.tsx",
- "name": "Columns3dChart",
+ "name": "Columns3DChart",
  "title": "3D Columns Chart",
  "category": "3D",
  "description": "A field of extruded columns you can spin. Drag to orbit, tap a column to read it, let go and it keeps some momentum.",

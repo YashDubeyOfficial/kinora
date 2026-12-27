@@ -89,7 +89,7 @@ function OdometerDemo({ size, currency }: { size: number; currency: boolean }) {
 export const motion: Demo[] = [
   {
     slug: 'arc-carousel',
-    controls: [range('radius', 260, 1400, 620, 20), range('itemWidth', 140, 280, 220, 10), range('gap', 0, 60, 18), range('sideScale', 0.6, 1, 0.9, 0.05), flag('loop', true)],
+    controls: [range('radius', 260, 1400, 900, 20), range('itemWidth', 140, 280, 220, 10), range('gap', 0, 60, 18), range('sideScale', 0.6, 1, 0.9, 0.05), flag('loop', true)],
     render: (v) => <Titled>{(set) => <ArcCarousel key={String(v.loop)} data={scenes} keyExtractor={byKey} renderItem={(s) => <Card scene={s} words={false} />} onIndexChange={set} itemHeight={300} {...v} />}</Titled>,
     usage: usage('ArcCarousel', 'arc-carousel', list('ArcCarousel')),
   },

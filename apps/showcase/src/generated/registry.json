@@ -793,7 +793,7 @@
   "slug": "columns-3d-chart",
   "section": "charts",
   "file": "charts/columns-3d-chart.tsx",
-  "name": "Columns3dChart",
+  "name": "Columns3DChart",
   "title": "3D Columns Chart",
   "category": "3D",
   "description": "A field of extruded columns you can spin. Drag to orbit, tap a column to read it, let go and it keeps some momentum.",
@@ -2669,7 +2669,7 @@
   "slug": "surface-3d-chart",
   "section": "charts",
   "file": "charts/surface-3d-chart.tsx",
-  "name": "Surface3dChart",
+  "name": "Surface3DChart",
   "title": "3D Surface Chart",
   "category": "3D",
   "description": "A landscape made of your numbers. It rises out of a flat sheet, and one finger orbits it.",
@@ -4663,7 +4663,7 @@
   "slug": "toast",
   "section": "components",
   "file": "components/toast.tsx",
-  "name": "Toast",
+  "name": "ToastProvider",
   "title": "Toast",
   "category": "Feedback",
   "description": "Short messages that stack like cards at the top of the screen. Flick one up to dismiss it.",
@@ -4727,7 +4727,7 @@
    "loop"
   ],
   "keep": "one shared angle for the whole wheel, and each card pivoting around the wheel's center instead of its own",
-  "lines": 72,
+  "lines": 73,
   "props": [
    {
     "name": "data",
@@ -4761,7 +4761,7 @@
     "name": "radius",
     "type": "number",
     "required": false,
-    "default": "620",
+    "default": "900",
     "description": "Radius of the wheel. Larger is flatter."
    },
    {
@@ -5330,7 +5330,7 @@
    "type"
   ],
   "keep": "digits keyed from the right, so 99 to 100 adds a wheel on the left",
-  "lines": 83,
+  "lines": 85,
   "props": [
    {
     "name": "value",
@@ -5359,6 +5359,13 @@
     "required": false,
     "default": "'heading'",
     "description": ""
+   },
+   {
+    "name": "color",
+    "type": "ThemeKey | (string & {})",
+    "required": false,
+    "default": "'color'",
+    "description": "Theme key or any color."
    }
   ],
   "files": [

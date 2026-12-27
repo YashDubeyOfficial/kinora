@@ -99,4 +99,10 @@ export const thumbs: Record<string, ImageSourcePropType | undefined> = {
   'theme-ripple': require('../../assets/thumbs/theme-ripple.jpg'),
   'water-ripple': require('../../assets/thumbs/water-ripple.jpg'),
   'wave-field': require('../../assets/thumbs/wave-field.jpg'),
+  'product-page': require('../../assets/thumbs/product-page.jpg'),
+  'sales-dashboard': require('../../assets/thumbs/sales-dashboard.jpg'),
+  'sign-up': require('../../assets/thumbs/sign-up.jpg'),
+  'travel-onboarding': require('../../assets/thumbs/travel-onboarding.jpg'),
+  'wallet-home': require('../../assets/thumbs/wallet-home.jpg'),
+  'weather-today': require('../../assets/thumbs/weather-today.jpg'),
 };

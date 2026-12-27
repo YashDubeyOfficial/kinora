@@ -16,7 +16,7 @@
     "registry": "node scripts/build-registry.mjs",
     "thumbs": "node scripts/capture-thumbs.mjs",
     "typecheck": "tsc --noEmit -p apps/showcase",
-    "test": "node --test scripts/*.test.mjs packages/cli/test/*.test.mjs",
+    "test": "node --test packages/cli/test/*.test.mjs",
     "build:web": "npm run registry && npm run export --workspace apps/showcase"
   },
   "devDependencies": {

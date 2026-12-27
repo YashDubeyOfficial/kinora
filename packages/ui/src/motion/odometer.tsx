@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Animated, { FadeIn, FadeOut, LinearTransition, useAnimatedStyle, useSharedValue, withDelay, withSpring, type SharedValue } from 'react-native-reanimated';
-import { spring, Text } from '../design';
+import { spring, Text, type ThemeKey } from '../design';
 
 export interface OdometerProps {
   value: number;
@@ -18,11 +18,13 @@ export interface OdometerProps {
   size?: number;
   /** @default 'heading' */
   font?: 'heading' | 'body' | 'mono';
+  /** Theme key or any color. @default 'color' */
+  color?: ThemeKey | (string & {});
 }
 
 const slide = LinearTransition.springify().damping(20).stiffness(200);
 
-export function Odometer({ value, format = (v) => v.toLocaleString('en-US'), size = 56, font = 'heading' }: OdometerProps) {
+export function Odometer({ value, format = (v) => v.toLocaleString('en-US'), size = 56, font = 'heading', color = 'color' }: OdometerProps) {
   const [width, setWidth] = useState(0);
   const text = format(value);
   const line = Math.round(size * 1.16);
@@ -37,11 +39,11 @@ export function Odometer({ value, format = (v) => v.toLocaleString('en-US'), siz
             const place = chars.length - i;
             return /\d/.test(c) ? (
               <Animated.View key={`d${place}`} layout={slide} entering={FadeIn.duration(200)} exiting={FadeOut.duration(120)}>
-                <Wheel digit={Number(c)} delay={(place - 1) * 28} {...{ size, line, width, font }} />
+                <Wheel digit={Number(c)} delay={(place - 1) * 28} {...{ size, line, width, font, color }} />
               </Animated.View>
             ) : (
               <Animated.View key={`c${place}${c}`} layout={slide} entering={FadeIn.duration(200)} exiting={FadeOut.duration(120)}>
-                <Text fontSize={size} lineHeight={line} fontFamily={font} fontWeight="700">{c}</Text>
+                <Text fontSize={size} lineHeight={line} fontFamily={font} fontWeight="700" color={color}>{c}</Text>
               </Animated.View>
             );
           })
@@ -50,7 +52,7 @@ export function Odometer({ value, format = (v) => v.toLocaleString('en-US'), siz
   );
 }
 
-function Wheel({ digit, delay, size, line, width, font }: { digit: number; delay: number; size: number; line: number; width: number; font: 'heading' | 'body' | 'mono' }) {
+function Wheel({ digit, delay, size, line, width, font, color }: { digit: number; delay: number; size: number; line: number; width: number; font: 'heading' | 'body' | 'mono'; color: string }) {
   const at = useSharedValue(0);
   useEffect(() => {
     const now = ((at.value % 10) + 10) % 10;
@@ -62,13 +64,13 @@ function Wheel({ digit, delay, size, line, width, font }: { digit: number; delay
   return (
     <View style={{ width, height: line }}>
       {Array.from({ length: 10 }, (_, n) => (
-        <Digit key={n} n={n} at={at} {...{ size, line, width, font }} />
+        <Digit key={n} n={n} at={at} {...{ size, line, width, font, color }} />
       ))}
     </View>
   );
 }
 
-function Digit({ n, at, size, line, width, font }: { n: number; at: SharedValue<number>; size: number; line: number; width: number; font: 'heading' | 'body' | 'mono' }) {
+function Digit({ n, at, size, line, width, font, color }: { n: number; at: SharedValue<number>; size: number; line: number; width: number; font: 'heading' | 'body' | 'mono'; color: string }) {
   const style = useAnimatedStyle(() => {
     let off = (((n - at.value) % 10) + 10) % 10;
     if (off > 5) off -= 10;
@@ -76,7 +78,7 @@ function Digit({ n, at, size, line, width, font }: { n: number; at: SharedValue<
   });
   return (
     <Animated.View style={[{ position: 'absolute', width, alignItems: 'center' }, style]}>
-      <Text fontSize={size} lineHeight={line} fontFamily={font} fontWeight="700" fontVariant={['tabular-nums']}>{n}</Text>
+      <Text fontSize={size} lineHeight={line} fontFamily={font} fontWeight="700" fontVariant={['tabular-nums']} color={color}>{n}</Text>
     </Animated.View>
   );
 }

@@ -66,7 +66,7 @@ export function WalletHome({ name = 'Mira', balance = 8420.55, payments = PAYMEN
       </XStack>
       <View items="center">
         <TiltCard width={326} height={200}>
-          <View flex={1} bg="accent-9" p="5" justify="space-between" overflow="hidden">
+          <View flex={1} rounded="7" bg="accent-9" p="5" justify="space-between" overflow="hidden">
             <View position="absolute" right={-50} top={-70} w={220} h={220} rounded="full" bg={colors[2]} opacity={0.9} />
             <View position="absolute" right={50} bottom={-120} w={220} h={220} rounded="full" bg={colors[1]} opacity={0.85} />
             <TiltLayer depth={24}><Text fontFamily="heading" fontSize="6" fontWeight="700" color="on-accent">Everyday</Text></TiltLayer>

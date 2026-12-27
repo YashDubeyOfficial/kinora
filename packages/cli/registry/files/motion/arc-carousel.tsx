@@ -15,7 +15,7 @@ export interface ArcCarouselProps<T> extends ReelProps<T> {
   itemWidth?: number;
   /** @default 300 */
   itemHeight?: number;
-  /** Radius of the wheel. Larger is flatter. @default 620 */
+  /** Radius of the wheel. Larger is flatter. @default 900 */
   radius?: number;
   /** Space between cards along the rim. @default 18 */
   gap?: number;
@@ -25,9 +25,10 @@ export interface ArcCarouselProps<T> extends ReelProps<T> {
   loop?: boolean;
 }
 
-export function ArcCarousel<T>({ data, renderItem, keyExtractor, onIndexChange, initial = 0, itemWidth = 220, itemHeight = 300, radius = 620, gap = 18, sideScale = 0.9, loop = true }: ArcCarouselProps<T>) {
-  // The angle one card and its gap take up on the rim.
-  const step = 2 * Math.asin(Math.min(1, (itemWidth + gap) / (2 * radius)));
+export function ArcCarousel<T>({ data, renderItem, keyExtractor, onIndexChange, initial = 0, itemWidth = 220, itemHeight = 300, radius = 900, gap = 18, sideScale = 0.9, loop = true }: ArcCarouselProps<T>) {
+  // The angle one card takes up, measured near its lower edge, where neighbours
+  // on a wheel come closest.
+  const step = 2 * Math.asin(Math.min(1, (itemWidth * (1 + sideScale) * 0.5 + gap) / (2 * Math.max(1, radius - itemHeight * 0.36))));
   const { position, pan, a11y } = useReel({ count: data.length, distance: itemWidth + gap, initial, loop, onIndexChange });
   const drop = radius * (1 - Math.cos(step));
   return (

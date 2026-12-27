@@ -2,7 +2,7 @@
  "slug": "toast",
  "section": "components",
  "file": "components/toast.tsx",
- "name": "Toast",
+ "name": "ToastProvider",
  "title": "Toast",
  "category": "Feedback",
  "description": "Short messages that stack like cards at the top of the screen. Flick one up to dismiss it.",

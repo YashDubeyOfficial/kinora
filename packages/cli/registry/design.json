@@ -1,0 +1,14 @@
+[
+ "design/animations.ts",
+ "design/color.ts",
+ "design/config.ts",
+ "design/fonts.ts",
+ "design/index.ts",
+ "design/palette.ts",
+ "design/primitives.tsx",
+ "design/provider.tsx",
+ "design/skia.tsx",
+ "design/styled.tsx",
+ "design/themes.ts",
+ "design/tokens.ts"
+]

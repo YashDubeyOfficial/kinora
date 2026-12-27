@@ -2,7 +2,7 @@
  "slug": "surface-3d-chart",
  "section": "charts",
  "file": "charts/surface-3d-chart.tsx",
- "name": "Surface3dChart",
+ "name": "Surface3DChart",
  "title": "3D Surface Chart",
  "category": "3D",
  "description": "A landscape made of your numbers. It rises out of a flat sheet, and one finger orbits it.",

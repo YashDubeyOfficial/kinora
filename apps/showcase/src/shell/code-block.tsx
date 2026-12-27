@@ -8,7 +8,7 @@ type Kind = 'plain' | 'comment' | 'string' | 'keyword' | 'number' | 'tag' | 'cal
 
 const TOKENS = new RegExp(
   [
-    /(\/\*[\s\S]*?\*\/|\/\/[^\n]*|(?:^|(?<=\n))#[^\n]*)/, // comment
+    /(\/\*[\s\S]*?\*\/|(?<!:)\/\/[^\n]*|(?:^|(?<=\n))#[^\n]*)/, // comment
     /(`(?:\\.|[^`\\])*`|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*")/, // string
     /\b(import|from|export|default|const|let|function|return|if|else|for|while|of|in|new|type|interface|extends|as|typeof|keyof|void|null|undefined|true|false|switch|case|break|continue|async|await)\b/, // keyword
     /\b(\d[\d_.]*(?:e-?\d+)?)\b/, // number
