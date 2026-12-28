@@ -17,7 +17,8 @@
     "thumbs": "node scripts/capture-thumbs.mjs",
     "typecheck": "tsc --noEmit -p apps/showcase",
     "test": "node --test packages/cli/test/*.test.mjs",
-    "build:web": "npm run registry && npm run export --workspace apps/showcase"
+    "build:web": "npm run registry && npm run export --workspace apps/showcase",
+    "build:pages": "npm run build:web && node scripts/pages.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1",

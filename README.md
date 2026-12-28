@@ -68,6 +68,10 @@ npm run typecheck
 npm test
 ```
 
+## Website
+
+The showcase is published to GitHub Pages by [a workflow](.github/workflows/pages.yml) on every push to `main`: https://yashdubeyofficial.github.io/kinora/. To build the same files yourself, run `KINORA_BASE=/kinora npm run build:pages`.
+
 ## Planned
 
 [TODO.md](TODO.md) lists what comes next.

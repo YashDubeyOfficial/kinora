@@ -7,7 +7,7 @@ Object.defineProperty(WebGL2RenderingContext.prototype, 'drawingBufferColorSpace
 
 // Skia runs on CanvasKit in the browser, and it must be ready before any
 // component that draws is imported.
-LoadSkiaWeb({ locateFile: (file: string) => `/${file}` })
+LoadSkiaWeb({ locateFile: (file: string) => `${process.env.EXPO_BASE_URL ?? ''}/${file}` })
   .then(() => import('expo-router/entry'))
   .catch((error: unknown) => {
     console.error('Skia failed to load', error);
