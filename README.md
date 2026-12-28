@@ -10,7 +10,7 @@ Animated components, charts and screens for React Native. They are drawn with Sk
 | **25 components** | Buttons, inputs, sheets, dialogs, tabs, sliders, toasts and the rest of what a screen needs. |
 | **13 motion pieces** | Arc, coverflow, cube and parallax carousels, a flip reel, card decks, wheel pickers, rolling numbers. |
 | **83 experiments** | Shaders, 3D, physics and interface ideas, together in the Laboratory. |
-| **6 templates** | Onboarding, sign up, wallet, sales, product and weather. |
+| **12 templates** | Onboarding, sign up, wallet, sales, product, weather, music, chat, health, recipe, focus and habits. |
 
 ## Run the showcase
 

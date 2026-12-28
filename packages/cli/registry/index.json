@@ -5182,6 +5182,212 @@
   ]
  },
  {
+  "slug": "chat-thread",
+  "section": "templates",
+  "file": "templates/chat-thread.tsx",
+  "name": "ChatThread",
+  "title": "Chat Thread",
+  "category": "Life",
+  "description": "A conversation that answers back. Bubbles spring in from their own side, and a double tap leaves a heart.",
+  "tags": [
+   "chat",
+   "keyboard",
+   "layout"
+  ],
+  "lines": 147,
+  "files": [
+   "templates/chat-thread.tsx",
+   "components/avatar.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "focus-timer",
+  "section": "templates",
+  "file": "templates/focus-timer.tsx",
+  "name": "FocusTimer",
+  "title": "Focus Timer",
+  "category": "Life",
+  "description": "Wind it up like a kitchen timer, press start, and the whole screen fills with color until the time is gone.",
+  "tags": [
+   "timer",
+   "gesture",
+   "skia"
+  ],
+  "lines": 146,
+  "files": [
+   "templates/focus-timer.tsx",
+   "components/shared.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "habit-garden",
+  "section": "templates",
+  "file": "templates/habit-garden.tsx",
+  "name": "HabitGarden",
+  "title": "Habit Garden",
+  "category": "Health",
+  "description": "Four small habits. Hold one to finish it for today and the month behind it grows another square.",
+  "tags": [
+   "habits",
+   "gesture",
+   "grid"
+  ],
+  "lines": 138,
+  "files": [
+   "templates/habit-garden.tsx",
+   "components/icon.tsx",
+   "motion/odometer.tsx",
+   "templates/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "health-rings",
+  "section": "templates",
+  "file": "templates/health-rings.tsx",
+  "name": "HealthRings",
+  "title": "Health Rings",
+  "category": "Health",
+  "description": "Three rings for the day, the week behind them and the small numbers underneath. Pick a day and all of it moves.",
+  "tags": [
+   "fitness",
+   "chart",
+   "dashboard"
+  ],
+  "lines": 105,
+  "files": [
+   "templates/health-rings.tsx",
+   "charts/core.tsx",
+   "charts/progress-ring-chart.tsx",
+   "charts/sparkline.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "motion/odometer.tsx",
+   "templates/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "music-player",
+  "section": "templates",
+  "file": "templates/music-player.tsx",
+  "name": "MusicPlayer",
+  "title": "Music Player",
+  "category": "Life",
+  "description": "Flick through covers to change the song, and drag along the wave to find your place in it.",
+  "tags": [
+   "music",
+   "carousel",
+   "gesture"
+  ],
+  "lines": 191,
+  "files": [
+   "templates/music-player.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "laboratory/kit.tsx",
+   "laboratory/scenery.tsx",
+   "motion/core.tsx",
+   "motion/coverflow.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "product-page",
   "section": "templates",
   "file": "templates/product-page.tsx",
@@ -5223,6 +5429,50 @@
   ],
   "packages": [
    "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "recipe-card",
+  "section": "templates",
+  "file": "templates/recipe-card.tsx",
+  "name": "RecipeCard",
+  "title": "Recipe Card",
+  "category": "Food",
+  "description": "Choose how many are eating and every amount rolls to match. Tick things off as they go in the pot.",
+  "tags": [
+   "food",
+   "list",
+   "stepper"
+  ],
+  "lines": 122,
+  "files": [
+   "templates/recipe-card.tsx",
+   "components/button.tsx",
+   "components/checkbox.tsx",
+   "components/icon.tsx",
+   "components/segmented-control.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "components/stepper.tsx",
+   "laboratory/scenery.tsx",
+   "motion/odometer.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
    "react-native-reanimated",
    "react-native-safe-area-context",
    "react-native-svg",

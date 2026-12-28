@@ -159,7 +159,13 @@
 
 ## Templates
 
+- [Chat Thread](/r/chat-thread.json): A conversation that answers back. Bubbles spring in from their own side, and a double tap leaves a heart.
+- [Focus Timer](/r/focus-timer.json): Wind it up like a kitchen timer, press start, and the whole screen fills with color until the time is gone.
+- [Habit Garden](/r/habit-garden.json): Four small habits. Hold one to finish it for today and the month behind it grows another square.
+- [Health Rings](/r/health-rings.json): Three rings for the day, the week behind them and the small numbers underneath. Pick a day and all of it moves.
+- [Music Player](/r/music-player.json): Flick through covers to change the song, and drag along the wave to find your place in it.
 - [Product Page](/r/product-page.json): Swipe the product around, choose a color and size, and the bag counts up.
+- [Recipe Card](/r/recipe-card.json): Choose how many are eating and every amount rolls to match. Tick things off as they go in the pot.
 - [Sales Dashboard](/r/sales-dashboard.json): One number to watch, how it moved, where it came from and when people buy.
 - [Sign Up](/r/sign-up.json): Name, email and password on one page, then a code. It checks as you type and only complains once you are done.
 - [Travel Onboarding](/r/travel-onboarding.json): Three pages you can drag, with a landscape that moves at its own pace behind the words.
