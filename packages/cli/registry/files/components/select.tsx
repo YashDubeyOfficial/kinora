@@ -70,8 +70,8 @@ export function Select<T extends string>({ options, value, onValueChange, placeh
         onPress={() => setOpen((o) => !o)}
         accessibilityRole="combobox"
         accessibilityLabel={label}
-        accessibilityState={{ expanded: open }}
-        accessibilityValue={{ text: chosen?.label ?? placeholder }}
+        aria-expanded={open}
+        aria-valuetext={chosen?.label ?? placeholder}
         style={{ height: 50, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, borderRadius: tokens.radius['4'], borderWidth: 1.5, borderColor: open ? theme['accent-9'] : theme['border-color-hover'], backgroundColor: theme['background-strong'] }}
       >
         <Text grow={1} color={chosen ? 'color' : 'muted'}>{chosen?.label ?? placeholder}</Text>
@@ -81,7 +81,7 @@ export function Select<T extends string>({ options, value, onValueChange, placeh
         <Animated.View pointerEvents={open ? 'auto' : 'none'} accessibilityElementsHidden={!open} style={[{ position: 'absolute', top: 56, left: 0, right: 0, padding: 6, borderRadius: tokens.radius['5'], borderWidth: 1, borderColor: theme['border-color'], backgroundColor: theme['background-strong'], overflow: 'hidden', boxShadow: `0 18px 40px -14px ${theme['shadow-color']}` }, list]}>
           <Animated.View style={[{ position: 'absolute', left: 6, right: 6, top: 6, height: ROW, borderRadius: tokens.radius['3'], backgroundColor: theme['color-3'] }, mark]} />
           {options.map((o, i) => (
-            <RNView key={o.value} accessible={open} accessibilityRole="menuitem" accessibilityState={{ selected: o.value === value }} accessibilityActions={[{ name: 'activate' }]} onAccessibilityAction={() => pick(i)} style={{ height: ROW, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10 }}>
+            <RNView key={o.value} accessible={open} accessibilityRole="menuitem" aria-selected={o.value === value} accessibilityActions={[{ name: 'activate' }]} onAccessibilityAction={() => pick(i)} style={{ height: ROW, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10 }}>
               <Text grow={1} fontWeight={o.value === value ? '600' : '400'}>{o.label}</Text>
               {o.value === value ? <Icon name="check" size={16} color="accent-9" /> : null}
             </RNView>

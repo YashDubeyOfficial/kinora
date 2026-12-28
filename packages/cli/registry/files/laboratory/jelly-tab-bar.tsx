@@ -53,7 +53,7 @@ export function JellyTabBar({ tabs = TABS, onChange }: JellyTabBarProps) {
         <XStack h={56} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} accessibilityRole="tablist">
           {width > 0 ? <Animated.View style={[{ position: 'absolute', top: 0, bottom: 0, borderRadius: 28, backgroundColor: theme['accent-9'] }, marker]} /> : null}
           {tabs.map((t, i) => (
-            <PressScale key={t.label} to={0.86} onPress={() => go(i)} accessibilityRole="tab" accessibilityLabel={t.label} accessibilityState={{ selected: i === index }} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+            <PressScale key={t.label} to={0.86} onPress={() => go(i)} accessibilityRole="tab" accessibilityLabel={t.label} aria-selected={i === index} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
               <Icon name={t.icon} color={i === index ? 'on-accent' : 'muted'} filled={i === index && t.icon === 'heart'} />
             </PressScale>
           ))}

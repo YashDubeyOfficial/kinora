@@ -42,7 +42,7 @@ export function Checkbox({ checked, onCheckedChange, label, size = 24, disabled 
       hitSlop={10}
       accessibilityRole="checkbox"
       accessibilityLabel={label}
-      accessibilityState={{ checked, disabled }}
+      aria-checked={checked} aria-disabled={disabled}
       style={{ flexDirection: 'row', alignItems: 'center', gap: 12, opacity: disabled ? 0.45 : 1 }}
     >
       <Animated.View style={{ width: size, height: size, borderRadius: size * 0.3, borderWidth: 1.5, borderColor: checked ? theme['accent-9'] : theme['color-7'], overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>

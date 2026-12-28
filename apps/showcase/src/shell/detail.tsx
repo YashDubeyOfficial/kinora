@@ -164,7 +164,7 @@ function Source({ item }: { item: RegistryItem }) {
     <YStack gap="3">
       <XStack gap="1" flexWrap="wrap">
         {item.files.map((f) => (
-          <View key={f} px="2.5" py="1.5" rounded="2" bg={f === file ? 'color-4' : 'transparent hover:color-3'} onPress={() => setFile(f)} accessibilityRole="tab" accessibilityState={{ selected: f === file }}>
+          <View key={f} px="2.5" py="1.5" rounded="2" bg={f === file ? 'color-4' : 'transparent hover:color-3'} onPress={() => setFile(f)} accessibilityRole="tab" aria-selected={f === file}>
             <Mono fontSize="2" color={f === file ? 'color' : 'muted'}>{f}</Mono>
           </View>
         ))}

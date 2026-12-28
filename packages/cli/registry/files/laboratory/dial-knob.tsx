@@ -61,7 +61,7 @@ export function DialKnob({ initial = 42, onChange }: DialKnobProps) {
   return (
     <YStack flex={1} items="center" justify="center" gap="4" bg="background">
       <GestureDetector gesture={pan}>
-        <Animated.View accessible accessibilityRole="adjustable" accessibilityLabel="Volume" accessibilityValue={{ min: 0, max: 100, now: shown }} accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => move(e.nativeEvent.actionName === 'increment' ? 0.05 : -0.05)} style={{ width: SIZE, height: SIZE }}>
+        <Animated.View accessible accessibilityRole="adjustable" accessibilityLabel="Volume" aria-valuemin={0} aria-valuemax={100} aria-valuenow={shown} accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => move(e.nativeEvent.actionName === 'increment' ? 0.05 : -0.05)} style={{ width: SIZE, height: SIZE }}>
           <Canvas style={{ width: SIZE, height: SIZE }}>
             {Array.from({ length: TICKS }, (_, i) => <Tick key={i} at={i / (TICKS - 1)} value={value} on={theme['accent-9']} off={theme['color-6']} />)}
             <Circle cx={C} cy={C + 14} r={92} color={theme['shadow-color']}><BlurMask blur={18} style="normal" /></Circle>

@@ -40,7 +40,7 @@ function Swatch({ hex, name, on, onPress }: { hex: string; name: string; on: boo
   const ring = useAnimatedStyle(() => ({ opacity: state.value, transform: [{ scale: 0.6 + state.value * 0.4 }] }));
   const dot = useAnimatedStyle(() => ({ transform: [{ scale: 1 - state.value * 0.22 }] }));
   return (
-    <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={name} style={{ width: 26, height: 26, alignItems: 'center', justifyContent: 'center' }}>
+    <Pressable onPress={onPress} accessibilityRole="radio" aria-checked={on} accessibilityLabel={name} style={{ width: 26, height: 26, alignItems: 'center', justifyContent: 'center' }}>
       <Animated.View style={[{ position: 'absolute', width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: hex }, ring]} />
       <Animated.View style={[{ width: 20, height: 20, borderRadius: 10, backgroundColor: hex }, dot]} />
     </Pressable>

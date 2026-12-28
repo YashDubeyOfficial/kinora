@@ -43,7 +43,7 @@ export function ProgressBar({ value, label, showValue = true, thickness = 8 }: P
   }, [waiting, value]);
   const fill = useAnimatedStyle(() => ({ width: Math.max(0, end.value - start.value) * width, transform: [{ translateX: start.value * width }] }));
   return (
-    <RNView accessible accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={waiting ? { text: 'Working' } : { min: 0, max: 100, now: Math.round(value) }} style={{ width: '100%', gap: 8 }}>
+    <RNView accessible accessibilityRole="progressbar" accessibilityLabel={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={waiting ? undefined : Math.round(value)} aria-valuetext={waiting ? 'Working' : undefined} style={{ width: '100%', gap: 8 }}>
       {label ? (
         <RNView style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text fontSize="3" fontWeight="500">{label}</Text>

@@ -51,7 +51,7 @@ export function LikeBurst({ count = 1283, size = 92, onChange }: LikeBurstProps)
   const color = theme['accent-9'];
   return (
     <YStack flex={1} items="center" justify="center" gap="4" bg="background">
-      <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel="Like" accessibilityState={{ selected: liked }} style={{ width: size * 1.8, height: size * 1.8, alignItems: 'center', justifyContent: 'center' }}>
+      <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel="Like" aria-selected={liked} style={{ width: size * 1.8, height: size * 1.8, alignItems: 'center', justifyContent: 'center' }}>
         <Animated.View pointerEvents="none" style={[{ position: 'absolute', width: size, height: size, borderRadius: size, borderColor: color }, ring]} />
         {Array.from({ length: DOTS }, (_, i) => <Dot key={i} index={i} size={size} color={series[i % 4]} burst={burst} />)}
         <Animated.View style={heart}>

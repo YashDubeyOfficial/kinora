@@ -62,7 +62,7 @@ export function ProductPage({ title = 'Ridge mug', price = 24, onAdd }: ProductP
           <Text fontWeight="600">{`Color: ${NAMES[color]}`}</Text>
           <XStack gap="3">
             {NAMES.map((n, i) => (
-              <View key={n} w={44} h={44} rounded="full" borderWidth={2} borderColor={i === color ? 'color' : 'transparent'} items="center" justify="center" onPress={() => setColor(i)} accessibilityRole="radio" accessibilityLabel={n} accessibilityState={{ checked: i === color }}>
+              <View key={n} w={44} h={44} rounded="full" borderWidth={2} borderColor={i === color ? 'color' : 'transparent'} items="center" justify="center" onPress={() => setColor(i)} accessibilityRole="radio" accessibilityLabel={n} aria-checked={i === color}>
                 <View w={34} h={34} rounded="full" bg={colors[i]} />
               </View>
             ))}

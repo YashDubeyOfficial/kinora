@@ -49,7 +49,7 @@ export function RadioGroup<T extends string>({ options, value, onValueChange, la
             }}
             accessibilityRole="radio"
             accessibilityLabel={o.label}
-            accessibilityState={{ checked: on }}
+            aria-checked={on}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12, minHeight: 48 }}
           >
             <Dot on={on} />

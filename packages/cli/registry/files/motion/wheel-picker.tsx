@@ -37,7 +37,7 @@ export function WheelPicker({ options, value, onValueChange, rowHeight = 42, vis
   const height = rowHeight * visible * 0.92;
   return (
     <GestureDetector gesture={pan}>
-      <Animated.View {...a11y} accessibilityLabel={label} accessibilityValue={{ text: options[index] }} style={{ flex: 1, height, justifyContent: 'center', overflow: 'hidden' }}>
+      <Animated.View {...a11y} accessibilityLabel={label} aria-valuetext={options[index]} style={{ flex: 1, height, justifyContent: 'center', overflow: 'hidden' }}>
         <View style={{ position: 'absolute', left: 0, right: 0, height: rowHeight, borderRadius: tokens.radius['3'], backgroundColor: theme['color-3'] }} />
         {options.map((o, i) => (
           <Row key={o + i} label={o} index={i} on={i === index} {...{ position, count: options.length, loop, rowHeight, visible }} />

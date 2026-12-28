@@ -72,7 +72,7 @@ export function ClockPicker({ initial = 610, step = 5, onChange }: ClockPickerPr
     <YStack flex={1} items="center" justify="center" gap="6" bg="background">
       <Text fontFamily="heading" fontSize="11" fontWeight="700" fontVariant={['tabular-nums']}>{show(shown)}</Text>
       <GestureDetector gesture={pan}>
-        <Animated.View accessible accessibilityRole="adjustable" accessibilityLabel="Time" accessibilityValue={{ text: show(shown) }} accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => move(e.nativeEvent.actionName === 'increment' ? step : -step)} style={{ width: SIZE, height: SIZE }}>
+        <Animated.View accessible accessibilityRole="adjustable" accessibilityLabel="Time" aria-valuetext={show(shown)} accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => move(e.nativeEvent.actionName === 'increment' ? step : -step)} style={{ width: SIZE, height: SIZE }}>
           <Canvas style={{ width: SIZE, height: SIZE }}>
             <Circle cx={C} cy={C} r={C - 2} color={theme['color-3']} />
             {Array.from({ length: 60 }, (_, i) => {

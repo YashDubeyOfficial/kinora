@@ -62,7 +62,7 @@ export function SegmentedControl<T extends string>({ options, value, onValueChan
             }}
             onPress={() => onValueChange?.(item.value)}
             accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
+            aria-selected={on}
             style={{ height, flexGrow: full ? 1 : 0, flexDirection: 'row', gap: 6, paddingHorizontal: size === 'sm' ? 10 : 14, alignItems: 'center', justifyContent: 'center' }}
           >
             {item.icon ? <Icon name={item.icon} size={size === 'sm' ? 14 : 16} color={on ? 'color' : 'muted'} /> : null}

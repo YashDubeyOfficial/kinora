@@ -93,7 +93,10 @@ export function useReel({ count, distance, initial = 0, loop = false, vertical =
   const a11y = {
     accessible: true,
     accessibilityRole: 'adjustable' as const,
-    accessibilityValue: { min: 1, max: count, now: index + 1, text: `${index + 1} of ${count}` },
+    'aria-valuemin': 1,
+    'aria-valuemax': count,
+    'aria-valuenow': index + 1,
+    'aria-valuetext': `${index + 1} of ${count}`,
     accessibilityActions: [{ name: 'increment' }, { name: 'decrement' }],
     onAccessibilityAction: (e: AccessibilityActionEvent) => go(e.nativeEvent.actionName === 'increment' ? 1 : -1),
   };

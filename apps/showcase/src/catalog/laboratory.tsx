@@ -55,6 +55,33 @@ import { CompareSlider } from '@kinora/ui/laboratory/compare-slider';
 import { SleepDial } from '@kinora/ui/laboratory/sleep-dial';
 import { LikeBurst } from '@kinora/ui/laboratory/like-burst';
 import { SkySwitch } from '@kinora/ui/laboratory/sky-switch';
+import { RainWindow } from '@kinora/ui/laboratory/rain-window';
+import { VoiceOrb } from '@kinora/ui/laboratory/voice-orb';
+import { Kaleidoscope } from '@kinora/ui/laboratory/kaleidoscope';
+import { BlackHole } from '@kinora/ui/laboratory/black-hole';
+import { Campfire } from '@kinora/ui/laboratory/campfire';
+import { TerrainFlight } from '@kinora/ui/laboratory/terrain-flight';
+import { FlowField } from '@kinora/ui/laboratory/flow-field';
+import { Fireworks } from '@kinora/ui/laboratory/fireworks';
+import { Flock } from '@kinora/ui/laboratory/flock';
+import { WaterLevel } from '@kinora/ui/laboratory/water-level';
+import { HarpStrings } from '@kinora/ui/laboratory/harp-strings';
+import { SolarSystem } from '@kinora/ui/laboratory/solar-system';
+import { MergeTiles } from '@kinora/ui/laboratory/merge-tiles';
+import { SlidePuzzle } from '@kinora/ui/laboratory/slide-puzzle';
+import { PrizeWheel } from '@kinora/ui/laboratory/prize-wheel';
+import { SplitFlap } from '@kinora/ui/laboratory/split-flap';
+import { PasscodePad } from '@kinora/ui/laboratory/passcode-pad';
+import { RulerPicker } from '@kinora/ui/laboratory/ruler-picker';
+import { SideDrawer } from '@kinora/ui/laboratory/side-drawer';
+import { ColorWheel } from '@kinora/ui/laboratory/color-wheel';
+import { SignaturePad } from '@kinora/ui/laboratory/signature-pad';
+import { MoodSlider } from '@kinora/ui/laboratory/mood-slider';
+import { StoryViewer } from '@kinora/ui/laboratory/story-viewer';
+import { MagnetLetters } from '@kinora/ui/laboratory/magnet-letters';
+import { TicketTear } from '@kinora/ui/laboratory/ticket-tear';
+import { DayRange } from '@kinora/ui/laboratory/day-range';
+import { BrickBreaker } from '@kinora/ui/laboratory/brick-breaker';
 import type { Control, Demo } from './types';
 
 const range = (name: string, min: number, max: number, value: number, step = 1): Control => ({ type: 'number', name, min, max, step, value });
@@ -129,4 +156,31 @@ export const laboratory: Demo[] = [
   lab('sleep-dial', SleepDial, { controls: [range('step', 5, 60, 5, 5)] }),
   lab('like-burst', LikeBurst, { controls: [range('size', 40, 140, 92, 2)] }),
   lab('sky-switch', SkySwitch, { controls: [range('width', 120, 310, 230, 10)] }),
+  lab('rain-window', RainWindow, { ink: 'light', controls: [range('rain', 0, 1, 0.6, 0.05)] }),
+  lab('voice-orb', VoiceOrb),
+  lab('kaleidoscope', Kaleidoscope, { ink: 'light', controls: [range('slices', 3, 14, 6)] }),
+  lab('black-hole', BlackHole, { ink: 'light', controls: [range('speed', 0, 4, 1, 0.1)] }),
+  lab('campfire', Campfire, { ink: 'light', controls: [range('heat', 0.4, 1.4, 1, 0.05)] }),
+  lab('terrain-flight', TerrainFlight, { controls: [range('speed', 0, 4, 1, 0.1), range('height', 0, 2, 1, 0.1)] }),
+  lab('flow-field', FlowField, { controls: [range('count', 60, 600, 300, 20), range('length', 4, 28, 14)] }),
+  lab('fireworks', Fireworks, { ink: 'light', controls: [range('sparks', 20, 160, 100, 5)] }),
+  lab('flock', Flock, { controls: [range('count', 20, 130, 90, 5), range('speed', 0.2, 2.5, 1, 0.1)] }),
+  lab('water-level', WaterLevel),
+  lab('harp-strings', HarpStrings, { controls: [range('strings', 4, 16, 11)] }),
+  lab('solar-system', SolarSystem, { controls: [range('speed', 0, 4, 1, 0.1)] }),
+  lab('merge-tiles', MergeTiles, { controls: [range('grid', 3, 6, 4)] }),
+  lab('slide-puzzle', SlidePuzzle, { controls: [range('grid', 2, 5, 3)] }),
+  lab('prize-wheel', PrizeWheel, { controls: [range('size', 220, 340, 320, 10)] }),
+  lab('split-flap', SplitFlap, { controls: [range('duration', 30, 260, 70, 10)] }),
+  lab('passcode-pad', PasscodePad),
+  lab('ruler-picker', RulerPicker),
+  lab('side-drawer', SideDrawer, { controls: [range('angle', 0, 60, 32, 2)] }),
+  lab('color-wheel', ColorWheel, { controls: [range('size', 200, 330, 290, 10)] }),
+  lab('signature-pad', SignaturePad, { controls: [range('ink', 2, 14, 6)] }),
+  lab('mood-slider', MoodSlider),
+  lab('story-viewer', StoryViewer, { ink: 'dark', controls: [range('seconds', 1, 10, 4)] }),
+  lab('magnet-letters', MagnetLetters, { controls: [range('force', 20, 200, 90, 10)] }),
+  lab('ticket-tear', TicketTear, { controls: [range('distance', 60, 260, 150, 10)] }),
+  lab('day-range', DayRange),
+  lab('brick-breaker', BrickBreaker, { controls: [range('speed', 0.5, 2, 1, 0.1), range('rows', 2, 8, 5)] }),
 ];

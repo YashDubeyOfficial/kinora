@@ -82,7 +82,7 @@ export function Switch({ value, onValueChange, disabled = false, size = 30, labe
         accessible
         accessibilityRole="switch"
         accessibilityLabel={label}
-        accessibilityState={{ checked: value, disabled }}
+        aria-checked={value} aria-disabled={disabled}
         accessibilityActions={[{ name: 'activate' }]}
         onAccessibilityAction={() => commit(!value)}
         style={[{ width, height: size, borderRadius: size / 2, padding: 3, opacity: disabled ? 0.45 : 1 }, track]}

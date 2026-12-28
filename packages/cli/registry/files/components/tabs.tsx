@@ -82,7 +82,7 @@ export function Tabs({ items, initial = 0, onChange, height = 180 }: TabsProps) 
               setBoxes((b) => (b[i]?.x === x && b[i]?.width === w ? b : Object.assign([...b], { [i]: { x, width: w } })));
             }}
             accessibilityRole="tab"
-            accessibilityState={{ selected: i === index }}
+            aria-selected={i === index}
             style={{ height: 44, justifyContent: 'center' }}
           >
             <Text fontSize="4" fontWeight="600" color={i === index ? 'color' : 'muted'} transition="quick">{item.label}</Text>

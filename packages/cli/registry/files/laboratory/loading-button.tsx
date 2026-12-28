@@ -41,7 +41,7 @@ export function LoadingButton({ label = 'Send payment', onPress = wait }: Loadin
   const box = useAnimatedStyle(() => ({ width: width.value, backgroundColor: interpolateColor(tone.value, [0, 1, 2], [theme['accent-9'], theme.good, theme.critical]) }));
   return (
     <YStack flex={1} items="center" justify="center" bg="background">
-      <PressScale onPress={run} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ busy: state === 'busy' }}>
+      <PressScale onPress={run} accessibilityRole="button" accessibilityLabel={label} aria-busy={state === 'busy'}>
         <Animated.View style={[{ height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }, box]}>
           <Animated.View key={state} entering={FadeInDown.springify().damping(20).stiffness(260)} exiting={FadeOutUp.duration(140)} style={{ position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             {state === 'busy' ? <Spinner color={theme['on-accent']} /> : state === 'idle' ? <Text fontSize="5" fontWeight="600" color="on-accent" numberOfLines={1}>{label}</Text> : (

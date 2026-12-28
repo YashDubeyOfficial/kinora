@@ -65,7 +65,7 @@ export function Rating({ value, onValueChange, count = 5, size = 36, step = 1 }:
         accessible
         accessibilityRole="adjustable"
         accessibilityLabel="Rating"
-        accessibilityValue={{ min: 0, max: count, now: value, text: `${value} of ${count}` }}
+        aria-valuemin={0} aria-valuemax={count} aria-valuenow={value} aria-valuetext={`${value} of ${count}`}
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
         onAccessibilityAction={(e) => commit(Math.min(count, Math.max(0, value + (e.nativeEvent.actionName === 'increment' ? step : -step))))}
         style={{ flexDirection: 'row', height: size + 10, alignItems: 'center' }}

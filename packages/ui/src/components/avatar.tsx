@@ -61,7 +61,7 @@ export function AvatarGroup({ people, size = 44, max = 5 }: AvatarGroupProps) {
   const count = shown.length + (rest > 0 ? 1 : 0);
   const closed = size * 0.68;
   return (
-    <Pressable onPress={() => setOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={people.map((p) => p.name).join(', ')} style={{ height: size + 4, width: (count - 1) * (size + 6) + size + 4 }}>
+    <Pressable onPress={() => setOpen((o) => !o)} accessibilityRole="button" aria-expanded={open} accessibilityLabel={people.map((p) => p.name).join(', ')} style={{ height: size + 4, width: (count - 1) * (size + 6) + size + 4 }}>
       {shown.map((p, i) => (
         <Slot key={p.name} index={i} z={count - i} spread={spread} closed={closed} size={size} ring={theme['background-strong']}>
           <Avatar {...p} size={size} />

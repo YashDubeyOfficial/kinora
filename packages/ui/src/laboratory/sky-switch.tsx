@@ -68,7 +68,7 @@ export function SkySwitch({ width = 230, onChange }: SkySwitchProps) {
     <Theme name={night ? 'dark' : 'light'}>
       <YStack flex={1} items="center" justify="center" gap="7" bg="background">
         <GestureDetector gesture={gesture}>
-          <Animated.View accessible accessibilityRole="switch" accessibilityLabel="Night" accessibilityState={{ checked: night }} style={[{ width, height: h, borderRadius: h, overflow: 'hidden', boxShadow: 'inset 0 6px 14px rgba(0, 0, 0, 0.35)' }, sky]}>
+          <Animated.View accessible accessibilityRole="switch" accessibilityLabel="Night" aria-checked={night} style={[{ width, height: h, borderRadius: h, overflow: 'hidden', boxShadow: 'inset 0 6px 14px rgba(0, 0, 0, 0.35)' }, sky]}>
             <Animated.View style={[{ position: 'absolute', left: pad, top: pad, width: ball, height: ball }, halo]}>
               {[2.7, 2.1, 1.5].map((k) => <RNView key={k} style={{ position: 'absolute', width: ball * k, height: ball * k, left: (ball * (1 - k)) / 2, top: (ball * (1 - k)) / 2, borderRadius: ball * k, backgroundColor: 'rgba(255, 255, 255, 0.11)' }} />)}
             </Animated.View>

@@ -44,7 +44,7 @@ function Item({ title, open, onToggle, children }: { title: string; open: boolea
   const turn = useAnimatedStyle(() => ({ transform: [{ rotate: `${at.value * 180}deg` }] }));
   return (
     <>
-      <Pressable onPress={onToggle} accessibilityRole="button" accessibilityState={{ expanded: open }} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 12 }}>
+      <Pressable onPress={onToggle} accessibilityRole="button" aria-expanded={open} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 12 }}>
         <Text fontSize="4" fontWeight="600" grow={1} shrink={1}>{title}</Text>
         <Animated.View style={turn}><Icon name="chevron-down" size={18} color="muted" /></Animated.View>
       </Pressable>

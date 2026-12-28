@@ -76,7 +76,7 @@ function Body({ children, onPress, look = 'solid', size = 'md', icon, iconAfter,
   const ink = themed && look === 'solid' ? 'on-color' : INK[look];
   const px = size === 'sm' ? 16 : 18;
   return (
-    <PressScale onPress={onPress} disabled={disabled || loading} accessibilityRole="button" accessibilityState={{ disabled, busy: loading }} style={full ? { width: '100%' } : undefined}>
+    <PressScale onPress={onPress} disabled={disabled || loading} accessibilityRole="button" aria-disabled={disabled} aria-busy={loading} style={full ? { width: '100%' } : undefined}>
       <Frame look={look} size={size} round={round} full={full} opacity={disabled ? 0.45 : 1} {...(themed && look === 'solid' ? { bg: 'color-9' } : null)}>
         <RNView style={{ flexDirection: 'row', alignItems: 'center', gap: 8, opacity: loading ? 0 : 1 }}>
           {icon ? <Icon name={icon} size={px} color={values[ink]} /> : null}

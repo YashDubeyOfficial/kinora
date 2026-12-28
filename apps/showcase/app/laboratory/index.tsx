@@ -47,7 +47,7 @@ export default function Laboratory() {
                 {items.map((i) => {
                   const on = i.slug === open;
                   return (
-                    <View key={i.slug} px="3" h={34} justify="center" rounded="full" borderWidth={1} borderColor={on ? 'accent-9' : 'border-color'} bg={on ? 'accent-9' : 'transparent hover:color-3'} onPress={() => setOpen(on ? null : i.slug)} accessibilityRole="button" accessibilityState={{ selected: on }}>
+                    <View key={i.slug} px="3" h={34} justify="center" rounded="full" borderWidth={1} borderColor={on ? 'accent-9' : 'border-color'} bg={on ? 'accent-9' : 'transparent hover:color-3'} onPress={() => setOpen(on ? null : i.slug)} accessibilityRole="button" aria-selected={on}>
                       <Text fontSize="3" color={on ? 'on-accent' : 'color'}>{i.title}</Text>
                     </View>
                   );

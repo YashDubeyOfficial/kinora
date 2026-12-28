@@ -33,7 +33,7 @@ export function ChipGroup<T extends string>({ options, value, onValueChange, sin
             <Pressable
               onPress={() => onValueChange?.(on ? value.filter((v) => v !== o) : single ? [o] : [...value, o])}
               accessibilityRole={single ? 'radio' : 'checkbox'}
-              accessibilityState={{ checked: on }}
+              aria-checked={on}
               style={{ height: 36, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, borderRadius: Math.min(18, tokens.radius['8']), borderWidth: 1.5, borderColor: on ? theme['accent-9'] : theme['border-color-hover'], backgroundColor: on ? theme['accent-3'] : 'transparent' }}
             >
               {on ? (

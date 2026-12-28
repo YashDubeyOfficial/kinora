@@ -615,7 +615,7 @@ export function Legend({ items, hidden, onToggle }: { items: { label: string; co
             transition="quick"
             onPress={onToggle ? () => onToggle(i) : undefined}
             accessibilityRole={onToggle ? 'switch' : undefined}
-            accessibilityState={onToggle ? { checked: !off } : undefined}
+            aria-checked={onToggle ? !off : undefined}
           >
             <RNView style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: item.color }} />
             <Text fontSize="2" color="muted">
