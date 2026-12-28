@@ -22,7 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (path.startsWith('/preview')) return <>{children}</>;
 
   return (
-    <XStack flex={1} bg="background" pt={insets.top}>
+    <XStack flex={1} bg="background" pt={insets.top} pl={insets.left} pr={insets.right}>
       {gtMd ? (
         <View w={252} borderRightWidth={1} borderRightColor="border-color">
           <Sidebar />
@@ -60,7 +60,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Animated.View entering={FadeIn.duration(180)} exiting={FadeOut.duration(160)} style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0, 0, 0, 0.4)', zIndex: 10 }]}>
             <Pressable style={{ flex: 1 }} onPress={() => setOpen(false)} accessibilityLabel="Close menu" />
           </Animated.View>
-          <Animated.View entering={SlideInLeft.duration(260)} exiting={SlideOutLeft.duration(200)} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: 292, zIndex: 11, backgroundColor: theme.background, paddingTop: insets.top }}>
+          <Animated.View entering={SlideInLeft.duration(260)} exiting={SlideOutLeft.duration(200)} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: 292 + insets.left, paddingLeft: insets.left, zIndex: 11, backgroundColor: theme.background, paddingTop: insets.top }}>
             <Sidebar onNavigate={() => setOpen(false)} />
           </Animated.View>
         </>

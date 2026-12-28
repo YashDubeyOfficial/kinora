@@ -36,6 +36,7 @@ export const thumbs: Record<string, ImageSourcePropType | undefined> = {
   'icon': require('../../assets/thumbs/icon.jpg'),
   'input': require('../../assets/thumbs/input.jpg'),
   'otp-input': require('../../assets/thumbs/otp-input.jpg'),
+  'panes': require('../../assets/thumbs/panes.jpg'),
   'progress-bar': require('../../assets/thumbs/progress-bar.jpg'),
   'radio-group': require('../../assets/thumbs/radio-group.jpg'),
   'rating': require('../../assets/thumbs/rating.jpg'),

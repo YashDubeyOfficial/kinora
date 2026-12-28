@@ -122,6 +122,29 @@ export const docs: { slug: string; title: string; lead: string; body: () => Reac
     ),
   },
   {
+    slug: 'foldables',
+    title: 'Foldables',
+    lead: 'Screens that open into two panes, keep clear of the fold, and remember what you were doing.',
+    body: () => (
+      <>
+        <P>Every template already does this. Open one, choose Foldable above the preview, then close, half open and turn it.</P>
+        <Part title="Two panes">
+          <P>Panes is one column on a phone and two on anything wider. The gap between them falls on the fold.</P>
+          <CodeBlock title="mail.tsx" code={`import { Panes } from './kinora/components/panes';\n\n<Panes\n  first={<Inbox />}\n  second={<Message />}\n/>`} />
+          <Rows rows={[['fill', 'Two halves that fill the screen, side by side or one above the other.'], ['minWidth', 'The width where the second pane appears. It is 600 points unless you change it.'], ['useWide()', 'True while there is room for two panes.']]} />
+        </Part>
+        <Part title="The hinge">
+          <P>To know how far the device is folded, install expo-hinge and hand its value to FoldProvider at the top of your app.</P>
+          <CodeBlock title="Terminal" code="npx expo install expo-hinge" />
+          <CodeBlock title="app.tsx" code={`import { useHinge } from 'expo-hinge';\nimport { FoldProvider } from './kinora/design';\n\nexport default function App() {\n  const hinge = useHinge();\n  return (\n    <FoldProvider hinge={hinge}>\n      <Home />\n    </FoldProvider>\n  );\n}`} />
+          <Rows rows={[['width, height', 'The size of the screen. Choose layouts with these.'], ['posture', 'flat, folded, half or open. A device without a hinge is flat.'], ['angle', 'Degrees between the halves, from 0 to 180. Use it for effects, because it changes all the time.']]} />
+          <CodeBlock title="lid.tsx" code={`const { posture, angle } = useFold();`} />
+        </Part>
+        <Part title="Keep people in their place"><P>Opening the screen should never lose anything. Show the same components in both layouts, and keep what someone typed or chose in the screen above the panes.</P></Part>
+      </>
+    ),
+  },
+  {
     slug: 'cli',
     title: 'CLI',
     lead: 'Copies source into your app. It works offline and leaves your changes alone.',

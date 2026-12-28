@@ -11,6 +11,7 @@ import { HeatmapChart } from '../charts/heatmap-chart';
 import { LineChart } from '../charts/line-chart';
 import { Sparkline } from '../charts/sparkline';
 import { SegmentedControl } from '../components/segmented-control';
+import { Panes } from '../components/panes';
 import { Heading, Surface, Text, View, XStack, YStack } from '../design';
 import { Odometer } from '../motion/odometer';
 import { Scroller } from './shared';
@@ -40,31 +41,43 @@ export function SalesDashboard() {
   return (
     <Scroller gap={16}>
       <Heading level={2}>Sales</Heading>
-      <SegmentedControl options={['Week', 'Month', 'Year']} value={period} onValueChange={setPeriod} full />
-      <Surface gap="3">
-        <XStack justify="space-between" items="flex-end">
-          <YStack><Text color="muted" fontSize="3">Revenue</Text><Odometer value={total} size={38} format={(v) => `$${Math.round(v).toLocaleString('en-US')}`} /></YStack>
-          <Text color="accent-11" fontWeight="600">{`${change} on last ${period.toLowerCase()}`}</Text>
-        </XStack>
-        <LineChart data={rows} x="day" series={[{ key: 'now', label: `This ${period.toLowerCase()}` }, { key: 'before', label: 'Before' }]} fill height={210} formatValue={(v) => `$${v.toLocaleString('en-US')}`} />
-      </Surface>
-      <XStack gap="3">
-        {([['Orders', Math.round(total / 38), now], ['Visitors', Math.round(total * 1.7), before]] as const).map(([label, value, trend]) => (
-          <Surface key={label} flex={1} gap="1">
-            <Text color="muted" fontSize="3">{label}</Text>
-            <Odometer value={value} size={24} />
-            <Sparkline data={[...trend]} height={40} />
-          </Surface>
-        ))}
-      </XStack>
-      <Surface gap="3">
-        <Heading level={4}>Where it came from</Heading>
-        <DoughnutChart data={[{ label: 'Shop', value: Math.round(unit * 480) }, { label: 'App', value: Math.round(unit * 310) }, { label: 'Market', value: Math.round(unit * 130) }, { label: 'Wholesale', value: Math.round(unit * 80) }]} totalLabel="Total" height={210} />
-      </Surface>
-      <Surface gap="3">
-        <Heading level={4}>When people buy</Heading>
-        <HeatmapChart data={BUSY} rows={DAYS} columns={HOURS} />
-      </Surface>
+      <Panes
+        gap={16}
+        stackGap={16}
+        first={
+          <YStack gap="4">
+            <SegmentedControl options={['Week', 'Month', 'Year']} value={period} onValueChange={setPeriod} full />
+            <Surface gap="3">
+              <XStack justify="space-between" items="flex-end">
+                <YStack><Text color="muted" fontSize="3">Revenue</Text><Odometer value={total} size={38} format={(v) => `$${Math.round(v).toLocaleString('en-US')}`} /></YStack>
+                <Text color="accent-11" fontWeight="600">{`${change} on last ${period.toLowerCase()}`}</Text>
+              </XStack>
+              <LineChart data={rows} x="day" series={[{ key: 'now', label: `This ${period.toLowerCase()}` }, { key: 'before', label: 'Before' }]} fill height={210} formatValue={(v) => `$${v.toLocaleString('en-US')}`} />
+            </Surface>
+            <XStack gap="3">
+              {([['Orders', Math.round(total / 38), now], ['Visitors', Math.round(total * 1.7), before]] as const).map(([label, value, trend]) => (
+                <Surface key={label} flex={1} gap="1">
+                  <Text color="muted" fontSize="3">{label}</Text>
+                  <Odometer value={value} size={24} />
+                  <Sparkline data={[...trend]} height={40} />
+                </Surface>
+              ))}
+            </XStack>
+          </YStack>
+        }
+        second={
+          <YStack gap="4">
+            <Surface gap="3">
+              <Heading level={4}>Where it came from</Heading>
+              <DoughnutChart data={[{ label: 'Shop', value: Math.round(unit * 480) }, { label: 'App', value: Math.round(unit * 310) }, { label: 'Market', value: Math.round(unit * 130) }, { label: 'Wholesale', value: Math.round(unit * 80) }]} totalLabel="Total" height={210} />
+            </Surface>
+            <Surface gap="3">
+              <Heading level={4}>When people buy</Heading>
+              <HeatmapChart data={BUSY} rows={DAYS} columns={HOURS} />
+            </Surface>
+          </YStack>
+        }
+      />
       <View h={4} />
     </Scroller>
   );

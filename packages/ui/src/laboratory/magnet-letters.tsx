@@ -42,7 +42,8 @@ export function MagnetLetters({ lines = ['please', 'do not', 'touch', 'the type'
     },
   });
   const longest = Math.max(...lines.map((l) => l.length));
-  const cell = (size.width - 40) / longest;
+  const cell = Math.min((size.width - 40) / longest, (size.height - 160) / (lines.length * 1.75));
+  const left = (size.width - longest * cell) / 2;
   const tall = cell * 1.75;
   const top = (size.height - lines.length * tall) / 2;
   return (
@@ -51,7 +52,7 @@ export function MagnetLetters({ lines = ['please', 'do not', 'touch', 'the type'
         ? lines.flatMap((line, row) =>
             [...line].map((letter, i) =>
               letter === ' ' ? null : (
-                <Letter key={`${row}-${i}`} {...{ letter, x, y, force, cell, tall }} cx={20 + (i + 0.5) * cell + ((longest - line.length) * cell) / 2} cy={top + (row + 0.5) * tall} seed={row * 7 + i} color={row === 2 ? series[0] : theme.color} />
+                <Letter key={`${row}-${i}`} {...{ letter, x, y, force, cell, tall }} cx={left + (i + 0.5) * cell + ((longest - line.length) * cell) / 2} cy={top + (row + 0.5) * tall} seed={row * 7 + i} color={row === 2 ? series[0] : theme.color} />
               ),
             ),
           )

@@ -7,6 +7,7 @@
  */
 import { useState } from 'react';
 import Svg, { Ellipse, Path } from 'react-native-svg';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Accordion } from '../components/accordion';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
@@ -14,6 +15,7 @@ import { Icon } from '../components/icon';
 import { Rating } from '../components/rating';
 import { SegmentedControl } from '../components/segmented-control';
 import { Stepper } from '../components/stepper';
+import { Panes, useWide } from '../components/panes';
 import { Heading, mix, Paragraph, Text, useSeriesColors, useTheme, View, XStack, YStack } from '../design';
 import { Coverflow } from '../motion/coverflow';
 import { Scroller } from './shared';
@@ -31,6 +33,8 @@ export interface ProductPageProps {
 
 export function ProductPage({ title = 'Ridge mug', price = 24, onAdd }: ProductPageProps) {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const wide = useWide();
   const colors = useSeriesColors();
   const [color, setColor] = useState(0);
   const [size, setSize] = useState('300 ml');
@@ -48,30 +52,38 @@ export function ProductPage({ title = 'Ridge mug', price = 24, onAdd }: ProductP
             {bag > 0 ? <View position="absolute" top={-4} right={-6}><Badge count={bag} look="solid" /></View> : null}
           </View>
         </XStack>
-        <View mx="-4">
-          <Coverflow data={ANGLES} itemWidth={250} itemHeight={270} renderItem={(angle) => (
-            <View flex={1} rounded="7" bg={mix(paint, theme.background, 0.8)} items="center" justify="center" overflow="hidden"><Mug color={paint} angle={angle} /></View>
-          )} />
-        </View>
-        <YStack gap="2">
-          <XStack justify="space-between" items="flex-start"><Heading level={1}>{title}</Heading><Text fontFamily="heading" fontSize="8" fontWeight="700">{`$${price}`}</Text></XStack>
-          <XStack gap="2" items="center"><Rating value={4.5} size={18} step={0.5} /><Text fontSize="3" color="muted">212 reviews</Text></XStack>
-          <Paragraph>Thrown by hand, glazed twice, and heavy enough to stay where you put it.</Paragraph>
-        </YStack>
-        <YStack gap="2">
-          <Text fontWeight="600">{`Color: ${NAMES[color]}`}</Text>
-          <XStack gap="3">
-            {NAMES.map((n, i) => (
-              <View key={n} w={44} h={44} rounded="full" borderWidth={2} borderColor={i === color ? 'color' : 'transparent'} items="center" justify="center" onPress={() => setColor(i)} accessibilityRole="radio" accessibilityLabel={n} aria-checked={i === color}>
-                <View w={34} h={34} rounded="full" bg={colors[i]} />
-              </View>
-            ))}
-          </XStack>
-        </YStack>
-        <YStack gap="2"><Text fontWeight="600">Size</Text><SegmentedControl options={['200 ml', '300 ml', '450 ml']} value={size} onValueChange={setSize} full /></YStack>
-        <Accordion items={[{ key: 'care', title: 'Care', content: 'Safe in the dishwasher and the microwave. The rim is bare clay, so dry it well.' }, { key: 'post', title: 'Delivery', content: 'Leaves the studio in two days. Returns are free for a month.' }]} />
+        <Panes
+          first={
+            <View mx={wide ? 0 : '-4'} overflow={wide ? 'hidden' : 'visible'} rounded="7">
+              <Coverflow data={ANGLES} itemWidth={250} itemHeight={270} renderItem={(angle) => (
+                <View flex={1} rounded="7" bg={mix(paint, theme.background, 0.8)} items="center" justify="center" overflow="hidden"><Mug color={paint} angle={angle} /></View>
+              )} />
+            </View>
+          }
+          second={
+            <YStack gap="5">
+              <YStack gap="2">
+                <XStack justify="space-between" items="flex-start" gap="3"><Heading level={1} shrink={1}>{title}</Heading><Text fontFamily="heading" fontSize="8" fontWeight="700">{`$${price}`}</Text></XStack>
+                <XStack gap="2" items="center"><Rating value={4.5} size={18} step={0.5} /><Text fontSize="3" color="muted">212 reviews</Text></XStack>
+                <Paragraph>Thrown by hand, glazed twice, and heavy enough to stay where you put it.</Paragraph>
+              </YStack>
+              <YStack gap="2">
+                <Text fontWeight="600">{`Color: ${NAMES[color]}`}</Text>
+                <XStack gap="3">
+                  {NAMES.map((n, i) => (
+                    <View key={n} w={44} h={44} rounded="full" borderWidth={2} borderColor={i === color ? 'color' : 'transparent'} items="center" justify="center" onPress={() => setColor(i)} accessibilityRole="radio" accessibilityLabel={n} aria-checked={i === color}>
+                      <View w={34} h={34} rounded="full" bg={colors[i]} />
+                    </View>
+                  ))}
+                </XStack>
+              </YStack>
+              <YStack gap="2"><Text fontWeight="600">Size</Text><SegmentedControl options={['200 ml', '300 ml', '450 ml']} value={size} onValueChange={setSize} full /></YStack>
+              <Accordion items={[{ key: 'care', title: 'Care', content: 'Safe in the dishwasher and the microwave. The rim is bare clay, so dry it well.' }, { key: 'post', title: 'Delivery', content: 'Leaves the studio in two days. Returns are free for a month.' }]} />
+            </YStack>
+          }
+        />
       </Scroller>
-      <XStack position="absolute" left={0} right={0} bottom={0} px="4" pt="3" pb={34} gap="3" items="center" bg="background-strong" borderTopWidth={1} borderTopColor="border-color">
+      <XStack position="absolute" left={0} right={0} bottom={0} pl={insets.left + 16} pr={insets.right + 16} pt="3" pb={34} gap="3" items="center" bg="background-strong" borderTopWidth={1} borderTopColor="border-color">
         <Stepper value={count} onValueChange={setCount} min={1} max={9} />
         <View flex={1}><Button full size="lg" onPress={() => { setBag(bag + count); onAdd?.({ color: NAMES[color], size, count }); }}>{`Add, $${price * count}`}</Button></View>
       </XStack>

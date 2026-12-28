@@ -11,6 +11,7 @@ import { ProgressRingChart } from '../charts/progress-ring-chart';
 import { Sparkline } from '../charts/sparkline';
 import { Icon, type IconName } from '../components/icon';
 import { PressScale } from '../components/shared';
+import { Panes } from '../components/panes';
 import { Heading, spring, Surface, Text, useSeriesColors, useTheme, View, XStack, YStack } from '../design';
 import { Odometer } from '../motion/odometer';
 import { Scroller } from './shared';
@@ -58,32 +59,44 @@ export function HealthRings({ days = DAYS, goals = [60, 12, 10] }: HealthRingsPr
         <Heading level={1}>{at === days.length - 1 ? 'Today' : day.label}</Heading>
         <Text color="muted" fontSize="5">{met === 3 ? 'All three goals met' : met === 0 ? 'Plenty of day left' : `${met} of 3 goals met`}</Text>
       </YStack>
-      <XStack justify="space-between">
-        {days.map((d, i) => <Day key={d.label} day={d} share={Math.min(1, d.move / goals[0])} on={i === at} onPress={() => setAt(i)} />)}
-      </XStack>
-      <Surface>
-        <ProgressRingChart
-          height={300}
-          thickness={24}
-          data={[
-            { label: 'Move', value: day.move, goal: goals[0], color: colors[0] },
-            { label: 'Climb', value: day.climb, goal: goals[1], color: colors[1] },
-            { label: 'Stand', value: day.stand, goal: goals[2], color: colors[2] },
-          ]}
-        />
-      </Surface>
-      {facts.map((f) => (
-        <Surface key={f.label}>
-          <XStack items="center" gap="3">
-            <View w={44} h={44} rounded="full" bg="accent-3" items="center" justify="center"><Icon name={f.icon} size={20} color="accent-11" /></View>
-            <YStack flex={1}>
-              <Text fontSize="3" color="muted">{f.label}</Text>
-              <Odometer value={f.value} size={24} format={(v) => `${v.toLocaleString('en-US', { minimumFractionDigits: f.places, maximumFractionDigits: f.places })}${f.unit}`} />
-            </YStack>
-            <View w={110}><Sparkline data={f.line} height={44} /></View>
-          </XStack>
-        </Surface>
-      ))}
+      <Panes
+        gap={18}
+        stackGap={18}
+        first={
+          <YStack gap={18}>
+            <XStack justify="space-between">
+              {days.map((d, i) => <Day key={d.label} day={d} share={Math.min(1, d.move / goals[0])} on={i === at} onPress={() => setAt(i)} />)}
+            </XStack>
+            <Surface>
+              <ProgressRingChart
+                height={300}
+                thickness={24}
+                data={[
+                  { label: 'Move', value: day.move, goal: goals[0], color: colors[0] },
+                  { label: 'Climb', value: day.climb, goal: goals[1], color: colors[1] },
+                  { label: 'Stand', value: day.stand, goal: goals[2], color: colors[2] },
+                ]}
+              />
+            </Surface>
+          </YStack>
+        }
+        second={
+          <YStack gap={18}>
+            {facts.map((f) => (
+              <Surface key={f.label}>
+                <XStack items="center" gap="3">
+                  <View w={44} h={44} rounded="full" bg="accent-3" items="center" justify="center"><Icon name={f.icon} size={20} color="accent-11" /></View>
+                  <YStack flex={1}>
+                    <Text fontSize="3" color="muted">{f.label}</Text>
+                    <Odometer value={f.value} size={24} format={(v) => `${v.toLocaleString('en-US', { minimumFractionDigits: f.places, maximumFractionDigits: f.places })}${f.unit}`} />
+                  </YStack>
+                  <View w={110}><Sparkline data={f.line} height={44} /></View>
+                </XStack>
+              </Surface>
+            ))}
+          </YStack>
+        }
+      />
     </Scroller>
   );
 }
@@ -93,7 +106,7 @@ function Day({ day, share, on, onPress }: { day: HealthDay; share: number; on: b
   const k = useDerivedValue(() => withSpring(on ? 1 : 0, spring('snappy')));
   const pill = useAnimatedStyle(() => ({ opacity: Math.min(1, k.value), transform: [{ scale: 0.7 + k.value * 0.3 }] }));
   return (
-    <PressScale to={0.9} onPress={onPress} accessibilityRole="button" accessibilityLabel={day.label} aria-selected={on} style={{ width: 44, height: 92, alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+    <PressScale to={0.9} onPress={onPress} accessibilityRole="button" accessibilityLabel={day.label} aria-selected={on} style={{ width: 42, height: 92, alignItems: 'center', justifyContent: 'center', gap: 8 }}>
       <Animated.View style={[{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, borderRadius: 22, backgroundColor: theme['accent-9'] }, pill]} />
       <View w={12} h={42} rounded="full" justify="flex-end" overflow="hidden" bg={on ? 'rgba(255,255,255,0.35)' : 'color-4'}>
         <View w={12} rounded="full" h={42 * share} bg={on ? 'on-accent' : 'accent-9'} />

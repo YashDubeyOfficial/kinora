@@ -20,9 +20,13 @@ export interface Settings {
   font: FontSet;
   /** Multiplies the radius scale. 0 is square. */
   corners: number;
+  /** What the previews are drawn on. */
+  device: 'phone' | 'fold' | 'tablet';
+  turned: boolean;
+  fold: 'folded' | 'half' | 'open';
 }
 
-const initial: Settings = { accent: DEFAULT_ACCENT, scheme: 'system', font: 'grotesque', corners: 1 };
+const initial: Settings = { accent: DEFAULT_ACCENT, scheme: 'system', font: 'grotesque', corners: 1, device: 'phone', turned: false, fold: 'open' };
 const KEY = 'kinora:settings';
 
 function restore(): Settings {

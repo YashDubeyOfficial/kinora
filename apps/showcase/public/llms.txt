@@ -41,6 +41,7 @@
 - [Icon](/r/icon.json): A small set of line icons on a 24pt grid, colored by the theme.
 - [Input](/r/input.json): The label lifts out of the way when you focus. An error shakes once and says what to fix.
 - [OTP Input](/r/otp-input.json): A one-time code in separate boxes. Digits pop in, a wrong code shakes and a right one ripples across.
+- [Panes](/r/panes.json): One column that becomes two on an open foldable, a tablet or a phone on its side. The gap lies right over the fold.
 - [Progress Bar](/r/progress-bar.json): A bar that springs to its value. With no value it runs back and forth until you have one.
 - [Radio Group](/r/radio-group.json): One choice from a list of rows. The dot springs in and a soft panel slides to the chosen row.
 - [Rating](/r/rating.json): Slide across the stars to rate. Each one fills to the exact point under your finger and hops as it completes.

@@ -10,7 +10,7 @@ import { Page } from './app-shell';
 import { CodeBlock } from './code-block';
 import { changedProps, defaultsOf, Knobs } from './knobs';
 import { LinkBox } from './link';
-import { Phone, Screen } from './phone';
+import { Device, Screen, useDeviceView, ViewOptions } from './phone';
 import { FontPicker, Swatches } from './theme-bar';
 import { Thumb } from './thumb';
 import { isWeb, useTitle, webStyle } from './web';
@@ -32,6 +32,9 @@ export function agentPrompt(item: RegistryItem): string {
 export function DetailPage({ item }: { item: CatalogItem }) {
   const { demo } = item;
   const { gtLg, gtMd, gtSm } = useMedia();
+  const view = useDeviceView();
+  // Anything wider than an upright phone gets the full width, above the details.
+  const beside = gtLg && !view.wide;
   const [values, setValues] = useState(() => defaultsOf(demo.controls));
   const [seed, setSeed] = useState(0);
   const [take, setTake] = useState(0);
@@ -45,12 +48,13 @@ export function DetailPage({ item }: { item: CatalogItem }) {
   const related = [...(byCategory(siblings).find(([c]) => c === item.category)?.[1] ?? []), ...siblings].filter((s, i, all) => s.slug !== item.slug && all.indexOf(s) === i).slice(0, 4);
 
   const stage = (
-    <YStack gap="4" items="center" w={gtLg ? 414 : '100%'} style={gtLg ? webStyle({ position: 'sticky', top: 24 }) : undefined}>
+    <YStack gap="4" items="center" w={beside ? 414 : '100%'} style={beside ? webStyle({ position: 'sticky', top: 24 }) : undefined}>
       <View w="100%" py={gtSm ? '5' : '0'} items="center" gap="4" {...(gtSm ? { bg: 'color-2', rounded: '7', borderWidth: 1, borderColor: 'border-color' } : null)}>
+        <ViewOptions />
         <Swatches />
-        <Phone key={take} ink={demo.ink}>
+        <Device key={take} view={view} ink={demo.ink}>
           <Screen frame={demo.frame}>{preview}</Screen>
-        </Phone>
+        </Device>
         <XStack gap="2">
           <StageButton icon="refresh" onPress={() => setTake((t) => t + 1)}>Replay</StageButton>
           {demo.shuffle ? <StageButton icon="shuffle" onPress={() => setSeed((s) => s + 1)}>Shuffle data</StageButton> : null}
@@ -64,7 +68,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
   );
 
   const info = (
-    <YStack flex={gtLg ? 1 : undefined} gap="7" minW={0}>
+    <YStack flex={beside ? 1 : undefined} gap="7" minW={0}>
       <YStack gap="3">
         <XStack justify="space-between" items="flex-start" gap="4">
           <Heading level={1} fontSize={gtMd ? '10' : '9'} shrink={1}>{item.title}</Heading>
@@ -143,17 +147,11 @@ export function DetailPage({ item }: { item: CatalogItem }) {
 
   return (
     <Page wide>
-      {gtLg ? (
-        <XStack gap="8" items="flex-start">
-          {stage}
-          {info}
-        </XStack>
-      ) : (
-        <YStack gap="7">
-          {stage}
-          {info}
-        </YStack>
-      )}
+      {/* One container for both layouts, so the preview keeps its state when it changes size. */}
+      <View flexDirection={beside ? 'row' : 'column'} gap={beside ? '8' : '7'} items={beside ? 'flex-start' : 'stretch'}>
+        {stage}
+        {info}
+      </View>
     </Page>
   );
 }

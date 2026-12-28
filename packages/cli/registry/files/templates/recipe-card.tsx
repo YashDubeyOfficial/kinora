@@ -14,6 +14,7 @@ import { Checkbox } from '../components/checkbox';
 import { Icon } from '../components/icon';
 import { SegmentedControl } from '../components/segmented-control';
 import { Stepper } from '../components/stepper';
+import { Panes, useWide } from '../components/panes';
 import { Heading, spring, Text, useTheme, View, XStack, YStack } from '../design';
 import { Scenery } from '../laboratory/scenery';
 import { Odometer } from '../motion/odometer';
@@ -43,7 +44,6 @@ const INGREDIENTS: Ingredient[] = [
   { name: 'Saffron', amount: 1, unit: 'pinch' },
 ];
 const STEPS = ['Warm the oil and soften the onions until they shine.', 'Add potatoes, tomatoes and saffron. Stir until everything turns gold.', 'Pour in the stock and let it simmer for twenty minutes.', 'Lay the fish on top, cover, and leave it alone for six minutes.', 'Serve with bread. Someone always wants more bread.'];
-const TOP = 330;
 const nice = (n: number) => (n >= 20 ? String(Math.round(n / 5) * 5) : String(+n.toFixed(1)));
 
 export function RecipeCard({ title = 'Harbour stew', ingredients = INGREDIENTS, steps = STEPS, servings = 4 }: RecipeCardProps) {
@@ -53,18 +53,46 @@ export function RecipeCard({ title = 'Harbour stew', ingredients = INGREDIENTS, 
   const [tab, setTab] = useState<'Ingredients' | 'Method'>('Ingredients');
   const [had, setHad] = useState<Record<string, boolean>>({});
   const [step, setStep] = useState(0);
+  // On a large screen, a shorter picture leaves room for the list and the method side by side.
+  const wide = useWide();
+  const top = wide ? 240 : 330;
   const ref = useAnimatedRef<Animated.ScrollView>();
   const y = useScrollOffset(ref);
   // Pulling down stretches the picture, scrolling up slides it away at half speed.
-  const picture = useAnimatedStyle(() => ({ transform: [{ translateY: y.value < 0 ? y.value / 2 : y.value * 0.5 }, { scale: interpolate(y.value, [-TOP, 0], [2, 1], { extrapolateRight: 'clamp' }) }] }));
+  const picture = useAnimatedStyle(() => ({ transform: [{ translateY: y.value < 0 ? y.value / 2 : y.value * 0.5 }, { scale: interpolate(y.value, [-top, 0], [2, 1], { extrapolateRight: 'clamp' }) }] }));
   // Keeps the clock readable once the page has slid under it.
-  const bar = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [TOP - 110, TOP - 60], [0, 1], 'clamp') }));
+  const bar = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [top - 110, top - 60], [0, 1], 'clamp') }));
   const count = ingredients.filter((i) => had[i.name]).length;
+  const list = (
+    <YStack>
+      {ingredients.map((it) => (
+        <XStack key={it.name} items="center" justify="space-between" h={56} borderBottomWidth={1} borderBottomColor="border-color">
+          <View flex={1} opacity={had[it.name] ? 0.5 : 1}><Checkbox checked={!!had[it.name]} onCheckedChange={(v) => setHad((h) => ({ ...h, [it.name]: v }))} label={it.name} /></View>
+          <XStack items="center" gap="1" opacity={had[it.name] ? 0.4 : 1}>
+            <Odometer value={it.amount * people} size={18} format={nice} />
+            <Text color="muted">{it.unit}</Text>
+          </XStack>
+        </XStack>
+      ))}
+      <Text color="muted" fontSize="3" mt="4">{count === ingredients.length ? 'You have everything' : `${count} of ${ingredients.length} ready`}</Text>
+    </YStack>
+  );
+  const method = (
+    <YStack gap="4">
+      {steps.map((s, i) => (
+        <XStack key={s} gap="3" onPress={() => setStep(i)} accessibilityRole="button" accessibilityLabel={`Step ${i + 1}. ${s}`}>
+          <Mark n={i + 1} state={i < step ? 'done' : i === step ? 'now' : 'later'} />
+          <Text flex={1} fontSize="5" color={i === step ? 'color' : 'muted'} fontWeight={i === step ? '500' : '400'}>{s}</Text>
+        </XStack>
+      ))}
+      <Button full size="lg" onPress={() => setStep((n) => (n >= steps.length ? 0 : n + 1))}>{step >= steps.length ? 'Cook it again' : step === steps.length - 1 ? 'Finish' : 'Next step'}</Button>
+    </YStack>
+  );
   return (
     <View flex={1} bg="background">
       <Animated.ScrollView ref={ref} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
-        <View h={TOP}><Animated.View style={[StyleSheet.absoluteFill, picture]}><Scenery index={1} /></Animated.View></View>
-        <YStack px="5" pt="6" gap="5" mt={-36} bg="background" style={{ borderTopLeftRadius: 34, borderTopRightRadius: 34 }}>
+        <View h={top}><Animated.View style={[StyleSheet.absoluteFill, picture]}><Scenery index={1} /></Animated.View></View>
+        <YStack pl={insets.left + 20} pr={insets.right + 20} pt="6" gap="5" mt={-36} bg="background" style={{ borderTopLeftRadius: 34, borderTopRightRadius: 34 }}>
           <YStack gap="2">
             <Heading level={1}>{title}</Heading>
             <XStack gap="5">
@@ -75,33 +103,16 @@ export function RecipeCard({ title = 'Harbour stew', ingredients = INGREDIENTS, 
             <YStack><Text fontWeight="600">Eating</Text><Text fontSize="3" color="muted">{people === 1 ? 'Just you' : `${people} people`}</Text></YStack>
             <Stepper value={people} onValueChange={setPeople} min={1} max={12} label="People eating" />
           </XStack>
-          <SegmentedControl options={['Ingredients', 'Method'] as const} value={tab} onValueChange={setTab} full />
-          <Animated.View key={tab} entering={FadeInRight.duration(260)} exiting={FadeOutLeft.duration(120)}>
-            {tab === 'Ingredients' ? (
-              <YStack>
-                {ingredients.map((it) => (
-                  <XStack key={it.name} items="center" justify="space-between" h={56} borderBottomWidth={1} borderBottomColor="border-color">
-                    <View flex={1} opacity={had[it.name] ? 0.5 : 1}><Checkbox checked={!!had[it.name]} onCheckedChange={(v) => setHad((h) => ({ ...h, [it.name]: v }))} label={it.name} /></View>
-                    <XStack items="center" gap="1" opacity={had[it.name] ? 0.4 : 1}>
-                      <Odometer value={it.amount * people} size={18} format={nice} />
-                      <Text color="muted">{it.unit}</Text>
-                    </XStack>
-                  </XStack>
-                ))}
-                <Text color="muted" fontSize="3" mt="4">{count === ingredients.length ? 'You have everything' : `${count} of ${ingredients.length} ready`}</Text>
-              </YStack>
-            ) : (
-              <YStack gap="4">
-                {steps.map((s, i) => (
-                  <XStack key={s} gap="3" onPress={() => setStep(i)} accessibilityRole="button" accessibilityLabel={`Step ${i + 1}. ${s}`}>
-                    <Mark n={i + 1} state={i < step ? 'done' : i === step ? 'now' : 'later'} />
-                    <Text flex={1} fontSize="5" color={i === step ? 'color' : 'muted'} fontWeight={i === step ? '500' : '400'}>{s}</Text>
-                  </XStack>
-                ))}
-                <Button full size="lg" onPress={() => setStep((n) => (n >= steps.length ? 0 : n + 1))}>{step >= steps.length ? 'Cook it again' : step === steps.length - 1 ? 'Finish' : 'Next step'}</Button>
-              </YStack>
-            )}
-          </Animated.View>
+          {wide ? (
+            <Panes first={list} second={method} />
+          ) : (
+            <>
+              <SegmentedControl options={['Ingredients', 'Method'] as const} value={tab} onValueChange={setTab} full />
+              <Animated.View key={tab} entering={FadeInRight.duration(260)} exiting={FadeOutLeft.duration(120)}>
+                {tab === 'Ingredients' ? list : method}
+              </Animated.View>
+            </>
+          )}
         </YStack>
       </Animated.ScrollView>
       <Animated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top, backgroundColor: theme.background }, bar]} />

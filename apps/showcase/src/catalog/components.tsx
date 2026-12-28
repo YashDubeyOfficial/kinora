@@ -12,6 +12,7 @@ import { Dialog } from '@kinora/ui/components/dialog';
 import { Icon, iconNames } from '@kinora/ui/components/icon';
 import { Input } from '@kinora/ui/components/input';
 import { OtpInput } from '@kinora/ui/components/otp-input';
+import { Panes } from '@kinora/ui/components/panes';
 import { ProgressBar } from '@kinora/ui/components/progress-bar';
 import { RadioGroup } from '@kinora/ui/components/radio-group';
 import { Rating } from '@kinora/ui/components/rating';
@@ -50,6 +51,11 @@ function ToastDemo() {
       <Button look="ghost" onPress={() => toast({ title: 'Standup starts in 5 minutes' })}>Remind me</Button>
     </YStack>
   );
+}
+
+function NoteDemo() {
+  const [note, setNote] = useState('');
+  return <Input label="Note" value={note} onChangeText={setNote} />;
 }
 
 function OtpDemo() {
@@ -132,6 +138,30 @@ export const components: Demo[] = [
       </XStack>
     ),
     usage: use('Icon', 'icon', `<Icon\n  name="heart"$props\n/>`),
+  },
+  {
+    slug: 'panes',
+    controls: [range('gap', 8, 48, 24), range('stackGap', 8, 48, 20), range('minWidth', 300, 900, 600, 10)],
+    render: (v) => (
+      <Panes
+        {...v}
+        first={
+          <Surface gap="2">
+            <Icon name="fold" color="accent-9" />
+            <Heading level={4}>First pane</Heading>
+            <Text color="muted">Choose Foldable above the preview. This pane takes the left half.</Text>
+          </Surface>
+        }
+        second={
+          <Surface gap="3">
+            <Heading level={4}>Second pane</Heading>
+            <Text color="muted">Type something, then close the screen. It is still here.</Text>
+            <NoteDemo />
+          </Surface>
+        }
+      />
+    ),
+    usage: use('Panes', 'panes', `<Panes\n  first={<Inbox />}\n  second={<Message />}$props\n/>`),
   },
   {
     slug: 'badge',

@@ -59,7 +59,7 @@ export function TwistCube({ speed = 4, turns = 14 }: TwistCubeProps) {
   const made = useSharedValue<Move[]>([]);
   const part = useSharedValue(0);
   const undoing = useSharedValue(false);
-  const unit = Math.min(size.width, size.height) * 0.165;
+  const unit = Math.min(size.width, size.height * 0.8) * 0.165;
   useFrameCallback(({ timeSincePreviousFrame }) => {
     const move = queue.value[0];
     if (!move) {

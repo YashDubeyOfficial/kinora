@@ -6,11 +6,14 @@
  * @keep the hold, which makes finishing something feel like more than a tap
  */
 import { useState } from 'react';
+import { View as RNView } from 'react-native';
 import { GestureDetector, useLongPressGesture } from 'react-native-gesture-handler';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useDerivedValue, useSharedValue, withDelay, withSequence, withSpring, withTiming, ZoomIn } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '../components/icon';
-import { Heading, mix, spring, Text, useSeriesColors, useTheme, View, XStack, YStack } from '../design';
+import { useWide } from '../components/panes';
+import { Heading, mix, spring, Text, useFold, useSeriesColors, useTheme, View, XStack, YStack } from '../design';
 import { Odometer } from '../motion/odometer';
 import { Scroller } from './shared';
 
@@ -39,9 +42,14 @@ const streak = (days: number[], done: boolean) => {
   return n;
 };
 
+const GAP = 14;
+
 export function HabitGarden({ habits = HABITS, onFinish }: HabitGardenProps) {
   const colors = useSeriesColors();
   const [done, setDone] = useState<Record<string, boolean>>({});
+  const { width } = useFold();
+  const insets = useSafeAreaInsets();
+  const wide = useWide();
   const finished = habits.filter((h) => done[h.name]).length;
   const toggle = (h: Habit) => {
     const next = !done[h.name];
@@ -57,7 +65,13 @@ export function HabitGarden({ habits = HABITS, onFinish }: HabitGardenProps) {
         </YStack>
         <XStack items="center" gap="1"><Odometer value={finished} size={34} /><Text color="muted" fontSize="6">{`/ ${habits.length}`}</Text></XStack>
       </XStack>
-      {habits.map((h, i) => <Card key={h.name} habit={h} color={colors[i % colors.length]} done={!!done[h.name]} onToggle={() => toggle(h)} />)}
+      <RNView style={{ flexDirection: 'row', flexWrap: 'wrap', gap: GAP }}>
+        {habits.map((h, i) => (
+          <RNView key={h.name} style={{ width: wide ? (width - 32 - GAP) / 2 - (i % 2 ? insets.right : insets.left) : '100%' }}>
+            <Card habit={h} color={colors[i % colors.length]} done={!!done[h.name]} onToggle={() => toggle(h)} />
+          </RNView>
+        ))}
+      </RNView>
     </Scroller>
   );
 }

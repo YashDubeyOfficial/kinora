@@ -2,6 +2,7 @@
  "design/animations.ts",
  "design/color.ts",
  "design/config.ts",
+ "design/fold.tsx",
  "design/fonts.ts",
  "design/index.ts",
  "design/palette.ts",

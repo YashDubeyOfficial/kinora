@@ -66,7 +66,7 @@ export function FlightGlobe({ flights = FLIGHTS, speed = 1 }: FlightGlobeProps) 
     const [t, a, b] = [time.value, yaw.value + time.value * 0.09, pitch.value];
     return paintPicture((canvas, paint) => {
       'worklet';
-      const [cx, cy, R] = [size.width / 2, size.height / 2, size.width * 0.4];
+      const [cx, cy, R] = [size.width / 2, size.height / 2, Math.min(size.width, size.height * 0.92) * 0.4];
       paint.setColor(sea);
       canvas.drawCircle(cx, cy, R * 1.03, paint);
       paint.setColor(land);

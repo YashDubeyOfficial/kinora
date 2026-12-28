@@ -1,0 +1,56 @@
+/**
+ * @title Panes
+ * @category Basics
+ * @description One column that becomes two on an open foldable, a tablet or a phone on its side. The gap lies right over the fold.
+ * @tags foldable, tablet, layout
+ * @keep both panes staying mounted, so nothing inside starts again when the screen opens
+ */
+import type { ReactNode } from 'react';
+import { View, type ViewStyle } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useFold } from '../design';
+
+/** From this width there is room for two panes. */
+export const WIDE = 600;
+
+/** Whether the screen has room for two panes now. */
+export function useWide(minWidth = WIDE): boolean {
+  return useFold().width >= minWidth;
+}
+
+export interface PanesProps {
+  first: ReactNode;
+  second: ReactNode;
+  /** Space between the panes when they sit side by side. @default 24 */
+  gap?: number;
+  /** Space between them when stacked. @default 20 */
+  stackGap?: number;
+  /** Screen width from which there are two. @default 600 */
+  minWidth?: number;
+  /**
+   * Fill the whole screen with two halves along its longer side, instead of
+   * sitting in a page that scrolls. The panes keep clear of the insets
+   * themselves. @default false
+   */
+  fill?: boolean;
+}
+
+const HALF: ViewStyle = { flex: 1, minWidth: 0 };
+
+/**
+ * In a page that scrolls, give the page even padding plus the side insets. The
+ * gap then stays over the fold, even when only one side has a camera to avoid.
+ */
+export function Panes({ first, second, gap = 24, stackGap = 20, minWidth = WIDE, fill = false }: PanesProps) {
+  const { width, height } = useFold();
+  const { left, right } = useSafeAreaInsets();
+  const wide = width >= minWidth;
+  const side = (extra: number): ViewStyle => ({ flexGrow: 1, flexShrink: 1, flexBasis: Math.max(0, extra), minWidth: 0 });
+  const row = wide && (!fill || width >= height);
+  return (
+    <View style={{ flex: fill ? 1 : undefined, flexDirection: row ? 'row' : 'column', gap: fill ? 0 : wide ? gap : stackGap }}>
+      <View style={fill ? HALF : wide ? side(right - left) : undefined}>{first}</View>
+      <View style={wide ? (fill ? HALF : side(left - right)) : undefined}>{second}</View>
+    </View>
+  );
+}

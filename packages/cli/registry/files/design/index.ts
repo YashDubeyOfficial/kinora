@@ -1,6 +1,7 @@
 export * from './animations';
 export * from './color';
 export * from './config';
+export * from './fold';
 export * from './fonts';
 export { createSequential, createSeries } from './palette';
 export * from './primitives';

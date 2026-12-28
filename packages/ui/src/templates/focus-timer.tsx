@@ -13,6 +13,7 @@ import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSh
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { PressScale } from '../components/shared';
+import { Panes, useWide } from '../components/panes';
 import { spring, Text, useTheme, View, XStack, YStack } from '../design';
 import { paintPicture, PictureFill } from '../laboratory/kit';
 
@@ -30,6 +31,7 @@ const R = 132;
 export function FocusTimer({ minutes = 25, task = 'Write the first page', onDone }: FocusTimerProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const wide = useWide();
   // Seconds left on the dial. A full turn is an hour.
   const left = useSharedValue(minutes * 60);
   const [shown, setShown] = useState(minutes * 60);
@@ -109,37 +111,51 @@ export function FocusTimer({ minutes = 25, task = 'Write the first page', onDone
   });
   const flood = useAnimatedStyle(() => ({ transform: [{ scale: Math.max(0.001, run.value * 7) }] }));
   const text = running ? 'on-accent' : 'color';
+  const heading = (
+    <YStack items="center" gap="3">
+      <Text fontSize="6" fontWeight="600" color={text}>{task}</Text>
+      <XStack gap="2" accessible accessibilityLabel={`Round ${rounds} of 4`}>{[1, 2, 3, 4].map((n) => <View key={n} w={n === rounds ? 24 : 8} h={8} rounded="full" bg={n <= rounds ? (running ? 'on-accent' : 'accent-9') : running ? 'accent-8' : 'color-5'} transition="snappy" />)}</XStack>
+    </YStack>
+  );
   return (
     <View flex={1} bg="background" overflow="hidden">
       <View pointerEvents="none" position="absolute" top={0} left={0} right={0} bottom={0} items="center" justify="center">
         <Animated.View style={[{ width: 240, height: 240, borderRadius: 120, backgroundColor: theme['accent-9'] }, flood]} />
       </View>
-      <YStack flex={1} items="center" justify="space-between" style={{ paddingTop: insets.top + 26, paddingBottom: insets.bottom + 40 }}>
-        <YStack items="center" gap="3">
-          <Text fontSize="6" fontWeight="600" color={text}>{task}</Text>
-          <XStack gap="2" accessible accessibilityLabel={`Round ${rounds} of 4`}>{[1, 2, 3, 4].map((n) => <View key={n} w={n === rounds ? 24 : 8} h={8} rounded="full" bg={n <= rounds ? (running ? 'on-accent' : 'accent-9') : running ? 'accent-8' : 'color-5'} transition="snappy" />)}</XStack>
-        </YStack>
-        <GestureDetector gesture={pan}>
-          <RNView
-            accessible
-            accessibilityRole="adjustable"
-            accessibilityLabel="Minutes"
-            aria-valuetext={`${Math.floor(shown / 60)} minutes ${shown % 60} seconds`}
-            accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-            onAccessibilityAction={(e) => {
-              if (!running) left.value = Math.max(60, Math.min(3600, left.value + (e.nativeEvent.actionName === 'increment' ? 60 : -60)));
-            }}
-            style={{ width: SIZE, height: SIZE, alignItems: 'center', justifyContent: 'center' }}
-          >
-            <RNView pointerEvents="none" style={StyleSheet.absoluteFill}><PictureFill picture={picture} /></RNView>
-            <Text fontFamily="heading" fontWeight="700" fontSize="11" color={text} fontVariant={['tabular-nums']}>{`${Math.floor(shown / 60)}:${String(shown % 60).padStart(2, '0')}`}</Text>
-            <Text color={running ? 'on-accent' : 'muted'}>{running ? 'Nothing else matters' : 'Turn to set the time'}</Text>
-          </RNView>
-        </GestureDetector>
-        <PressScale onPress={() => setEnd(running ? null : Date.now() + Math.round(left.value) * 1000)} accessibilityRole="button" accessibilityLabel={running ? 'Pause' : 'Start'}>
-          <View h={64} w={200} rounded="full" items="center" justify="center" bg={running ? 'on-accent' : 'accent-9'}><Text fontWeight="600" fontSize="6" color={running ? 'accent-9' : 'on-accent'}>{running ? 'Pause' : 'Start'}</Text></View>
-        </PressScale>
-      </YStack>
+      <Panes
+        fill
+        first={
+          <YStack flex={1} items="center" justify={wide ? 'center' : 'space-between'} style={{ paddingTop: insets.top + (wide ? 0 : 26) }}>
+            {wide ? null : heading}
+            <GestureDetector gesture={pan}>
+              <RNView
+                accessible
+                accessibilityRole="adjustable"
+                accessibilityLabel="Minutes"
+                aria-valuetext={`${Math.floor(shown / 60)} minutes ${shown % 60} seconds`}
+                accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+                onAccessibilityAction={(e) => {
+                  if (!running) left.value = Math.max(60, Math.min(3600, left.value + (e.nativeEvent.actionName === 'increment' ? 60 : -60)));
+                }}
+                style={{ width: SIZE, height: SIZE, alignItems: 'center', justifyContent: 'center' }}
+              >
+                <RNView pointerEvents="none" style={StyleSheet.absoluteFill}><PictureFill picture={picture} /></RNView>
+                <Text fontFamily="heading" fontWeight="700" fontSize="11" color={text} fontVariant={['tabular-nums']}>{`${Math.floor(shown / 60)}:${String(shown % 60).padStart(2, '0')}`}</Text>
+                <Text color={running ? 'on-accent' : 'muted'}>{running ? 'Nothing else matters' : 'Turn to set the time'}</Text>
+              </RNView>
+            </GestureDetector>
+            <RNView />
+          </YStack>
+        }
+        second={
+          <YStack flex={wide ? 1 : undefined} items="center" justify="center" gap="8" style={{ paddingRight: insets.right, paddingBottom: insets.bottom + (wide ? 0 : 40) }}>
+            {wide ? heading : null}
+            <PressScale onPress={() => setEnd(running ? null : Date.now() + Math.round(left.value) * 1000)} accessibilityRole="button" accessibilityLabel={running ? 'Pause' : 'Start'}>
+              <View h={64} w={200} rounded="full" items="center" justify="center" bg={running ? 'on-accent' : 'accent-9'}><Text fontWeight="600" fontSize="6" color={running ? 'accent-9' : 'on-accent'}>{running ? 'Pause' : 'Start'}</Text></View>
+            </PressScale>
+          </YStack>
+        }
+      />
     </View>
   );
 }

@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Icon, type IconName } from '../components/icon';
 import { PressScale } from '../components/shared';
+import { Panes, useWide } from '../components/panes';
 import { Heading, spring, Text, useTheme, View, XStack, YStack } from '../design';
 import { paintPicture, PictureFill, useStage } from '../laboratory/kit';
 import { Scenery } from '../laboratory/scenery';
@@ -44,6 +45,7 @@ export interface MusicPlayerProps {
 export function MusicPlayer({ songs = SONGS, onPlay }: MusicPlayerProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const wide = useWide();
   const [at, setAt] = useState(0);
   // Moving the covers from a button means starting the carousel again at the new place.
   const [jump, setJump] = useState({ key: 0, to: 0 });
@@ -84,32 +86,45 @@ export function MusicPlayer({ songs = SONGS, onPlay }: MusicPlayerProps) {
     },
   );
   return (
-    <YStack flex={1} bg="background" justify="space-between" style={{ paddingTop: insets.top + 14, paddingBottom: insets.bottom + 34 }}>
-      <XStack px="5" justify="center" h={40} items="center"><Text color="muted">Playing from Late Drive</Text></XStack>
-      <Coverflow key={jump.key} data={songs} initial={jump.to} onIndexChange={change} itemWidth={250} itemHeight={250} spacing={52} renderItem={(s, i) => <View key={s.title} flex={1} rounded="7" overflow="hidden"><Scenery index={i} /></View>} />
-      <YStack px="6" gap="6">
-        <XStack items="center" justify="space-between" h={62}>
-          <Animated.View key={at} entering={FadeInDown.springify().damping(18)} exiting={FadeOutUp.duration(120)} style={{ flex: 1 }}>
-            <Heading numberOfLines={1}>{song.title}</Heading>
-            <Text color="muted" fontSize="5">{song.artist}</Text>
-          </Animated.View>
-          <PressScale to={0.8} onPress={() => setLoved((l) => ({ ...l, [at]: !l[at] }))} accessibilityRole="button" accessibilityLabel="Love this song" aria-selected={!!loved[at]} hitSlop={10}>
-            <Icon name="heart" size={28} filled={!!loved[at]} color={loved[at] ? 'accent-9' : 'color'} />
-          </PressScale>
-        </XStack>
-        <Wave seed={at} part={part} held={held} live={live} label={`${clock(second)} of ${clock(song.length)}`} />
-        <XStack justify="space-between" mt="-3">
-          {[clock(second), `-${clock(song.length - second)}`].map((t, i) => <Text key={i} fontSize="3" color="muted" fontVariant={['tabular-nums']}>{t}</Text>)}
-        </XStack>
-        <XStack items="center" justify="center" gap="6">
-          <Round icon="previous" label="Song before" onPress={() => (second > 4 ? (part.value = 0) : skip(-1))} />
-          <PressScale to={0.9} onPress={toggle} accessibilityRole="button" accessibilityLabel={playing ? 'Pause' : 'Play'}>
-            <View w={84} h={84} rounded="full" bg="accent-9" items="center" justify="center"><Icon name={playing ? 'pause' : 'play'} size={36} filled={!playing} color={theme['on-accent']} strokeWidth={playing ? 3.4 : 2} /></View>
-          </PressScale>
-          <Round icon="next" label="Next song" onPress={() => skip(1)} />
-        </XStack>
-      </YStack>
-    </YStack>
+    <View flex={1} bg="background">
+      <Panes
+        fill
+        first={
+          <YStack flex={1} overflow="hidden" style={{ paddingLeft: insets.left, paddingTop: insets.top + 14 }}>
+            <XStack px="5" justify="center" h={40} items="center"><Text color="muted">Playing from Late Drive</Text></XStack>
+            <View flex={1} justify="center">
+              <Coverflow key={jump.key} data={songs} initial={jump.to} onIndexChange={change} itemWidth={250} itemHeight={250} spacing={52} renderItem={(s, i) => <View key={s.title} flex={1} rounded="7" overflow="hidden"><Scenery index={i} /></View>} />
+            </View>
+          </YStack>
+        }
+        second={
+          <YStack flex={wide ? 1 : undefined} items="center" justify="center" style={{ paddingRight: insets.right, paddingBottom: insets.bottom + (wide ? 0 : 34) }}>
+            <YStack px="6" gap="6" w="100%" maxW={520}>
+              <XStack items="center" justify="space-between" h={62}>
+                <Animated.View key={at} entering={FadeInDown.springify().damping(18)} exiting={FadeOutUp.duration(120)} style={{ flex: 1 }}>
+                  <Heading numberOfLines={1}>{song.title}</Heading>
+                  <Text color="muted" fontSize="5">{song.artist}</Text>
+                </Animated.View>
+                <PressScale to={0.8} onPress={() => setLoved((l) => ({ ...l, [at]: !l[at] }))} accessibilityRole="button" accessibilityLabel="Love this song" aria-selected={!!loved[at]} hitSlop={10}>
+                  <Icon name="heart" size={28} filled={!!loved[at]} color={loved[at] ? 'accent-9' : 'color'} />
+                </PressScale>
+              </XStack>
+              <Wave seed={at} part={part} held={held} live={live} label={`${clock(second)} of ${clock(song.length)}`} />
+              <XStack justify="space-between" mt="-3">
+                {[clock(second), `-${clock(song.length - second)}`].map((t, i) => <Text key={i} fontSize="3" color="muted" fontVariant={['tabular-nums']}>{t}</Text>)}
+              </XStack>
+              <XStack items="center" justify="center" gap="6">
+                <Round icon="previous" label="Song before" onPress={() => (second > 4 ? (part.value = 0) : skip(-1))} />
+                <PressScale to={0.9} onPress={toggle} accessibilityRole="button" accessibilityLabel={playing ? 'Pause' : 'Play'}>
+                  <View w={84} h={84} rounded="full" bg="accent-9" items="center" justify="center"><Icon name={playing ? 'pause' : 'play'} size={36} filled={!playing} color={theme['on-accent']} strokeWidth={playing ? 3.4 : 2} /></View>
+                </PressScale>
+                <Round icon="next" label="Next song" onPress={() => skip(1)} />
+              </XStack>
+            </YStack>
+          </YStack>
+        }
+      />
+    </View>
   );
 }
 

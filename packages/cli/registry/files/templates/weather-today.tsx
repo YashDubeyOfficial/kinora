@@ -13,6 +13,7 @@ import Animated, { interpolate, interpolateColor, useAnimatedReaction, useDerive
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { areaPath, linePath } from '../charts/core';
+import { useWide } from '../components/panes';
 import { spring, Text, View, XStack, YStack } from '../design';
 import { Canvas } from '../design/skia';
 import { Odometer } from '../motion/odometer';
@@ -31,6 +32,7 @@ const LOW = ['#1d2657', '#6b4a78', '#ffc49a', '#a9dcf7', '#ffd9a0', '#ff8a5c', '
 
 export function WeatherToday({ place = 'Lisbon', temperatures = DAY }: WeatherTodayProps) {
   const insets = useSafeAreaInsets();
+  const wide = useWide();
   const [size, setSize] = useState({ width: 0, height: 0 });
   const hour = useSharedValue(9);
   const [shown, setShown] = useState(9);
@@ -46,8 +48,10 @@ export function WeatherToday({ place = 'Lisbon', temperatures = DAY }: WeatherTo
     if (before !== null && now !== before) scheduleOnRN(setShown, now);
   });
   const sky = useDerivedValue(() => [interpolateColor(hour.value, AT, HIGH), interpolateColor(hour.value, AT, LOW)]);
+  // Beside the words on a large screen, the sun stays below them.
+  const climb = wide ? 0.22 : 0.36;
   const sunX = useDerivedValue(() => interpolate(hour.value, [6, 20], [width * 0.08, width * 0.92]));
-  const sunY = useDerivedValue(() => height * 0.62 - Math.sin(Math.max(-0.4, Math.min(Math.PI + 0.4, ((hour.value - 6) / 14) * Math.PI))) * height * 0.36);
+  const sunY = useDerivedValue(() => height * 0.62 - Math.sin(Math.max(-0.4, Math.min(Math.PI + 0.4, ((hour.value - 6) / 14) * Math.PI))) * height * climb);
   const moonX = useDerivedValue(() => interpolate((hour.value + 5) % 24, [0, 12], [width * 0.1, width * 0.9]));
   const night = useDerivedValue(() => interpolate(hour.value, [4, 7, 18.5, 21], [1, 0, 0, 1], 'clamp'));
   const day = useDerivedValue(() => 1 - night.value);
@@ -88,7 +92,7 @@ export function WeatherToday({ place = 'Lisbon', temperatures = DAY }: WeatherTo
           ) : null}
         </Animated.View>
       </GestureDetector>
-      <YStack pointerEvents="none" items="center" pt={insets.top + 34} gap="1">
+      <YStack pointerEvents="none" items="center" w={wide ? '50%' : '100%'} pt={insets.top + 34} gap="1">
         <Text fontSize="6" color="#ffffff">{place}</Text>
         <XStack><Odometer value={temperatures[shown]} size={92} color="#ffffff" format={(v) => `${Math.round(v)}°`} /></XStack>
         <Text fontSize="5" color="rgba(255, 255, 255, 0.88)">{`${word}, ${String(shown).padStart(2, '0')}:00`}</Text>

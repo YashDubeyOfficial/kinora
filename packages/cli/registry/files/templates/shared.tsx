@@ -8,7 +8,7 @@ export function Scroller({ children, gap = 20, padding = 16, bottom = 0 }: { chi
   const insets = useSafeAreaInsets();
   return (
     <View flex={1} bg="background">
-      <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap, paddingHorizontal: padding, paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24 + bottom }}>
+      <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap, paddingLeft: insets.left + padding, paddingRight: insets.right + padding, paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24 + bottom }}>
         {children}
       </ScrollView>
     </View>
