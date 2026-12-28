@@ -9,7 +9,8 @@
 - [ ] Try it on a foldable Android phone, real or emulated
 - [x] An experiment that plays with the hinge: a pop-up book that rises as the phone opens
 - [x] Move the hint in the experiments off the fold while the phone is half folded
-- [ ] Do the same for the buttons some experiments have in the middle of the screen
+- [x] Do the same for fifteen experiments that sit in the middle of the screen, with `Middle`
+- [ ] Do the same for the rest, such as the board games, and shrink the passcode pad to fit the lower half
 
 ## View options in the showcase
 

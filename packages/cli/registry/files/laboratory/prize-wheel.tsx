@@ -12,6 +12,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withDecay } from 'react-nat
 import { scheduleOnRN } from 'react-native-worklets';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Icon, type IconName } from '../components/icon';
+import { Middle } from '../components/panes';
 import { Heading, readableOn, Text, useSeriesColors, useTheme, YStack } from '../design';
 
 export interface Prize {
@@ -92,7 +93,7 @@ export function PrizeWheel({ prizes = PRIZES, size = 320, onPrize }: PrizeWheelP
   });
   const edge = (deg: number, k = 1) => [r + Math.cos(((deg - 90) * Math.PI) / 180) * r * k, r + Math.sin(((deg - 90) * Math.PI) / 180) * r * k];
   return (
-    <YStack flex={1} items="center" justify="center" gap="7" bg="background">
+    <Middle gap="7">
       <YStack items="center" gap="1" h={64}>
         <Heading fontSize="8">{won === null ? 'Give it a flick' : prizes[won].label}</Heading>
         <Text color="muted">{won === null ? 'It stops where it likes' : 'That one is yours'}</Text>
@@ -129,6 +130,6 @@ export function PrizeWheel({ prizes = PRIZES, size = 320, onPrize }: PrizeWheelP
           <Svg width={30} height={46} viewBox="0 -4 30 46"><Path d="M15 41 3 16a13 13 0 1 1 24 0Z" fill={theme.color} stroke={theme.background} strokeWidth={3} strokeLinejoin="round" /></Svg>
         </Animated.View>
       </RNView>
-    </YStack>
+    </Middle>
   );
 }

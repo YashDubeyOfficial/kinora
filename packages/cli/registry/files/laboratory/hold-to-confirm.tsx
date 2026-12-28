@@ -10,7 +10,8 @@ import { Pressable, StyleSheet } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Icon } from '../components/icon';
-import { spring, Text, useTheme, XStack, YStack } from '../design';
+import { Middle } from '../components/panes';
+import { spring, Text, useTheme, XStack } from '../design';
 
 export interface HoldToConfirmProps {
   /** Milliseconds to hold. @default 1200 */
@@ -58,7 +59,7 @@ export function HoldToConfirm({ duration = 1200, label = 'Hold to delete', onCon
     </XStack>
   );
   return (
-    <YStack flex={1} items="center" justify="center" px="6" bg="background">
+    <Middle px="6">
       <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint="Keep pressing to confirm" onPressIn={press} onPressOut={release} style={{ width: '100%' }}>
         <Animated.View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={[{ height: 64, borderRadius: 32, overflow: 'hidden', backgroundColor: theme['color-3'] }, body]}>
           {face(theme.critical)}
@@ -66,6 +67,6 @@ export function HoldToConfirm({ duration = 1200, label = 'Hold to delete', onCon
           <Animated.View style={[StyleSheet.absoluteFill, { right: undefined, overflow: 'hidden', backgroundColor: theme.critical }, fill]}>{face('#ffffff')}</Animated.View>
         </Animated.View>
       </Pressable>
-    </YStack>
+    </Middle>
   );
 }

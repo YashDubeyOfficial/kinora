@@ -10,6 +10,7 @@ import { GestureDetector, useHoverGesture, usePanGesture, useSimultaneousGesture
 import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Icon, type IconName } from '../components/icon';
+import { Middle } from '../components/panes';
 import { Heading, readableOn, spring, Text, useSeriesColors, useTheme, YStack } from '../design';
 
 const APPS: { icon: IconName; label: string }[] = [
@@ -75,7 +76,7 @@ export function MagnifyDock({ itemSize = 40, zoom = 1.6 }: MagnifyDockProps) {
   });
   const gesture = useSimultaneousGestures(pan, hover);
   return (
-    <YStack flex={1} items="center" justify="center" gap="9" bg="background">
+    <Middle gap="9">
       <YStack items="center" gap="1">
         <Heading level={2}>{APPS[at].label}</Heading>
         <Text color="muted">Slide along the dock</Text>
@@ -88,7 +89,7 @@ export function MagnifyDock({ itemSize = 40, zoom = 1.6 }: MagnifyDockProps) {
           </Animated.View>
         </Animated.View>
       </GestureDetector>
-    </YStack>
+    </Middle>
   );
 }
 

@@ -1258,7 +1258,7 @@
    "tablet",
    "layout"
   ],
-  "lines": 57,
+  "lines": 69,
   "files": [
    "components/panes.tsx",
    "design/animations.ts",
@@ -2606,9 +2606,10 @@
    "time",
    "skia"
   ],
-  "lines": 100,
+  "lines": 101,
   "files": [
    "laboratory/clock-picker.tsx",
+   "components/panes.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -2627,6 +2628,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-worklets"
   ]
  },
@@ -2681,9 +2683,10 @@
    "gesture",
    "picker"
   ],
-  "lines": 112,
+  "lines": 113,
   "files": [
    "laboratory/color-wheel.tsx",
+   "components/panes.tsx",
    "components/slider.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
@@ -2704,6 +2707,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-worklets"
   ]
  },
@@ -2883,9 +2887,10 @@
    "input",
    "skia"
   ],
-  "lines": 93,
+  "lines": 94,
   "files": [
    "laboratory/dial-knob.tsx",
+   "components/panes.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -2904,6 +2909,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-worklets"
   ]
  },
@@ -3569,10 +3575,11 @@
    "button",
    "hold"
   ],
-  "lines": 72,
+  "lines": 73,
   "files": [
    "laboratory/hold-to-confirm.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -3588,6 +3595,7 @@
   ],
   "packages": [
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -3985,10 +3993,11 @@
    "particles",
    "spring"
   ],
-  "lines": 77,
+  "lines": 78,
   "files": [
    "laboratory/like-burst.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "motion/odometer.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -4005,6 +4014,7 @@
   ],
   "packages": [
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -4099,10 +4109,11 @@
    "morph",
    "state"
   ],
-  "lines": 59,
+  "lines": 60,
   "files": [
    "laboratory/loading-button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "design/animations.ts",
@@ -4120,6 +4131,7 @@
   ],
   "packages": [
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -4250,10 +4262,11 @@
    "hover",
    "dock"
   ],
-  "lines": 107,
+  "lines": 108,
   "files": [
    "laboratory/magnify-dock.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -4270,6 +4283,7 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -4841,10 +4855,11 @@
    "keypad",
    "state"
   ],
-  "lines": 91,
+  "lines": 92,
   "files": [
    "laboratory/passcode-pad.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -4861,6 +4876,7 @@
   ],
   "packages": [
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -5076,10 +5092,11 @@
    "physics",
    "svg"
   ],
-  "lines": 135,
+  "lines": 136,
   "files": [
    "laboratory/prize-wheel.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -5096,6 +5113,7 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -5376,9 +5394,10 @@
    "audio",
    "morph"
   ],
-  "lines": 91,
+  "lines": 92,
   "files": [
    "laboratory/record-button.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
@@ -5399,6 +5418,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-worklets"
   ]
  },
@@ -5604,11 +5624,12 @@
    "mask",
    "touch"
   ],
-  "lines": 114,
+  "lines": 115,
   "files": [
    "laboratory/scratch-card.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -5630,6 +5651,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -5891,10 +5913,11 @@
    "dial",
    "time"
   ],
-  "lines": 159,
+  "lines": 160,
   "files": [
    "laboratory/sleep-dial.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -5914,6 +5937,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -5974,10 +5998,11 @@
    "gesture",
    "button"
   ],
-  "lines": 80,
+  "lines": 81,
   "files": [
    "laboratory/slide-to-unlock.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -5994,6 +6019,7 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -6631,11 +6657,12 @@
    "3d",
    "card"
   ],
-  "lines": 119,
+  "lines": 120,
   "files": [
    "laboratory/ticket-tear.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/scenery.tsx",
@@ -6655,6 +6682,7 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -6867,9 +6895,10 @@
    "slider",
    "physics"
   ],
-  "lines": 122,
+  "lines": 123,
   "files": [
    "laboratory/water-level.tsx",
+   "components/panes.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -6889,6 +6918,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-worklets"
   ]
  },

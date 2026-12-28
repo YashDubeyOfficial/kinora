@@ -11,7 +11,8 @@ import Animated, { interpolate, useAnimatedStyle, useSharedValue, withDelay, wit
 import { scheduleOnRN } from 'react-native-worklets';
 import { GestureDetector } from 'react-native-gesture-handler';
 import { Icon } from '../components/icon';
-import { spring, Text, useTheme, View, YStack } from '../design';
+import { Middle } from '../components/panes';
+import { spring, Text, useTheme, View } from '../design';
 
 const H = 68;
 const PAD = 6;
@@ -61,7 +62,7 @@ export function SlideToUnlock({ label = 'Slide to pay', doneLabel = 'Paid', onCo
   const text = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, x.value / (end * 0.6)) }));
   const paid = useAnimatedStyle(() => ({ opacity: finish.value, transform: [{ translateY: (1 - finish.value) * 14 }] }));
   return (
-    <YStack flex={1} items="center" justify="center" px="5" gap="5" bg="background">
+    <Middle px="5" gap="5">
       <View w="100%" h={H} rounded="full" bg="color-3" overflow="hidden" justify="center" onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
         <Animated.View style={[{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: H / 2, backgroundColor: theme['accent-9'] }, fill]} />
         <Animated.View style={[{ alignSelf: 'center' }, text]}><Text fontWeight="600" color="muted">{label}</Text></Animated.View>
@@ -74,6 +75,6 @@ export function SlideToUnlock({ label = 'Slide to pay', doneLabel = 'Paid', onCo
         </GestureDetector>
       </View>
       <View h={24}>{done ? <Text color="accent-11" fontWeight="600" onPress={reset}>Do it again</Text> : null}</View>
-    </YStack>
+    </Middle>
   );
 }

@@ -11,7 +11,8 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Slider } from '../components/slider';
-import { Mono, readableOn, spring, Text, toHex, View, XStack, YStack } from '../design';
+import { Middle } from '../components/panes';
+import { Mono, readableOn, spring, Text, toHex, View, XStack } from '../design';
 import { ShaderFill, sksl } from './kit';
 
 const effect = sksl(`
@@ -90,7 +91,7 @@ export function ColorWheel({ size = 290, onChange }: ColorWheelProps) {
   const third = useAnimatedStyle(() => ({ transform: [{ translateX: spot((Math.PI * 4) / 3)[0] }, { translateY: spot((Math.PI * 4) / 3)[1] }] }));
   const knob = (d: number) => ({ position: 'absolute', left: size / 2 - d / 2, top: size / 2 - d / 2, width: d, height: d, borderRadius: d / 2, borderWidth: 3, borderColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.35)' }) as const;
   return (
-    <YStack flex={1} items="center" justify="center" gap="6" bg="background">
+    <Middle gap="6">
       <GestureDetector gesture={pan}>
         <RNView accessible accessibilityLabel={`Color wheel. ${hexes[0]}`} style={{ width: size, height: size }}>
           <RNView pointerEvents="none" style={StyleSheet.absoluteFill}><ShaderFill effect={effect} uniforms={uniforms} /></RNView>
@@ -106,6 +107,6 @@ export function ColorWheel({ size = 290, onChange }: ColorWheelProps) {
         ))}
       </XStack>
       <Text color="muted">Drag round the wheel</Text>
-    </YStack>
+    </Middle>
   );
 }

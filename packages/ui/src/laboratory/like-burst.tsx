@@ -9,7 +9,8 @@ import { useState } from 'react';
 import { Pressable } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
 import { Icon } from '../components/icon';
-import { ease, spring, useSeriesColors, useTheme, YStack } from '../design';
+import { Middle } from '../components/panes';
+import { ease, spring, useSeriesColors, useTheme } from '../design';
 import { Odometer } from '../motion/odometer';
 
 export interface LikeBurstProps {
@@ -50,7 +51,7 @@ export function LikeBurst({ count = 1283, size = 92, onChange }: LikeBurstProps)
   });
   const color = theme['accent-9'];
   return (
-    <YStack flex={1} items="center" justify="center" gap="4" bg="background">
+    <Middle gap="4">
       <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel="Like" aria-selected={liked} style={{ width: size * 1.8, height: size * 1.8, alignItems: 'center', justifyContent: 'center' }}>
         <Animated.View pointerEvents="none" style={[{ position: 'absolute', width: size, height: size, borderRadius: size, borderColor: color }, ring]} />
         {Array.from({ length: DOTS }, (_, i) => <Dot key={i} index={i} size={size} color={series[i % 4]} burst={burst} />)}
@@ -60,7 +61,7 @@ export function LikeBurst({ count = 1283, size = 92, onChange }: LikeBurstProps)
         </Animated.View>
       </Pressable>
       <Odometer value={count + (liked ? 1 : 0)} />
-    </YStack>
+    </Middle>
   );
 }
 

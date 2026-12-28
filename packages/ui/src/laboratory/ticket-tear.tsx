@@ -11,6 +11,7 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { FadeIn, interpolate, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Button } from '../components/button';
+import { Middle } from '../components/panes';
 import { Heading, Mono, spring, Text, useTheme, View, XStack, YStack } from '../design';
 import { Scenery } from './scenery';
 
@@ -82,7 +83,7 @@ export function TicketTear({ distance = 150, onTear }: TicketTearProps) {
   const main = useAnimatedStyle(() => ({ transform: [{ rotate: `${pull.value * (1 - off.value) * 1.6}deg` }, { translateY: -off.value * 8 }] }));
   const notch = (side: 'left' | 'right', edge: 'top' | 'bottom') => <RNView key={side + edge} style={{ position: 'absolute', [side]: -NOTCH, [edge]: -NOTCH, width: NOTCH * 2, height: NOTCH * 2, borderRadius: NOTCH, backgroundColor: theme.background }} />;
   return (
-    <YStack flex={1} items="center" justify="center" bg="background" gap="7">
+    <Middle gap="7">
       <RNView>
         <Animated.View style={[{ width: W, borderRadius: 24, overflow: 'hidden', backgroundColor: theme['accent-9'] }, main]}>
           <View h={168}><Scenery index={0} /></View>
@@ -113,6 +114,6 @@ export function TicketTear({ distance = 150, onTear }: TicketTearProps) {
         ) : null}
       </RNView>
       <Text color="muted">{torn ? 'Enjoy the crossing' : 'Pull the stub until it tears'}</Text>
-    </YStack>
+    </Middle>
   );
 }

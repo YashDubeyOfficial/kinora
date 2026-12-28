@@ -5,10 +5,10 @@
  * @tags foldable, tablet, layout
  * @keep both panes staying mounted, so nothing inside starts again when the screen opens
  */
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useFold } from '../design';
+import { useFold, YStack } from '../design';
 
 /** From this width there is room for two panes. */
 export const WIDE = 600;
@@ -53,4 +53,16 @@ export function Panes({ first, second, gap = 24, stackGap = 20, minWidth = WIDE,
       <View style={wide ? (fill ? HALF : side(left - right)) : undefined}>{second}</View>
     </View>
   );
+}
+
+/**
+ * Fills the screen and centres what is inside. While the phone is half folded
+ * it uses one half, the right or the lower one, so nothing sits on the bend.
+ */
+export function Middle({ children, style, ...rest }: ComponentProps<typeof YStack>) {
+  const { posture, width, height } = useFold();
+  const { right, bottom } = useSafeAreaInsets();
+  const bent = posture === 'half';
+  const half: ViewStyle | null = !bent ? null : width > height ? { paddingLeft: width / 2, paddingRight: right } : { paddingTop: height / 2, paddingBottom: bottom };
+  return <YStack flex={1} items="center" justify="center" bg="background" {...rest} style={[style, half]}>{children}</YStack>;
 }

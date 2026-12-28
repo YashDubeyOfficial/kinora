@@ -12,6 +12,7 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Button } from '../components/button';
+import { Middle } from '../components/panes';
 import { mix, Text, useTheme, YStack } from '../design';
 import { paintPicture, PictureFill } from './kit';
 
@@ -99,7 +100,7 @@ export function ScratchCard({ prize = 'Free coffee', brush = 46, onReveal }: Scr
     foil.value = withDelay(60, withTiming(1, { duration: 300 }));
   };
   return (
-    <YStack flex={1} items="center" justify="center" gap="5" bg="background">
+    <Middle gap="5">
       <GestureDetector gesture={pan}>
         <RNView accessible accessibilityLabel={won ? prize : 'Scratch card. Rub to reveal the prize.'} style={{ width: W, height: H, borderRadius: 24, overflow: 'hidden', backgroundColor: theme['accent-3'], alignItems: 'center', justifyContent: 'center', gap: 4 }}>
           <Text color="accent-11" fontWeight="500">You won</Text>
@@ -108,6 +109,6 @@ export function ScratchCard({ prize = 'Free coffee', brush = 46, onReveal }: Scr
         </RNView>
       </GestureDetector>
       <YStack h={48} items="center" justify="center">{won ? <Button look="soft" onPress={again}>New card</Button> : <Text color="muted">Rub the foil off</Text>}</YStack>
-    </YStack>
+    </Middle>
   );
 }

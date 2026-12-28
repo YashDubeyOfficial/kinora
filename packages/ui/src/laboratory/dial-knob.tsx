@@ -10,7 +10,8 @@ import { BlurMask, Circle, Group, Line, LinearGradient, vec } from '@shopify/rea
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useDerivedValue, useSharedValue, withSpring, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { spring, Text, useTheme, YStack } from '../design';
+import { Middle } from '../components/panes';
+import { spring, Text, useTheme } from '../design';
 import { Canvas } from '../design/skia';
 
 const SIZE = 300;
@@ -59,7 +60,7 @@ export function DialKnob({ initial = 42, onChange }: DialKnobProps) {
     value.value = withSpring(Math.min(1, Math.max(0, value.value + by)), spring('snappy'));
   };
   return (
-    <YStack flex={1} items="center" justify="center" gap="4" bg="background">
+    <Middle gap="4">
       <GestureDetector gesture={pan}>
         <Animated.View accessible accessibilityRole="adjustable" accessibilityLabel="Volume" aria-valuemin={0} aria-valuemax={100} aria-valuenow={shown} accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => move(e.nativeEvent.actionName === 'increment' ? 0.05 : -0.05)} style={{ width: SIZE, height: SIZE }}>
           <Canvas style={{ width: SIZE, height: SIZE }}>
@@ -75,7 +76,7 @@ export function DialKnob({ initial = 42, onChange }: DialKnobProps) {
       </GestureDetector>
       <Text fontFamily="heading" fontSize="11" fontWeight="700" fontVariant={['tabular-nums']}>{shown}</Text>
       <Text color="muted">Turn the knob</Text>
-    </YStack>
+    </Middle>
   );
 }
 

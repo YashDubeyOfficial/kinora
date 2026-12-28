@@ -12,6 +12,7 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Icon } from '../components/icon';
+import { Middle } from '../components/panes';
 import { spring, Text, useTheme, XStack, YStack } from '../design';
 import { paintPicture, PictureFill } from './kit';
 
@@ -134,7 +135,7 @@ export function SleepDial({ value = [1380, 420], step = 5, onChange }: SleepDial
   const long = (shown[1] - shown[0] + DAY) % DAY;
   const knob = { position: 'absolute', left: SIZE / 2 - 19, top: SIZE / 2 - 19, width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: theme['on-accent'] } as const;
   return (
-    <YStack flex={1} items="center" justify="center" gap="7" bg="background">
+    <Middle gap="7">
       <XStack gap="9">
         {([['moon', 'Bedtime'], ['sun', 'Wake up']] as const).map(([icon, label], i) => (
           <YStack key={icon} items="center" gap="1">
@@ -153,6 +154,6 @@ export function SleepDial({ value = [1380, 420], step = 5, onChange }: SleepDial
         </RNView>
       </GestureDetector>
       <Text color="muted">Drag an end, or the whole arc</Text>
-    </YStack>
+    </Middle>
   );
 }

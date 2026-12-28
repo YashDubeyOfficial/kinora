@@ -10,7 +10,8 @@ import { Circle, Group, Line, vec } from '@shopify/react-native-skia';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { spring, Text, useTheme, YStack } from '../design';
+import { Middle } from '../components/panes';
+import { spring, Text, useTheme } from '../design';
 import { Canvas } from '../design/skia';
 
 const SIZE = 290;
@@ -69,7 +70,7 @@ export function ClockPicker({ initial = 610, step = 5, onChange }: ClockPickerPr
     minutes.value = withSpring(Math.round(minutes.value / step) * step + by, spring('snappy'));
   };
   return (
-    <YStack flex={1} items="center" justify="center" gap="6" bg="background">
+    <Middle gap="6">
       <Text fontFamily="heading" fontSize="11" fontWeight="700" fontVariant={['tabular-nums']}>{show(shown)}</Text>
       <GestureDetector gesture={pan}>
         <Animated.View accessible accessibilityRole="adjustable" accessibilityLabel="Time" aria-valuetext={show(shown)} accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => move(e.nativeEvent.actionName === 'increment' ? step : -step)} style={{ width: SIZE, height: SIZE }}>
@@ -94,6 +95,6 @@ export function ClockPicker({ initial = 610, step = 5, onChange }: ClockPickerPr
         </Animated.View>
       </GestureDetector>
       <Text color="muted">Turn either hand</Text>
-    </YStack>
+    </Middle>
   );
 }

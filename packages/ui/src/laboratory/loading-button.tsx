@@ -10,7 +10,8 @@ import Animated, { FadeInDown, FadeOutUp, interpolateColor, useAnimatedStyle, us
 import { Icon } from '../components/icon';
 import { PressScale } from '../components/shared';
 import { Spinner } from '../components/spinner';
-import { spring, Text, useTheme, YStack } from '../design';
+import { Middle } from '../components/panes';
+import { spring, Text, useTheme } from '../design';
 
 type State = 'idle' | 'busy' | 'done' | 'failed';
 
@@ -40,7 +41,7 @@ export function LoadingButton({ label = 'Send payment', onPress = wait }: Loadin
   const tone = useDerivedValue(() => withTiming(state === 'done' ? 1 : state === 'failed' ? 2 : 0, { duration: 240 }));
   const box = useAnimatedStyle(() => ({ width: width.value, backgroundColor: interpolateColor(tone.value, [0, 1, 2], [theme['accent-9'], theme.good, theme.critical]) }));
   return (
-    <YStack flex={1} items="center" justify="center" bg="background">
+    <Middle>
       <PressScale onPress={run} accessibilityRole="button" accessibilityLabel={label} aria-busy={state === 'busy'}>
         <Animated.View style={[{ height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }, box]}>
           <Animated.View key={state} entering={FadeInDown.springify().damping(20).stiffness(260)} exiting={FadeOutUp.duration(140)} style={{ position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -53,6 +54,6 @@ export function LoadingButton({ label = 'Send payment', onPress = wait }: Loadin
           </Animated.View>
         </Animated.View>
       </PressScale>
-    </YStack>
+    </Middle>
   );
 }

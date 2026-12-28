@@ -10,6 +10,7 @@ import { Pressable } from 'react-native';
 import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withDelay, withSequence, withSpring, withTiming, ZoomIn } from 'react-native-reanimated';
 import { Icon } from '../components/icon';
 import { PressScale } from '../components/shared';
+import { Middle } from '../components/panes';
 import { Heading, spring, Text, useTheme, View, XStack, YStack } from '../design';
 
 export interface PasscodePadProps {
@@ -46,7 +47,7 @@ export function PasscodePad({ code = '1234', onCheck }: PasscodePadProps) {
   const row = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
   const open = state === 'open';
   return (
-    <YStack flex={1} items="center" justify="center" gap="7" bg="background">
+    <Middle gap="7">
       <YStack items="center" gap="3">
         <Animated.View key={open ? 'open' : 'shut'} entering={ZoomIn.springify().damping(12)}>
           <View w={64} h={64} rounded="full" items="center" justify="center" bg={open ? 'accent-9' : 'color-3'}>
@@ -72,7 +73,7 @@ export function PasscodePad({ code = '1234', onCheck }: PasscodePadProps) {
       <Pressable accessibilityRole="button" disabled={!open} onPress={() => { setTyped(''); setState('idle'); }} hitSlop={10}>
         <Text color="muted">{open ? 'Lock it again' : `Hint: it is ${code}`}</Text>
       </Pressable>
-    </YStack>
+    </Middle>
   );
 }
 

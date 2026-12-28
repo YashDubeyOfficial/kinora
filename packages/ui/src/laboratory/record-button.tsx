@@ -9,7 +9,8 @@ import { useEffect, useState } from 'react';
 import { Skia } from '@shopify/react-native-skia';
 import Animated, { useAnimatedStyle, useDerivedValue, useFrameCallback, useSharedValue, withSpring } from 'react-native-reanimated';
 import { PressScale } from '../components/shared';
-import { spring, Text, useTheme, View, YStack } from '../design';
+import { Middle } from '../components/panes';
+import { spring, Text, useTheme, View } from '../design';
 import { paintPicture, PictureFill, useStage } from './kit';
 
 export interface RecordButtonProps {
@@ -76,7 +77,7 @@ export function RecordButton({ level }: RecordButtonProps) {
   });
   const dot = useAnimatedStyle(() => ({ width: 66 - morph.value * 34, height: 66 - morph.value * 34, borderRadius: 33 - morph.value * 25 }));
   return (
-    <YStack flex={1} items="center" justify="center" gap="6" bg="background">
+    <Middle gap="6">
       <Text fontFamily="heading" fontSize="11" fontWeight="700" fontVariant={['tabular-nums']}>{`${Math.floor(seconds / 60)}:${(seconds % 60).toFixed(1).padStart(4, '0')}`}</Text>
       <View w="100%" h={130} onLayout={onLayout}>{size.width > 0 ? <PictureFill picture={picture} /> : null}</View>
       <PressScale onPress={toggle} accessibilityRole="button" accessibilityLabel={on ? 'Stop recording' : 'Start recording'}>
@@ -85,6 +86,6 @@ export function RecordButton({ level }: RecordButtonProps) {
         </View>
       </PressScale>
       <Text color="muted">{on ? 'Tap to stop' : 'Tap to record'}</Text>
-    </YStack>
+    </Middle>
   );
 }

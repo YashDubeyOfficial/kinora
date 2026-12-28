@@ -11,7 +11,8 @@ import { Skia } from '@shopify/react-native-skia';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { Text, useTheme, YStack } from '../design';
+import { Middle } from '../components/panes';
+import { Text, useTheme } from '../design';
 import { paintPicture, PictureFill } from './kit';
 
 export interface WaterLevelProps {
@@ -97,7 +98,7 @@ export function WaterLevel({ value = 55, onChange }: WaterLevelProps) {
     </RNView>
   );
   return (
-    <YStack flex={1} items="center" justify="center" gap="6" bg="background">
+    <Middle gap="6">
       <GestureDetector gesture={pan}>
         <RNView
           accessible
@@ -116,6 +117,6 @@ export function WaterLevel({ value = 55, onChange }: WaterLevelProps) {
         </RNView>
       </GestureDetector>
       <Text color="muted">Drag up to fill it</Text>
-    </YStack>
+    </Middle>
   );
 }
