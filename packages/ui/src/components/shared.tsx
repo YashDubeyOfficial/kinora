@@ -40,5 +40,6 @@ export function PressScale({ to = 0.96, style, children, onPressIn, onPressOut, 
 /** Font styles for a `TextInput`, which cannot use the themed `Text`. */
 export function useFieldFont(weight: '400' | '500' | '600' = '400') {
   const { fonts } = useConfig();
-  return resolveFace(fonts.body, weight);
+  // The browser's own focus box would be drawn inside ours.
+  return { ...resolveFace(fonts.body, weight), outlineStyle: 'solid', outlineWidth: 0 } as const;
 }

@@ -2120,6 +2120,43 @@
   ]
  },
  {
+  "slug": "air-hockey",
+  "section": "laboratory",
+  "file": "laboratory/air-hockey.tsx",
+  "name": "AirHockey",
+  "title": "Air Hockey",
+  "category": "Physics",
+  "description": "First to five. Your side is the bottom half, and the other side is better than it looks.",
+  "tags": [
+   "skia",
+   "game",
+   "physics"
+  ],
+  "lines": 181,
+  "files": [
+   "laboratory/air-hockey.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "amount-keypad",
   "section": "laboratory",
   "file": "laboratory/amount-keypad.tsx",
@@ -2317,6 +2354,43 @@
   "lines": 159,
   "files": [
    "laboratory/brick-breaker.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "bubble-wrap",
+  "section": "laboratory",
+  "file": "laboratory/bubble-wrap.tsx",
+  "name": "BubbleWrap",
+  "title": "Bubble Wrap",
+  "category": "Physics",
+  "description": "Exactly what it sounds like. Press one, or drag a thumb across a whole row.",
+  "tags": [
+   "skia",
+   "touch",
+   "toy"
+  ],
+  "lines": 122,
+  "files": [
+   "laboratory/bubble-wrap.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -2868,6 +2942,48 @@
   ]
  },
  {
+  "slug": "equalizer",
+  "section": "laboratory",
+  "file": "laboratory/equalizer.tsx",
+  "name": "Equalizer",
+  "title": "Equalizer",
+  "category": "Controls",
+  "description": "Draw the sound you want across the bands. The bars dance inside the shape you leave.",
+  "tags": [
+   "skia",
+   "music",
+   "gesture"
+  ],
+  "lines": 99,
+  "files": [
+   "laboratory/equalizer.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "fireworks",
   "section": "laboratory",
   "file": "laboratory/fireworks.tsx",
@@ -3164,6 +3280,43 @@
   ]
  },
  {
+  "slug": "growing-tree",
+  "section": "laboratory",
+  "file": "laboratory/growing-tree.tsx",
+  "name": "GrowingTree",
+  "title": "Growing Tree",
+  "category": "Drawing",
+  "description": "A tree that draws itself, branch by branch, then stands in the wind. Tap to plant another.",
+  "tags": [
+   "skia",
+   "generative",
+   "loop"
+  ],
+  "lines": 106,
+  "files": [
+   "laboratory/growing-tree.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "halftone",
   "section": "laboratory",
   "file": "laboratory/halftone.tsx",
@@ -3385,6 +3538,44 @@
   ]
  },
  {
+  "slug": "infinite-wall",
+  "section": "laboratory",
+  "file": "laboratory/infinite-wall.tsx",
+  "name": "InfiniteWall",
+  "title": "Infinite Wall",
+  "category": "Interface",
+  "description": "A wall of pictures with no edge. Throw it in any direction and it never runs out.",
+  "tags": [
+   "gesture",
+   "layout",
+   "gallery"
+  ],
+  "lines": 82,
+  "files": [
+   "laboratory/infinite-wall.tsx",
+   "laboratory/kit.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "ink-marble",
   "section": "laboratory",
   "file": "laboratory/ink-marble.tsx",
@@ -3530,6 +3721,43 @@
   ]
  },
  {
+  "slug": "koi-pond",
+  "section": "laboratory",
+  "file": "laboratory/koi-pond.tsx",
+  "name": "KoiPond",
+  "title": "Koi Pond",
+  "category": "Liquid",
+  "description": "Fish that wander until you touch the water, then come to see what it was.",
+  "tags": [
+   "skia",
+   "simulation",
+   "touch"
+  ],
+  "lines": 185,
+  "files": [
+   "laboratory/koi-pond.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "life-grid",
   "section": "laboratory",
   "file": "laboratory/life-grid.tsx",
@@ -3640,6 +3868,44 @@
   ]
  },
  {
+  "slug": "liquid-dots",
+  "section": "laboratory",
+  "file": "laboratory/liquid-dots.tsx",
+  "name": "LiquidDots",
+  "title": "Liquid Dots",
+  "category": "Interface",
+  "description": "Page dots that stretch toward the next page, thin out in the middle and snap back round.",
+  "tags": [
+   "pager",
+   "gesture",
+   "skia"
+  ],
+  "lines": 97,
+  "files": [
+   "laboratory/liquid-dots.tsx",
+   "laboratory/kit.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "liquid-lens",
   "section": "laboratory",
   "file": "laboratory/liquid-lens.tsx",
@@ -3710,6 +3976,43 @@
   "packages": [
    "react-native-reanimated",
    "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "lyric-lines",
+  "section": "laboratory",
+  "file": "laboratory/lyric-lines.tsx",
+  "name": "LyricLines",
+  "title": "Lyric Lines",
+  "category": "Interface",
+  "description": "Words that keep time with a song. The line being sung comes forward, and tapping another jumps to it.",
+  "tags": [
+   "music",
+   "text",
+   "spring"
+  ],
+  "lines": 62,
+  "files": [
+   "laboratory/lyric-lines.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
    "react-native-worklets"
   ]
  },
@@ -4018,6 +4321,48 @@
    "react-native-gesture-handler",
    "react-native-reanimated",
    "react-native-safe-area-context",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "mirror-draw",
+  "section": "laboratory",
+  "file": "laboratory/mirror-draw.tsx",
+  "name": "MirrorDraw",
+  "title": "Mirror Draw",
+  "category": "Drawing",
+  "description": "Draw one line and seven more appear around it. Nearly anything turns into a flower.",
+  "tags": [
+   "skia",
+   "touch",
+   "pattern"
+  ],
+  "lines": 105,
+  "files": [
+   "laboratory/mirror-draw.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -4357,6 +4702,43 @@
   ]
  },
  {
+  "slug": "pattern-lock",
+  "section": "laboratory",
+  "file": "laboratory/pattern-lock.tsx",
+  "name": "PatternLock",
+  "title": "Pattern Lock",
+  "category": "Interface",
+  "description": "Join the dots to get in. The line hangs from your finger, and a wrong shape shakes itself off.",
+  "tags": [
+   "skia",
+   "gesture",
+   "security"
+  ],
+  "lines": 141,
+  "files": [
+   "laboratory/pattern-lock.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "pendulum-wave",
   "section": "laboratory",
   "file": "laboratory/pendulum-wave.tsx",
@@ -4433,6 +4815,49 @@
   ]
  },
  {
+  "slug": "photo-pile",
+  "section": "laboratory",
+  "file": "laboratory/photo-pile.tsx",
+  "name": "PhotoPile",
+  "title": "Photo Pile",
+  "category": "Interface",
+  "description": "A loose pile of prints that deals itself into a grid. Tap a print to bring it to the front.",
+  "tags": [
+   "layout",
+   "spring",
+   "gallery"
+  ],
+  "lines": 63,
+  "files": [
+   "laboratory/photo-pile.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/kit.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "prize-wheel",
   "section": "laboratory",
   "file": "laboratory/prize-wheel.tsx",
@@ -4469,6 +4894,43 @@
   ]
  },
  {
+  "slug": "pull-cord",
+  "section": "laboratory",
+  "file": "laboratory/pull-cord.tsx",
+  "name": "PullCord",
+  "title": "Pull Cord",
+  "category": "Controls",
+  "description": "A lamp on a string. Pull the cord, feel it give, and the room changes from day to night.",
+  "tags": [
+   "skia",
+   "physics",
+   "switch"
+  ],
+  "lines": 152,
+  "files": [
+   "laboratory/pull-cord.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "pull-refresh",
   "section": "laboratory",
   "file": "laboratory/pull-refresh.tsx",
@@ -4501,6 +4963,45 @@
    "react-native-gesture-handler",
    "react-native-reanimated",
    "react-native-safe-area-context",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "pulse-line",
+  "section": "laboratory",
+  "file": "laboratory/pulse-line.tsx",
+  "name": "PulseLine",
+  "title": "Pulse Line",
+  "category": "Drawing",
+  "description": "A heartbeat drawn across the screen. Drag up to run, drag down to rest.",
+  "tags": [
+   "skia",
+   "health",
+   "gesture"
+  ],
+  "lines": 129,
+  "files": [
+   "laboratory/pulse-line.tsx",
+   "components/icon.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
    "react-native-worklets"
   ]
  },
@@ -4834,6 +5335,43 @@
   ]
  },
  {
+  "slug": "scramble-text",
+  "section": "laboratory",
+  "file": "laboratory/scramble-text.tsx",
+  "name": "ScrambleText",
+  "title": "Scramble Text",
+  "category": "Drawing",
+  "description": "Letters flicker through nonsense and settle into the message from left to right. Tap for the next one.",
+  "tags": [
+   "text",
+   "type",
+   "touch"
+  ],
+  "lines": 72,
+  "files": [
+   "laboratory/scramble-text.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "scratch-card",
   "section": "laboratory",
   "file": "laboratory/scratch-card.tsx",
@@ -4854,6 +5392,89 @@
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "search-pill",
+  "section": "laboratory",
+  "file": "laboratory/search-pill.tsx",
+  "name": "SearchPill",
+  "title": "Search Pill",
+  "category": "Interface",
+  "description": "A round button that opens into a search field, with results dropping in underneath as you type.",
+  "tags": [
+   "input",
+   "spring",
+   "list"
+  ],
+  "lines": 77,
+  "files": [
+   "laboratory/search-pill.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "seat-map",
+  "section": "laboratory",
+  "file": "laboratory/seat-map.tsx",
+  "name": "SeatMap",
+  "title": "Seat Map",
+  "category": "Interface",
+  "description": "Curved rows facing a glowing screen. Tap seats to take them and the total rolls along.",
+  "tags": [
+   "booking",
+   "layout",
+   "commerce"
+  ],
+  "lines": 84,
+  "files": [
+   "laboratory/seat-map.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/kit.tsx",
+   "motion/odometer.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -5444,6 +6065,49 @@
   ]
  },
  {
+  "slug": "split-pie",
+  "section": "laboratory",
+  "file": "laboratory/split-pie.tsx",
+  "name": "SplitPie",
+  "title": "Split Pie",
+  "category": "Controls",
+  "description": "One bill, four people. Drag the edges between them until it feels fair.",
+  "tags": [
+   "skia",
+   "gesture",
+   "money"
+  ],
+  "lines": 157,
+  "files": [
+   "laboratory/split-pie.tsx",
+   "components/avatar.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "stack-tower",
   "section": "laboratory",
   "file": "laboratory/stack-tower.tsx",
@@ -5668,6 +6332,43 @@
    "react-native-reanimated",
    "react-native-safe-area-context",
    "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "thermometer",
+  "section": "laboratory",
+  "file": "laboratory/thermometer.tsx",
+  "name": "Thermometer",
+  "title": "Thermometer",
+  "category": "Controls",
+  "description": "Pull the level up and the liquid sloshes after it, warming from sea blue to red.",
+  "tags": [
+   "skia",
+   "gesture",
+   "slider"
+  ],
+  "lines": 114,
+  "files": [
+   "laboratory/thermometer.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
    "react-native-worklets"
   ]
  },
@@ -5992,6 +6693,81 @@
   "files": [
    "laboratory/wave-field.tsx",
    "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "wave-text",
+  "section": "laboratory",
+  "file": "laboratory/wave-text.tsx",
+  "name": "WaveText",
+  "title": "Wave Text",
+  "category": "Drawing",
+  "description": "A headline that rises to meet your finger, letter by letter, and rolls gently when left alone.",
+  "tags": [
+   "text",
+   "gesture",
+   "spring"
+  ],
+  "lines": 78,
+  "files": [
+   "laboratory/wave-text.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "window-blinds",
+  "section": "laboratory",
+  "file": "laboratory/window-blinds.tsx",
+  "name": "WindowBlinds",
+  "title": "Window Blinds",
+  "category": "Controls",
+  "description": "Drag to tip the slats and let the morning in, a stripe at a time.",
+  "tags": [
+   "3d",
+   "gesture",
+   "light"
+  ],
+  "lines": 68,
+  "files": [
+   "laboratory/window-blinds.tsx",
+   "laboratory/kit.tsx",
+   "laboratory/scenery.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",

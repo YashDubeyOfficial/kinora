@@ -105,6 +105,26 @@ import { WordSphere } from '@kinora/ui/laboratory/word-sphere';
 import { VinylDeck } from '@kinora/ui/laboratory/vinyl-deck';
 import { CurveEditor } from '@kinora/ui/laboratory/curve-editor';
 import { SnowGlobe } from '@kinora/ui/laboratory/snow-globe';
+import { LiquidDots } from '@kinora/ui/laboratory/liquid-dots';
+import { SearchPill } from '@kinora/ui/laboratory/search-pill';
+import { SeatMap } from '@kinora/ui/laboratory/seat-map';
+import { SplitPie } from '@kinora/ui/laboratory/split-pie';
+import { PulseLine } from '@kinora/ui/laboratory/pulse-line';
+import { LyricLines } from '@kinora/ui/laboratory/lyric-lines';
+import { ScrambleText } from '@kinora/ui/laboratory/scramble-text';
+import { WaveText } from '@kinora/ui/laboratory/wave-text';
+import { Thermometer } from '@kinora/ui/laboratory/thermometer';
+import { PullCord } from '@kinora/ui/laboratory/pull-cord';
+import { InfiniteWall } from '@kinora/ui/laboratory/infinite-wall';
+import { PhotoPile } from '@kinora/ui/laboratory/photo-pile';
+import { WindowBlinds } from '@kinora/ui/laboratory/window-blinds';
+import { Equalizer } from '@kinora/ui/laboratory/equalizer';
+import { BubbleWrap } from '@kinora/ui/laboratory/bubble-wrap';
+import { MirrorDraw } from '@kinora/ui/laboratory/mirror-draw';
+import { PatternLock } from '@kinora/ui/laboratory/pattern-lock';
+import { KoiPond } from '@kinora/ui/laboratory/koi-pond';
+import { GrowingTree } from '@kinora/ui/laboratory/growing-tree';
+import { AirHockey } from '@kinora/ui/laboratory/air-hockey';
 import type { Control, Demo } from './types';
 
 const range = (name: string, min: number, max: number, value: number, step = 1): Control => ({ type: 'number', name, min, max, step, value });
@@ -229,4 +249,24 @@ export const laboratory: Demo[] = [
   lab('vinyl-deck', VinylDeck, { controls: [range('rpm', 0, 78, 33)] }),
   lab('curve-editor', CurveEditor, { controls: [range('seconds', 0.4, 4, 1.4, 0.1)] }),
   lab('snow-globe', SnowGlobe, { controls: [range('flakes', 60, 400, 220, 10)] }),
+  lab('liquid-dots', LiquidDots, { ink: 'dark' }),
+  lab('search-pill', SearchPill),
+  lab('seat-map', SeatMap, { controls: [range('rows', 4, 9, 7), range('seats', 6, 11, 9), range('price', 5, 40, 12)] }),
+  lab('split-pie', SplitPie, { controls: [range('total', 20, 400, 126)] }),
+  lab('pulse-line', PulseLine),
+  lab('lyric-lines', LyricLines, { ink: 'light', controls: [range('pace', 1, 6, 2.6, 0.1)] }),
+  lab('scramble-text', ScrambleText, { controls: [range('speed', 8, 60, 22)] }),
+  lab('wave-text', WaveText, { controls: [range('height', 10, 90, 46)] }),
+  lab('thermometer', Thermometer),
+  lab('pull-cord', PullCord),
+  lab('infinite-wall', InfiniteWall, { controls: [range('across', 1.6, 3.6, 2.6, 0.2)] }),
+  lab('photo-pile', PhotoPile, { controls: [range('count', 4, 12, 9)] }),
+  lab('window-blinds', WindowBlinds, { ink: 'light', controls: [range('slats', 7, 20, 13)] }),
+  lab('equalizer', Equalizer),
+  lab('bubble-wrap', BubbleWrap, { controls: [range('across', 4, 9, 6)] }),
+  lab('mirror-draw', MirrorDraw, { controls: [range('slices', 3, 14, 8), range('thickness', 2, 14, 5)] }),
+  lab('pattern-lock', PatternLock),
+  lab('koi-pond', KoiPond, { ink: 'light', controls: [range('fish', 2, 10, 6)] }),
+  lab('growing-tree', GrowingTree, { controls: [range('depth', 5, 9, 8), range('wind', 0, 4, 1, 0.1)] }),
+  lab('air-hockey', AirHockey, { controls: [range('skill', 0.4, 2, 1, 0.1)] }),
 ];
