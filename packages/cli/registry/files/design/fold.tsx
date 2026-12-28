@@ -11,16 +11,21 @@ export interface HingeState {
   status: 'closed' | 'partiallyOpen' | 'fullyOpen' | 'unknown';
 }
 
-export interface Fold {
+export interface ScreenShape {
   /** Size of the screen the app is drawn on. */
   width: number;
   height: number;
   posture: Posture;
+}
+
+export interface Fold extends ScreenShape {
   /** Degrees between the two halves. 180 on a screen that does not fold. */
   angle: number;
 }
 
-const FoldContext = createContext<Fold | null>(null);
+// Two contexts, so a hinge on the move only redraws what reads its angle.
+const ShapeContext = createContext<ScreenShape | null>(null);
+const AngleContext = createContext(180);
 
 function postureOf(hinge: HingeState | null): Posture {
   if (!hinge) return 'flat';
@@ -46,17 +51,22 @@ export function FoldProvider({ hinge = null, width, height, children }: FoldProv
   const w = width ?? screen.width;
   const h = height ?? screen.height;
   const posture = postureOf(hinge);
-  const angle = hinge?.angle ?? 180;
-  const value = useMemo(() => ({ width: w, height: h, posture, angle }), [w, h, posture, angle]);
-  return <FoldContext value={value}>{children}</FoldContext>;
+  const value = useMemo(() => ({ width: w, height: h, posture }), [w, h, posture]);
+  return (
+    <ShapeContext value={value}>
+      <AngleContext value={hinge?.angle ?? 180}>{children}</AngleContext>
+    </ShapeContext>
+  );
 }
 
-/**
- * The screen's size, posture and hinge angle. Choose layouts by size, and use
- * the posture and angle for effects, because the angle changes all the time.
- */
-export function useFold(): Fold {
-  const given = use(FoldContext);
+/** The screen's size and posture. Use this one for layout, because it stays the same while the hinge turns. */
+export function useScreen(): ScreenShape {
+  const given = use(ShapeContext);
   const { width, height } = useWindowDimensions();
-  return given ?? { width, height, posture: 'flat', angle: 180 };
+  return given ?? { width, height, posture: 'flat' };
+}
+
+/** `useScreen` with the hinge angle, for effects that follow the fold. It updates all the time while the hinge turns. */
+export function useFold(): Fold {
+  return { ...useScreen(), angle: use(AngleContext) };
 }

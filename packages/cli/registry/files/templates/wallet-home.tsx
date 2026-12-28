@@ -12,7 +12,7 @@ import { Avatar } from '../components/avatar';
 import { Icon, type IconName } from '../components/icon';
 import { PressScale } from '../components/shared';
 import { Panes, useWide } from '../components/panes';
-import { Heading, Surface, Text, useFold, useSeriesColors, View, XStack, YStack } from '../design';
+import { Heading, Surface, Text, useScreen, useSeriesColors, View, XStack, YStack } from '../design';
 import { Odometer } from '../motion/odometer';
 import { TiltCard, TiltLayer } from '../motion/tilt-card';
 import { Scroller } from './shared';
@@ -46,7 +46,7 @@ export function WalletHome({ name = 'Mira', balance = 8420.55, payments = PAYMEN
   const colors = useSeriesColors();
   const [hidden, setHidden] = useState(false);
   const insets = useSafeAreaInsets();
-  const { width } = useFold();
+  const { width } = useScreen();
   // Half of a small tablet is narrower than the card.
   const card = useWide() ? Math.min(326, width / 2 - insets.left - 28) : 326;
   return (

@@ -11,7 +11,7 @@ import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withDelay,
 import { Icon } from '../components/icon';
 import { PressScale } from '../components/shared';
 import { Middle } from '../components/panes';
-import { Heading, spring, Text, useTheme, View, XStack, YStack, useFold } from '../design';
+import { Heading, spring, Text, useTheme, View, XStack, YStack, useScreen } from '../design';
 
 export interface PasscodePadProps {
   /** Check it on your server instead with `onCheck`. @default '1234' */
@@ -23,7 +23,7 @@ export interface PasscodePadProps {
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'back'];
 
 export function PasscodePad({ code = '1234', onCheck }: PasscodePadProps) {
-  const { posture, width, height } = useFold();
+  const { posture, width, height } = useScreen();
   const theme = useTheme();
   const [typed, setTyped] = useState('');
   const [state, setState] = useState<'idle' | 'wrong' | 'open'>('idle');

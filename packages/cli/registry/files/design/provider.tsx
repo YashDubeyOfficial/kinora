@@ -2,8 +2,8 @@ import { createContext, use, useMemo, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import type { Scheme } from './color';
 import { defaultConfig, type KinoraConfig, type MediaQuery } from './config';
-import { useFold } from './fold';
-import type { Themes, ThemeKey, ThemeValues } from './themes';
+import { useScreen } from './fold';
+import { createThemes, type Themes, type ThemeKey, type ThemeValues } from './themes';
 
 interface ThemeState {
   /** Full resolved name, for example `dark_accent_solid`. */
@@ -79,6 +79,14 @@ export function Theme({ name, children }: { name?: string; children: ReactNode }
   return <ThemeContext value={useThemeState(name)}>{children}</ThemeContext>;
 }
 
+/** Gives its subtree an accent of its own. Everything outside keeps the color it had. */
+export function Accent({ color, children }: { color: string; children: ReactNode }) {
+  const config = use(ConfigContext);
+  const scheme = useThemeState().scheme;
+  const own = useMemo(() => ({ ...config, themes: createThemes({ accent: color }) }), [color, config]);
+  return <KinoraProvider config={own} defaultTheme={scheme}>{children}</KinoraProvider>;
+}
+
 /** Overrides single theme values for its subtree. The rest are inherited. */
 export function ThemeUpdate({ values, children }: { values: Partial<ThemeValues>; children: ReactNode }) {
   const parent = useThemeState();
@@ -118,7 +126,7 @@ const matches = (q: MediaQuery, w: number, h: number) =>
 /** Which media queries match now, for example `useMedia().gtMd`. */
 export function useMedia(): Record<string, boolean> {
   const { media } = use(ConfigContext);
-  const { width, height } = useFold();
+  const { width, height } = useScreen();
   const flags = Object.entries(media).map(([k, q]) => `${k}:${matches(q, width, height) ? 1 : 0}`).join(',');
   return useMemo(
     () => Object.fromEntries(flags.split(',').map((f) => [f.slice(0, -2), f.endsWith('1')])),

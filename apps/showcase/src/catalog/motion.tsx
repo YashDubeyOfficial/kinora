@@ -15,6 +15,7 @@ import { WheelPicker } from '@kinora/ui/motion/wheel-picker';
 import { Button } from '@kinora/ui/components/button';
 import { Heading, Mono, Paragraph, Surface, Text, View, XStack, YStack } from '@kinora/ui/design';
 import { BirdFrame, FILM, Poster, scenes, type Scene } from './art';
+import { moreMotion } from './motion-more';
 import type { Control, Demo } from './types';
 
 const flag = (name: string, value = false): Control => ({ type: 'boolean', name, value });
@@ -207,4 +208,5 @@ export const motion: Demo[] = [
     render: (v) => <View px="2"><TextReveal key={JSON.stringify(v)} {...v}>Good motion explains what just happened</TextReveal></View>,
     usage: usage('TextReveal', 'text-reveal', `<TextReveal$props\n>\n  Good motion explains what just happened\n</TextReveal>`),
   },
+  ...moreMotion,
 ];

@@ -117,6 +117,7 @@ export const docs: { slug: string; title: string; lead: string; body: () => Reac
         <CodeBlock title="kinora.config.ts" code={`import { createFont, createKinora, createThemes } from './kinora/design';\n\nexport const config = createKinora({\n  themes: createThemes({ accent: '#0f9d76' }),\n  fonts: {\n    heading: createFont({ family: 'Fraunces_700Bold', tracking: -0.02 }),\n    body: createFont({ family: 'Inter_400Regular' }),\n  },\n});`} />
         <Part title="Theme keys"><Rows rows={[['background', 'The page. background-strong is one level above it.'], ['color, muted', 'Text, and quieter text.'], ['color-1 to color-12', 'Neutral steps from the page to the text.'], ['accent-1 to accent-12', 'The same steps in your color. accent-9 is the one you gave.'], ['on-accent', 'Text that can be read on accent-9.'], ['chart-1 to chart-8', 'Series colors, in a fixed order.'], ['good, warning, critical', 'For states, never for a series.']]} /></Part>
         <Part title="Change part of a screen"><P>Wrap anything in Theme to switch it, and nest them as you like.</P><CodeBlock title="promo.tsx" code={`import { Surface, Text, Theme } from './kinora/design';\n\n<Theme name="dark">\n  <Surface><Text>Always dark</Text></Surface>\n</Theme>`} /></Part>
+        <Part title="One component, one color"><P>Accent gives its subtree a color of its own. A green bar chart and a pink pie chart can share a screen, and the rest of the app keeps its accent.</P><CodeBlock title="report.tsx" code={`<Accent color="#1c9348"><BarChart {...visits} /></Accent>\n<Accent color="#d2468e"><PieChart {...spending} /></Accent>`} /></Part>
         <Part title="Read colors in code"><P>Skia and Reanimated need plain values. useTheme hands them over.</P><CodeBlock title="ring.tsx" code={`const theme = useTheme();\n\n<Circle cx={50} cy={50} r={40} color={theme['accent-9']} />`} /></Part>
       </>
     ),
@@ -138,7 +139,7 @@ export const docs: { slug: string; title: string; lead: string; body: () => Reac
           <CodeBlock title="Terminal" code="npx expo install expo-hinge" />
           <CodeBlock title="app.tsx" code={`import { useHinge } from 'expo-hinge';\nimport { FoldProvider } from './kinora/design';\n\nexport default function App() {\n  const hinge = useHinge();\n  return (\n    <FoldProvider hinge={hinge}>\n      <Home />\n    </FoldProvider>\n  );\n}`} />
           <Rows rows={[['width, height', 'The size of the screen. Choose layouts with these.'], ['posture', 'flat, folded, half or open. A device without a hinge is flat.'], ['angle', 'Degrees between the halves, from 0 to 180. Use it for effects, because it changes all the time.']]} />
-          <CodeBlock title="lid.tsx" code={`const { posture, angle } = useFold();`} />
+          <CodeBlock title="lid.tsx" code={`const { posture, angle } = useFold();`} /><P>The angle changes all the time while the hinge turns. For layout, read useScreen, which has the size and posture and stays still in between.</P>
         </Part>
         <Part title="Keep people in their place"><P>Opening the screen should never lose anything. Show the same components in both layouts, and keep what someone typed or chose in the screen above the panes.</P></Part>
       </>

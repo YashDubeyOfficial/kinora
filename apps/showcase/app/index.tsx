@@ -20,6 +20,7 @@ import { BirdFrame, FILM, Poster, scenes } from '@/catalog/art';
 import { platforms, shares, terrain, trend } from '@/catalog/data';
 import { thumbs } from '@/generated/thumbs';
 import { brand } from '@/lib/brand';
+import { Dressed } from '@/lib/settings';
 import { CopyButton } from '@/shell/copy-button';
 import { LinkBox } from '@/shell/link';
 import { FontPicker, Swatches } from '@/shell/theme-bar';
@@ -150,7 +151,7 @@ function Wall({ items, section, columns, height, titled = false }: { items: stri
   );
 }
 
-/** Real components beside the controls that repaint the whole site. */
+/** Real components beside the controls that repaint them. */
 function Repaint({ wide }: { wide: boolean }) {
   const [plan, setPlan] = useState<'Solo' | 'Team' | 'Studio'>('Team');
   const [on, setOn] = useState(true);
@@ -162,10 +163,10 @@ function Repaint({ wide }: { wide: boolean }) {
       <YStack flex={wide ? 1 : undefined} gap="4">
         <Text fontFamily="heading" fontSize="7" fontWeight="700">Change one color and everything follows</Text>
         <Paragraph fontSize="5">Tokens, themes and fonts live in one config, so rebranding is a line of code and not an afternoon. Try it here.</Paragraph>
-        <XStack><Swatches /></XStack>
-        <FontPicker />
+        <XStack><Swatches id="home" /></XStack>
+        <FontPicker id="home" />
       </YStack>
-      <Surface flex={wide ? 1.1 : undefined} gap="5" p="5">
+      <View flex={wide ? 1.1 : undefined}><Dressed id="home"><Surface gap="5" p="5">
         <XStack items="center" justify="space-between" gap="3">
           <XStack items="center" gap="3"><Avatar name="Ana Sousa" size={44} status="online" /><YStack><Text fontWeight="600">Ana Sousa</Text><Text fontSize="3" color="muted">Editor</Text></YStack></XStack>
           <Switch value={on} onValueChange={setOn} label="Notifications" />
@@ -174,7 +175,7 @@ function Repaint({ wide }: { wide: boolean }) {
         <Slider value={level} onValueChange={setLevel} label="Intensity" />
         <ChipGroup options={['Skia', 'Springs', 'Shaders', 'Haptics']} value={tags} onValueChange={setTags} />
         <XStack justify="space-between" items="center" flexWrap="wrap" gap="3"><Rating value={stars} onValueChange={setStars} /><XStack gap="2"><Button look="soft">Later</Button><Button icon="check">Publish</Button></XStack></XStack>
-      </Surface>
+      </Surface></Dressed></View>
     </XStack>
   );
 }

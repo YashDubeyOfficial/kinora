@@ -8,9 +8,9 @@ import type { Demo } from '../catalog';
 import { useSettings, type Settings } from '../lib/settings';
 import { webStyle } from './web';
 
-const BEZEL = 9;
+export const BEZEL = 9;
 
-interface DeviceView {
+export interface DeviceView {
   /** Size of the screen, without the frame. */
   width: number;
   height: number;
@@ -22,15 +22,19 @@ interface DeviceView {
   hinge: HingeState | null;
   /** Too wide to sit beside the text. */
   wide: boolean;
+  /** Drawn by `FoldStage`, which bends it. */
+  folds?: boolean;
+  /** Frame along the hinge ends, when it differs from the sides. */
+  slim?: number;
 }
 
-const HINGES: Record<Settings['fold'], HingeState> = {
+export const HINGES: Record<Settings['fold'], HingeState> = {
   folded: { angle: 0, status: 'closed' },
-  half: { angle: 110, status: 'partiallyOpen' },
+  half: { angle: 111, status: 'partiallyOpen' },
   open: { angle: 180, status: 'fullyOpen' },
 };
 
-function viewOf({ device, turned, fold }: Pick<Settings, 'device' | 'turned' | 'fold'>): DeviceView {
+export function viewOf({ device, turned, fold }: Pick<Settings, 'device' | 'turned' | 'fold'>): DeviceView {
   if (device === 'tablet') {
     const [width, height] = turned ? [1024, 768] : [768, 1024];
     return { width, height, radius: 36, insets: { top: 32, bottom: 22, left: 0, right: 0 }, island: null, crease: null, hinge: null, wide: true };
@@ -49,6 +53,9 @@ function viewOf({ device, turned, fold }: Pick<Settings, 'device' | 'turned' | '
       crease: fold === 'folded' ? null : across ? 'vertical' : 'horizontal',
       hinge: HINGES[fold],
       wide: true,
+      folds: true,
+      // Closed, the frame is exactly half of the open one.
+      slim: fold === 'folded' ? 4.5 : undefined,
     };
   }
   return turned
@@ -58,15 +65,15 @@ function viewOf({ device, turned, fold }: Pick<Settings, 'device' | 'turned' | '
 
 const PHONE: DeviceView = { width: 348, height: 726, radius: 45, insets: { top: 50, bottom: 26, left: 0, right: 0 }, island: 'top', crease: null, hinge: null, wide: false };
 
-/** The device the visitor chose. */
+/** The device the visitor chose. A foldable takes the room it needs when open. */
 export function useDeviceView(): DeviceView {
-  const { device, turned, fold } = useSettings();
-  return viewOf({ device, turned, fold });
+  const { device, turned } = useSettings();
+  return viewOf({ device, turned, fold: 'open' });
 }
 
-/** Chooses the device under the preview, and turns or folds it. */
+/** Chooses the device under the preview, and turns it. */
 export function ViewOptions() {
-  const { device, turned, fold, set } = useSettings();
+  const { device, turned, set } = useSettings();
   return (
     <XStack gap="2" flexWrap="wrap" items="center" justify="center" px="3">
       <SegmentedControl
@@ -75,14 +82,6 @@ export function ViewOptions() {
         onValueChange={(next) => set({ device: next })}
         options={[{ value: 'phone', label: 'Phone' }, { value: 'fold', label: 'Foldable' }, { value: 'tablet', label: 'Tablet' }]}
       />
-      {device === 'fold' ? (
-        <SegmentedControl
-          size="sm"
-          value={fold}
-          onValueChange={(next) => set({ fold: next })}
-          options={[{ value: 'folded', label: 'Closed' }, { value: 'half', label: 'Half' }, { value: 'open', label: 'Open' }]}
-        />
-      ) : null}
       <View w={32} h={32} items="center" justify="center" rounded="3" bg={turned ? 'accent-3' : 'color-3 hover:color-4'} onPress={() => set({ turned: !turned })} accessibilityRole="button" accessibilityLabel="Turn the device" aria-pressed={turned}>
         <Icon name="turn" size={16} color={turned ? 'accent-11' : 'color'} />
       </View>
@@ -118,10 +117,13 @@ export function DeviceRoom({ view, children }: { view: DeviceView; children: Rea
 export function Device({ children, ink, view }: { children: ReactNode; ink?: 'light' | 'dark'; view: DeviceView }) {
   const theme = useTheme();
   const color = ink === 'light' ? '#ffffff' : ink === 'dark' ? '#111111' : theme.color;
+  const slim = view.slim ?? BEZEL;
+  // Turned, a closed foldable is wider than tall and its hinge runs along the top.
+  const upright = view.slim !== undefined && view.width > view.height;
   // The frame shrinks in a narrow window, so the preview is told the width it really has.
   const [width, setWidth] = useState(view.width);
   return (
-    <RNView style={[styles.body, { maxWidth: view.width + BEZEL * 2, height: view.height + BEZEL * 2, borderRadius: view.radius + BEZEL, boxShadow: `0 1px 0 ${theme['color-6']} inset, 0 30px 60px -20px ${theme['shadow-color']}` }]}>
+    <RNView style={[styles.body, { maxWidth: view.width + (upright ? slim : BEZEL) * 2, height: view.height + (upright ? BEZEL : slim) * 2, paddingHorizontal: upright ? slim : BEZEL, paddingVertical: upright ? BEZEL : slim, borderRadius: view.radius + BEZEL, boxShadow: `0 1px 0 ${theme['color-6']} inset, 0 30px 60px -20px ${theme['shadow-color']}` }]}>
       <RNView onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={[styles.screen, { borderRadius: view.radius, backgroundColor: theme.background }]}>
         <SafeAreaInsetsContext.Provider value={view.insets}>
           <FoldProvider width={width} height={view.height} hinge={view.hinge}>
@@ -205,7 +207,7 @@ export function Screen({ frame = 'scroll', inset = true, children }: { frame?: D
 }
 
 const styles = StyleSheet.create({
-  body: { width: '100%', padding: BEZEL, backgroundColor: '#151514', borderWidth: 1, borderColor: '#3a3a38' },
+  body: { width: '100%', backgroundColor: '#151514', borderWidth: 1, borderColor: '#3a3a38' },
   screen: { flex: 1, overflow: 'hidden' },
   status: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   strip: { position: 'absolute', top: 28, right: 0, width: 84, alignItems: 'center', gap: 10 },

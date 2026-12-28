@@ -1,22 +1,22 @@
 import { createElement } from 'react';
 import { Pressable } from 'react-native';
 import Animated, { useAnimatedStyle, useDerivedValue, withSpring } from 'react-native-reanimated';
-import { spring, Text, useTheme, View, XStack, YStack } from '@kinora/ui/design';
+import { spring, useTheme, View, XStack } from '@kinora/ui/design';
 import { Icon } from '@kinora/ui/components/icon';
 import { SegmentedControl } from '@kinora/ui/components/segmented-control';
 import { fontSets, type FontSet } from '../lib/fonts';
-import { ACCENTS, useSettings } from '../lib/settings';
+import { ACCENTS, useLook, useSettings } from '../lib/settings';
 import { isWeb, webStyle } from './web';
 
-/** Accent swatches. The whole site and every preview follow the choice. */
-export function Swatches() {
-  const { accent, set } = useSettings();
+/** Accent swatches for one item. The site and the other items keep their own color. */
+export function Swatches({ id }: { id: string }) {
+  const { accent, change } = useLook(id);
   const theme = useTheme();
   const custom = !ACCENTS.some((a) => a.hex === accent);
   return (
     <XStack items="center" gap="1" accessibilityRole="radiogroup" accessibilityLabel="Accent color">
       {ACCENTS.map((a) => (
-        <Swatch key={a.hex} hex={a.hex} name={a.name} on={a.hex === accent} onPress={() => set({ accent: a.hex })} />
+        <Swatch key={a.hex} hex={a.hex} name={a.name} on={a.hex === accent} onPress={() => change({ accent: a.hex })} />
       ))}
       {isWeb ? (
         <View w={26} h={26} items="center" justify="center">
@@ -25,7 +25,7 @@ export function Swatches() {
               type: 'color',
               value: accent,
               'aria-label': 'Custom accent color',
-              onChange: (e: { target: { value: string } }) => set({ accent: e.target.value }),
+              onChange: (e: { target: { value: string } }) => change({ accent: e.target.value }),
               style: { opacity: 0, width: 40, height: 40, margin: -8, cursor: 'pointer', border: 0 },
             })}
           </View>
@@ -47,26 +47,15 @@ function Swatch({ hex, name, on, onPress }: { hex: string; name: string; on: boo
   );
 }
 
-export function FontPicker() {
-  const { font, set } = useSettings();
+/** Type for one item. */
+export function FontPicker({ id }: { id: string }) {
+  const { font, change } = useLook(id);
   return (
     <SegmentedControl
       size="sm"
       value={font}
-      onValueChange={(next) => set({ font: next as FontSet })}
+      onValueChange={(next) => change({ font: next as FontSet })}
       options={Object.entries(fontSets).map(([value, { label }]) => ({ value, label }))}
-    />
-  );
-}
-
-export function CornerPicker() {
-  const { corners, set } = useSettings();
-  return (
-    <SegmentedControl
-      size="sm"
-      value={String(corners)}
-      onValueChange={(next) => set({ corners: Number(next) })}
-      options={[{ value: '0', label: 'Square' }, { value: '0.5', label: 'Tight' }, { value: '1', label: 'Round' }, { value: '1.5', label: 'Soft' }]}
     />
   );
 }
@@ -87,22 +76,5 @@ export function SchemeToggle() {
     >
       <Icon name={resolved === 'dark' ? 'sun' : 'moon'} size={18} />
     </View>
-  );
-}
-
-/** All of the theme choices in one panel, for the theming page and small screens. */
-export function ThemePanel() {
-  const row = (label: string, control: React.ReactNode) => (
-    <YStack gap="2" items="flex-start">
-      <Text fontSize="2" color="muted">{label}</Text>
-      {control}
-    </YStack>
-  );
-  return (
-    <YStack gap="4">
-      {row('Accent', <Swatches />)}
-      {row('Type', <FontPicker />)}
-      {row('Corners', <CornerPicker />)}
-    </YStack>
   );
 }

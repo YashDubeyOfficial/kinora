@@ -58,19 +58,80 @@
 
 ## Motion
 
+- [Add File](/r/add-file.json): Press and two sheets lift out of a folder while the plus turns into a tick.
 - [Arc Carousel](/r/arc-carousel.json): Cards ride the rim of a wheel far below the screen. Drag to turn it, flick to send several past.
+- [Arrival Picker](/r/arrival-picker.json): Scroll through leaving times. Bars show how long each trip takes and the busy ones run red.
+- [Backdrop Carousel](/r/backdrop-carousel.json): The picture in front also fills the room behind it, and one backdrop melts into the next as you swipe.
+- [Balloon Slider](/r/balloon-slider.json): A balloon on a string shows the value. Pull the slider and it leans back, then swings to a stop.
+- [Battery Level](/r/battery-level.json): A tall stack of cells that lights up to a level. Slide a finger along it to set your own.
+- [Call Ring](/r/call-ring.json): Soft rings leave a button one after another while it waits for an answer.
 - [Card Deck](/r/card-deck.json): A pile you deal from. Throw the top card either way and it slides back in underneath.
+- [Card Wallet](/r/card-wallet.json): Bank cards overlap in a wallet. Tap one and it rises to the front while the rest drop to the bottom.
+- [Chase Loader](/r/chase-loader.json): A small blob runs from a bigger one round a ring, and always gets away.
+- [Chat Gradient](/r/chat-gradient.json): Your messages share one gradient across the screen, so each bubble changes color as it scrolls.
+- [Color Fan](/r/color-fan.json): A dot fans out into a flower of colors. Pick a petal and the flower closes into it.
+- [Color Tags](/r/color-tags.json): Pick a color and tap a task. A splash of it spreads from the spot you touched.
 - [Coverflow](/r/coverflow.json): The middle cover faces you, and its neighbours turn away and tuck in behind it.
+- [Crawl Text](/r/crawl-text.json): Paragraphs drift away up a tilted floor. Drag to read faster or go back.
 - [Cube Carousel](/r/cube-carousel.json): Each page is one face of a cube. Swipe to turn it, stop half-way and you see the corner.
+- [Curtain Menu](/r/curtain-menu.json): A circle grows out of the menu button until it covers the screen, and the links rise into place.
+- [Dialpad](/r/dialpad.json): Type a number and the contacts that match float up, one digit at a time.
+- [Dots Ripple](/r/dots-ripple.json): Touch a field of dots and a ring runs outward, lifting each dot as it passes.
+- [Download Button](/r/download-button.json): The button narrows into a bar, fills up while it counts, then opens again with a tick.
+- [Drifting Cards](/r/drifting-cards.json): Tilted cards drift past a welcome message and tint the whole screen as each one crosses the middle.
+- [Expand Row](/r/expand-row.json): A row of slim pictures. The one you pick opens wide and the others fold into slivers.
+- [Fill Slider](/r/fill-slider.json): The whole screen is the slider. Drag up and the color rises, and the number changes ink as it goes under.
+- [Filter List](/r/filter-list.json): Switch from all to missed and the rows that go fold away while the rest close the gap.
 - [Flip Card](/r/flip-card.json): Two sides of one card. Tap to turn it, or drag it round and let go anywhere.
 - [Flip Reel](/r/flip-reel.json): The hand-cranked viewer this library is named after. Frames stand on a spindle and flip past, so dragging plays a film.
+- [Focus List](/r/focus-list.json): Scroll and one row at a time comes into focus. The others step back and dim.
+- [Fold Header](/r/fold-header.json): A bank card tips back and folds under the title bar as the list slides over it.
+- [Goal Steps](/r/goal-steps.json): Tap a goal to put something toward it. The row fills up and celebrates when it is reached.
+- [Growing Rows](/r/growing-rows.json): Slim strips swell to full height as they reach the top, and their words grow with them.
+- [Hop Loader](/r/hop-loader.json): Bars take turns: the last one hops over the rest to the front.
+- [Icon Tabs](/r/icon-tabs.json): Icons in a row. The chosen one opens up to show its name and the others move along.
+- [Iso Grid](/r/iso-grid.json): A floor of tiles seen from above. The ones under your finger sink and take their neighbours down a little.
+- [Jelly List](/r/jelly-list.json): Rows lean and stretch with the speed of the scroll, then wobble to a stop.
+- [Leaderboard](/r/leaderboard.json): Players drop in, their columns grow, and the winner turns gold last.
+- [Letter Input](/r/letter-input.json): What you type lands letter by letter in large type, and leaves the same way.
+- [Linked Sections](/r/linked-sections.json): Scroll the menu and the tabs follow. Tap a tab and the menu runs to that section.
+- [Live Players](/r/live-players.json): Add a player and a new seat pops in while the others shuffle round the table.
+- [Made Badge](/r/made-badge.json): A round mark that rolls open into a line of credit, then rolls itself shut.
 - [Marquee](/r/marquee.json): A row that never ends. Grab it to scrub, throw it, and it eases back to its own pace.
+- [More Button](/r/more-button.json): A plus that turns into a cross while three choices slide out from behind it.
+- [Nested Triangles](/r/nested-triangles.json): Triangles inside triangles, each turning a little later than the one around it.
 - [Odometer](/r/odometer.json): Digits on wheels. Each one rolls the short way to its new value, the ones on the right first.
+- [Packed Circles](/r/packed-circles.json): Circles of every size squeeze into one big circle without touching. Tap for a new arrangement.
 - [Parallax Carousel](/r/parallax-carousel.json): The picture moves slower than its frame, so every card looks like a window.
+- [Privacy Picks](/r/privacy-picks.json): Three levels of sharing. Slide between them and the things you allow light up one by one.
+- [Reading Bar](/r/reading-bar.json): An article with a bar that hides as you read, returns when you look back, and settles under the last line.
+- [Ready Button](/r/ready-button.json): A flat gray button that rises, takes on color and shows an arrow the moment the form is ready.
+- [Rolling Words](/r/rolling-words.json): One word in a sentence keeps changing. The pill around it stretches to fit the next one.
+- [Room Lights](/r/room-lights.json): A room you can light. Tap the lamp to switch it on, then drag up or down to dim it.
+- [Scan Frame](/r/scan-frame.json): Four corners hunt around, then snap onto whatever was found. Tap a sign to aim at it.
 - [Scroll Stack](/r/scroll-stack.json): Cards pin to the top as you scroll and shrink back while the next one slides over them.
+- [Shimmer Text](/r/shimmer-text.json): A band of light travels through the letters, for a line that says something is on its way.
+- [Signal Loader](/r/signal-loader.json): Three arcs swing up in turn, like a phone looking for a signal.
+- [Smile Switch](/r/smile-switch.json): A switch with a face. It looks where it is going, and cheers up when it gets there.
+- [Snap Chips](/r/snap-chips.json): Chips of different widths that always stop with one in the center, under a frame that fits it.
+- [Splash Word](/r/splash-word.json): A name spells itself out, then a dot grows until it becomes the first screen.
+- [Squishy Row](/r/squishy-row.json): Press one button and it swells while its neighbours squeeze up to make room.
+- [Stagger](/r/stagger.json): Wrap anything and its children arrive one after another, from whichever side or center you choose.
+- [Streak Button](/r/streak-button.json): Seven petals around a button, one for each day. Press to fill in today.
+- [Strike List](/r/strike-list.json): Tick a task and a line is drawn through it, then the words nudge aside.
 - [Text Reveal](/r/text-reveal.json): Words arrive one after another. Rise, blur, flip or fall into place.
+- [Ticker Tape](/r/ticker-tape.json): Prices run past in a strip. Tap it and the strip opens into a list with small charts.
 - [Tilt Card](/r/tilt-card.json): The card leans toward your finger and a highlight slides across it. Layers inside float at their own depth.
+- [Timer Dots](/r/timer-dots.json): Slides that move on by themselves. The current dot stretches and fills to show how long is left.
+- [Title Line](/r/title-line.json): Pictures move sideways while their titles roll upward through a small window beside them.
+- [Trail Loader](/r/trail-loader.json): Dots chase each other along a curve and shrink toward the tail. Four shapes.
+- [Tumble Carousel](/r/tumble-carousel.json): Cards turn on two axes as they leave, as if they were being dealt off the table.
+- [Twin Gallery](/r/twin-gallery.json): Big pictures and a strip of thumbnails that always agree. Move either one and the other follows.
+- [Week Planner](/r/week-planner.json): Turn a day on and its hours unfold underneath. Add another slot and the week makes room.
 - [Wheel Picker](/r/wheel-picker.json): A drum of options you spin with a thumb. Rows bend away at the top and bottom and it stops on a whole one.
+- [Window Carousel](/r/window-carousel.json): The next picture opens through a growing round window over the one you are looking at.
+- [Wipe Pages](/r/wipe-pages.json): The next page waits behind a curved edge. Pull it across, or tap, and it washes over this one.
+- [Worm Tabs](/r/worm-tabs.json): Pages you can swipe, with a line under the tabs that stretches toward the next one and then catches up.
 
 ## Laboratory
 

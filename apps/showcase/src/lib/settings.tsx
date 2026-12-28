@@ -1,6 +1,6 @@
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Platform, useColorScheme } from 'react-native';
-import { createKinora, createThemes, DEFAULT_ACCENT, defaultTokens, KinoraProvider } from '@kinora/ui/design';
+import { createKinora, createThemes, DEFAULT_ACCENT, KinoraProvider } from '@kinora/ui/design';
 import { fontSets, type FontSet } from './fonts';
 
 export const ACCENTS = [
@@ -14,26 +14,31 @@ export const ACCENTS = [
   { name: 'Graphite', hex: '#6b6b6b' },
 ] as const;
 
-export interface Settings {
+/** Color and type of one preview. */
+export interface Look {
   accent: string;
-  scheme: 'light' | 'dark' | 'system';
   font: FontSet;
-  /** Multiplies the radius scale. 0 is square. */
-  corners: number;
+}
+
+export interface Settings {
+  scheme: 'light' | 'dark' | 'system';
+  /** What the visitor chose for each item, by slug. The site itself never changes color. */
+  looks: Record<string, Partial<Look>>;
   /** What the previews are drawn on. */
   device: 'phone' | 'fold' | 'tablet';
   turned: boolean;
   fold: 'folded' | 'half' | 'open';
 }
 
-const initial: Settings = { accent: DEFAULT_ACCENT, scheme: 'system', font: 'grotesque', corners: 1, device: 'phone', turned: false, fold: 'open' };
+const initial: Settings = { scheme: 'system', looks: {}, device: 'phone', turned: false, fold: 'open' };
+const PLAIN: Look = { accent: DEFAULT_ACCENT, font: 'grotesque' };
 const KEY = 'kinora:settings';
 
 function restore(): Settings {
   if (Platform.OS !== 'web') return initial;
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>;
-    return { ...initial, ...saved, font: saved.font && saved.font in fontSets ? saved.font : initial.font };
+    const { scheme, looks, device, turned, fold } = { ...initial, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) };
+    return { scheme, looks, device, turned, fold };
   } catch {
     return initial;
   }
@@ -42,11 +47,18 @@ function restore(): Settings {
 interface SettingsState extends Settings {
   resolved: 'light' | 'dark';
   set: (patch: Partial<Settings>) => void;
+  setLook: (id: string, patch: Partial<Look>) => void;
   reset: () => void;
 }
 const SettingsContext = createContext<SettingsState | null>(null);
 
-/** Holds the live theme choices and feeds them to the design system. */
+function configOf({ accent, font }: Look) {
+  const { body, heading, mono } = fontSets[font];
+  return createKinora({ themes: createThemes({ accent }), fonts: { body, heading, mono } });
+}
+const siteConfig = configOf(PLAIN);
+
+/** Holds the visitor's choices and gives the site its own fixed theme. */
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(restore);
   const device = useColorScheme();
@@ -61,26 +73,20 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     }
   }, [settings]);
 
-  const themes = useMemo(() => createThemes({ accent: settings.accent }), [settings.accent]);
-  const config = useMemo(() => {
-    const { body, heading, mono } = fontSets[settings.font];
-    const radius = Object.fromEntries(Object.entries(defaultTokens.radius).map(([k, v]) => [k, k === 'full' ? v : v * settings.corners]));
-    return createKinora({ themes, fonts: { body, heading, mono }, tokens: { ...defaultTokens, radius } });
-  }, [themes, settings.font, settings.corners]);
-
   useEffect(() => {
     if (Platform.OS !== 'web') return;
     const root = document.documentElement;
     root.style.colorScheme = resolved;
-    document.body.style.backgroundColor = themes[resolved].background ?? '';
-  }, [resolved, themes]);
+    document.body.style.backgroundColor = siteConfig.themes[resolved].background ?? '';
+  }, [resolved]);
 
   const set = useCallback((patch: Partial<Settings>) => setSettings((s) => ({ ...s, ...patch })), []);
+  const setLook = useCallback((id: string, patch: Partial<Look>) => setSettings((s) => ({ ...s, looks: { ...s.looks, [id]: { ...s.looks[id], ...patch } } })), []);
   const reset = useCallback(() => setSettings(initial), []);
-  const value = useMemo(() => ({ ...settings, resolved, set, reset }), [settings, resolved, set, reset]);
+  const value = useMemo(() => ({ ...settings, resolved, set, setLook, reset }), [settings, resolved, set, setLook, reset]);
   return (
     <SettingsContext value={value}>
-      <KinoraProvider config={config} defaultTheme={resolved}>
+      <KinoraProvider config={siteConfig} defaultTheme={resolved}>
         {children}
       </KinoraProvider>
     </SettingsContext>
@@ -91,4 +97,20 @@ export function useSettings(): SettingsState {
   const value = use(SettingsContext);
   if (!value) throw new Error('useSettings needs a SettingsProvider above it');
   return value;
+}
+
+/** The color and type chosen for one item, which no other item sees. */
+export function useLook(id: string): Look & { changed: boolean; change: (patch: Partial<Look>) => void } {
+  const { looks, setLook } = useSettings();
+  const { accent = PLAIN.accent, font = PLAIN.font } = looks[id] ?? {};
+  const known = font in fontSets ? font : PLAIN.font;
+  return { accent, font: known, changed: accent !== PLAIN.accent, change: (patch) => setLook(id, patch) };
+}
+
+/** Draws its children in the look chosen for one item. */
+export function Dressed({ id, children }: { id: string; children: ReactNode }) {
+  const { resolved } = useSettings();
+  const { accent, font } = useLook(id);
+  const config = useMemo(() => configOf({ accent, font }), [accent, font]);
+  return <KinoraProvider config={config} defaultTheme={resolved}>{children}</KinoraProvider>;
 }

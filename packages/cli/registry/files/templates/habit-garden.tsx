@@ -13,7 +13,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '../components/icon';
 import { useWide } from '../components/panes';
-import { Heading, mix, spring, Text, useFold, useSeriesColors, useTheme, View, XStack, YStack } from '../design';
+import { Heading, mix, spring, Text, useScreen, useSeriesColors, useTheme, View, XStack, YStack } from '../design';
 import { Odometer } from '../motion/odometer';
 import { Scroller } from './shared';
 
@@ -47,7 +47,7 @@ const GAP = 14;
 export function HabitGarden({ habits = HABITS, onFinish }: HabitGardenProps) {
   const colors = useSeriesColors();
   const [done, setDone] = useState<Record<string, boolean>>({});
-  const { width } = useFold();
+  const { width } = useScreen();
   const insets = useSafeAreaInsets();
   const wide = useWide();
   const finished = habits.filter((h) => done[h.name]).length;

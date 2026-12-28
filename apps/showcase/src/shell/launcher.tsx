@@ -7,6 +7,7 @@ import { Icon } from '@kinora/ui/components/icon';
 import { PressScale } from '@kinora/ui/components/shared';
 import { byCategory, inSection, type CatalogItem } from '../catalog';
 import { thumbs } from '../generated/thumbs';
+import { Dressed } from '../lib/settings';
 import { defaultsOf } from './knobs';
 
 export const experiments = inSection('laboratory');
@@ -99,7 +100,7 @@ export function Launcher({ open, onOpen, top = 58 }: { open: string | null; onOp
       {shown && size.width > 0 ? (
         <Animated.View style={[{ position: 'absolute', overflow: 'hidden', backgroundColor: theme.background }, card]}>
           <Animated.View style={[{ position: 'absolute', width: size.width, height: size.height }, page]}>
-            {shown.demo.render(defaultsOf(shown.demo.controls), 0)}
+            <Dressed id={shown.slug}>{shown.demo.render(defaultsOf(shown.demo.controls), 0)}</Dressed>
           </Animated.View>
           <View position="absolute" top={top - 4} right={14}>
             <PressScale onPress={() => onOpen(null)} accessibilityRole="button" accessibilityLabel="Back to all experiments">

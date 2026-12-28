@@ -9,7 +9,7 @@ import { brand } from '../lib/brand';
 import { LinkBox } from './link';
 import { Wordmark } from './mark';
 import { Sidebar } from './sidebar';
-import { SchemeToggle, Swatches } from './theme-bar';
+import { SchemeToggle } from './theme-bar';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { gtMd } = useMedia();
@@ -43,7 +43,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             </XStack>
           )}
           <XStack items="center" gap="2">
-            {gtMd ? <Swatches /> : null}
             <SchemeToggle />
             {gtMd ? (
               <LinkBox href={brand.repo} external flexDirection="row" items="center" gap="1.5" h={34} px="2.5" rounded="3" bg="transparent hover:color-3">

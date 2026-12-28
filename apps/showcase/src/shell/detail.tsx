@@ -6,8 +6,10 @@ import { SegmentedControl } from '@kinora/ui/components/segmented-control';
 import { byCategory, catalog, hrefFor, inSection, type CatalogItem, type RegistryItem } from '../catalog';
 import sources from '../generated/sources.json';
 import { brand } from '../lib/brand';
+import { Dressed, useLook } from '../lib/settings';
 import { Page } from './app-shell';
 import { CodeBlock } from './code-block';
+import { FoldStage } from './fold-stage';
 import { changedProps, defaultsOf, Knobs } from './knobs';
 import { LinkBox } from './link';
 import { Device, DeviceRoom, Screen, useDeviceView, ViewOptions } from './phone';
@@ -18,12 +20,13 @@ import { isWeb, useTitle, webStyle } from './web';
 const files = sources as Record<string, string>;
 
 /** What someone pastes into a coding agent to add this item to their app. */
-export function agentPrompt(item: RegistryItem): string {
+export function agentPrompt(item: RegistryItem, accent?: string): string {
   const steps = [
     `Run \`${brand.cli} add ${item.slug}\` in the project root. If the command is not available, copy these files from ${brand.repo}/tree/main/packages/ui/src into a \`kinora\` folder and keep the folder structure: ${item.files.slice(0, 4).join(', ')}${item.files.length > 4 ? ', and everything in design/' : ''}.`,
     item.packages.length ? `Install what it needs with \`npx expo install ${item.packages.join(' ')}\`.` : 'It needs no packages beyond React Native.',
     item.keep ? `Keep these parts as they are, because they make the motion work: ${item.keep}.` : null,
     `Read colors and type from the Kinora theme. Wrap the app in \`KinoraProvider\` once, and set our brand color with \`createThemes({ accent })\` instead of editing colors in the component.`,
+    accent ? `Give this one its own color: wrap it in \`<Accent color="${accent}">\` from \`kinora/design\`. The rest of the app keeps its accent.` : null,
     `Replace the sample data with ours, then tell me where you mounted it and what you changed.`,
   ].filter(Boolean);
   return [`Add the "${item.title}" ${item.section === 'laboratory' ? 'demo' : item.section === 'templates' ? 'screen' : 'component'} from ${brand.name} to this React Native app.`, '', ...steps.map((s, i) => `${i + 1}. ${s}`)].join('\n');
@@ -33,6 +36,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
   const { demo } = item;
   const { gtLg, gtMd, gtSm } = useMedia();
   const view = useDeviceView();
+  const look = useLook(item.slug);
   // Anything wider than an upright phone gets the full width, above the details.
   const beside = gtLg && !view.wide;
   const [values, setValues] = useState(() => defaultsOf(demo.controls));
@@ -41,8 +45,9 @@ export function DetailPage({ item }: { item: CatalogItem }) {
   const [tab, setTab] = useState<'agent' | 'cli' | 'code'>('agent');
   useTitle(`${item.title} for React Native | ${brand.name}`);
 
-  const usage = useMemo(() => demo.usage.replace('$props', changedProps(demo.controls, values)), [demo, values]);
-  const preview = demo.render(values, seed);
+  const plain = useMemo(() => demo.usage.replace('$props', changedProps(demo.controls, values)), [demo, values]);
+  const usage = look.changed ? `${plain}\n\n// Only this one gets the color\nimport { Accent } from './kinora/design';\n\n<Accent color="${look.accent}">…</Accent>` : plain;
+  const screen = useMemo(() => <Screen key={take} frame={demo.frame}>{demo.render(values, seed)}</Screen>, [demo, seed, take, values]);
   const siblings = inSection(item.section);
   const at = siblings.findIndex((s) => s.slug === item.slug);
   const related = [...(byCategory(siblings).find(([c]) => c === item.category)?.[1] ?? []), ...siblings].filter((s, i, all) => s.slug !== item.slug && all.indexOf(s) === i).slice(0, 4);
@@ -51,11 +56,15 @@ export function DetailPage({ item }: { item: CatalogItem }) {
     <YStack gap="4" items="center" w={beside ? 414 : '100%'} style={beside ? webStyle({ position: 'sticky', top: 24 }) : undefined}>
       <View w="100%" py={gtSm ? '5' : '0'} items="center" gap="4" {...(gtSm ? { bg: 'color-2', rounded: '7', borderWidth: 1, borderColor: 'border-color' } : null)}>
         <ViewOptions />
-        <Swatches />
+        <Swatches id={item.slug} />
         <DeviceRoom view={view}>
-          <Device key={take} view={view} ink={demo.ink}>
-            <Screen frame={demo.frame}>{preview}</Screen>
-          </Device>
+          <Dressed id={item.slug}>
+            {view.folds ? (
+              <FoldStage ink={demo.ink}>{screen}</FoldStage>
+            ) : (
+              <Device view={view} ink={demo.ink}>{screen}</Device>
+            )}
+          </Dressed>
         </DeviceRoom>
         <XStack gap="2">
           <StageButton icon="refresh" onPress={() => setTake((t) => t + 1)}>Replay</StageButton>
@@ -65,7 +74,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
           </LinkBox>
         </XStack>
       </View>
-      <FontPicker />
+      <FontPicker id={item.slug} />
     </YStack>
   );
 
@@ -96,7 +105,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
           {tab === 'agent' ? (
             <YStack gap="3">
               <Paragraph>Paste this into Claude Code, Cursor or Codex. It adds the real source and fits it to your app.</Paragraph>
-              <CodeBlock prose title="Prompt" code={agentPrompt(item)} copyLabel="Copy prompt" />
+              <CodeBlock prose title="Prompt" code={agentPrompt(item, look.changed ? look.accent : undefined)} copyLabel="Copy prompt" />
             </YStack>
           ) : tab === 'cli' ? (
             <YStack gap="3">

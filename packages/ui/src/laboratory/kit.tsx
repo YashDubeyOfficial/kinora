@@ -4,7 +4,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { createPicture, Fill, Picture, Shader, Skia, useClock, type SkCanvas, type SkPaint, type SkPicture, type SkRuntimeEffect } from '@shopify/react-native-skia';
 import { GestureDetector, usePanGesture, type ComposedGesture, type PanGesture, type TapGesture } from 'react-native-gesture-handler';
 import Animated, { useDerivedValue, useReducedMotion, useSharedValue, withDecay, type SharedValue } from 'react-native-reanimated';
-import { Text, useFold } from '../design';
+import { Text, useScreen } from '../design';
 import { Canvas } from '../design/skia';
 
 export interface Size {
@@ -37,7 +37,7 @@ interface StageProps {
 
 /** Fills its parent and puts a gesture on the whole surface. */
 export function Stage({ onLayout, label, background, gesture, hint, hintColor, children }: StageProps) {
-  const { posture, width, height } = useFold();
+  const { posture, width, height } = useScreen();
   // While the phone is half folded, words across the middle would bend with it.
   const bent = posture === 'half' && width > height;
   const surface = (

@@ -11,7 +11,7 @@ import Animated, { interpolate, interpolateColor, useAnimatedScrollHandler, useA
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/button';
 import { useWide } from '../components/panes';
-import { Text, useFold, useSeriesColors, useTheme, View, XStack, YStack } from '../design';
+import { Text, useScreen, useSeriesColors, useTheme, View, XStack, YStack } from '../design';
 
 export interface TravelOnboardingProps {
   pages?: readonly { title: string; body: string }[];
@@ -78,7 +78,7 @@ function Dot({ index, x }: { index: number; x: SharedValue<number> }) {
 
 function Words({ title, body, index, x, width }: { title: string; body: string; index: number; x: SharedValue<number>; width: number }) {
   const insets = useSafeAreaInsets();
-  const { height } = useFold();
+  const { height } = useScreen();
   const wide = useWide();
   const style = useAnimatedStyle(() => ({ opacity: Math.max(0, 1 - Math.abs(x.value - index) * 1.5), transform: [{ translateX: (index - x.value) * 90 }] }));
   return (

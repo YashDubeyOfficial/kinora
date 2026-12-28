@@ -8,14 +8,14 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useFold, YStack } from '../design';
+import { useScreen, YStack } from '../design';
 
 /** From this width there is room for two panes. */
 export const WIDE = 600;
 
 /** Whether the screen has room for two panes now. */
 export function useWide(minWidth = WIDE): boolean {
-  return useFold().width >= minWidth;
+  return useScreen().width >= minWidth;
 }
 
 export interface PanesProps {
@@ -42,7 +42,7 @@ const HALF: ViewStyle = { flex: 1, minWidth: 0 };
  * gap then stays over the fold, even when only one side has a camera to avoid.
  */
 export function Panes({ first, second, gap = 24, stackGap = 20, minWidth = WIDE, fill = false }: PanesProps) {
-  const { width, height } = useFold();
+  const { width, height } = useScreen();
   const { left, right } = useSafeAreaInsets();
   const wide = width >= minWidth;
   const side = (extra: number): ViewStyle => ({ flexGrow: 1, flexShrink: 1, flexBasis: Math.max(0, extra), minWidth: 0 });
@@ -60,7 +60,7 @@ export function Panes({ first, second, gap = 24, stackGap = 20, minWidth = WIDE,
  * or the lower one, so nothing inside sits on the bend.
  */
 export function Half({ children }: { children: ReactNode }) {
-  const { posture, width, height } = useFold();
+  const { posture, width, height } = useScreen();
   const { right, bottom } = useSafeAreaInsets();
   const half: ViewStyle | null = posture !== 'half' ? null : width > height ? { paddingLeft: width / 2, paddingRight: right } : { paddingTop: height / 2, paddingBottom: bottom };
   return <YStack flex={1} bg="background" style={half}>{children}</YStack>;

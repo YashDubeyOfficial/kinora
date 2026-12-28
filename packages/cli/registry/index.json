@@ -1736,6 +1736,43 @@
   ]
  },
  {
+  "slug": "add-file",
+  "section": "motion",
+  "file": "motion/add-file.tsx",
+  "name": "AddFile",
+  "title": "Add File",
+  "category": "Interaction",
+  "description": "Press and two sheets lift out of a folder while the plus turns into a tick.",
+  "tags": [
+   "spring",
+   "upload",
+   "button"
+  ],
+  "lines": 49,
+  "files": [
+   "motion/add-file.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "arc-carousel",
   "section": "motion",
   "file": "motion/arc-carousel.tsx",
@@ -1768,6 +1805,184 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "arrival-picker",
+  "section": "motion",
+  "file": "motion/arrival-picker.tsx",
+  "name": "ArrivalPicker",
+  "title": "Arrival Picker",
+  "category": "Pickers",
+  "description": "Scroll through leaving times. Bars show how long each trip takes and the busy ones run red.",
+  "tags": [
+   "scroll",
+   "chart",
+   "time"
+  ],
+  "lines": 70,
+  "files": [
+   "motion/arrival-picker.tsx",
+   "motion/odometer.tsx",
+   "motion/snap.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "backdrop-carousel",
+  "section": "motion",
+  "file": "motion/backdrop-carousel.tsx",
+  "name": "BackdropCarousel",
+  "title": "Backdrop Carousel",
+  "category": "Carousels",
+  "description": "The picture in front also fills the room behind it, and one backdrop melts into the next as you swipe.",
+  "tags": [
+   "scroll",
+   "parallax",
+   "crossfade"
+  ],
+  "lines": 56,
+  "files": [
+   "motion/backdrop-carousel.tsx",
+   "laboratory/scenery.tsx",
+   "motion/snap.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "balloon-slider",
+  "section": "motion",
+  "file": "motion/balloon-slider.tsx",
+  "name": "BalloonSlider",
+  "title": "Balloon Slider",
+  "category": "Pickers",
+  "description": "A balloon on a string shows the value. Pull the slider and it leans back, then swings to a stop.",
+  "tags": [
+   "gesture",
+   "slider",
+   "physics"
+  ],
+  "lines": 79,
+  "files": [
+   "motion/balloon-slider.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "battery-level",
+  "section": "motion",
+  "file": "motion/battery-level.tsx",
+  "name": "BatteryLevel",
+  "title": "Battery Level",
+  "category": "Loaders",
+  "description": "A tall stack of cells that lights up to a level. Slide a finger along it to set your own.",
+  "tags": [
+   "progress",
+   "gesture",
+   "meter"
+  ],
+  "lines": 73,
+  "files": [
+   "motion/battery-level.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "call-ring",
+  "section": "motion",
+  "file": "motion/call-ring.tsx",
+  "name": "CallRing",
+  "title": "Call Ring",
+  "category": "Loaders",
+  "description": "Soft rings leave a button one after another while it waits for an answer.",
+  "tags": [
+   "loop",
+   "ripple"
+  ],
+  "lines": 43,
+  "files": [
+   "motion/call-ring.tsx",
+   "components/icon.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
    "react-native-worklets"
   ]
  },
@@ -1807,6 +2022,179 @@
   ]
  },
  {
+  "slug": "card-wallet",
+  "section": "motion",
+  "file": "motion/card-wallet.tsx",
+  "name": "CardWallet",
+  "title": "Card Wallet",
+  "category": "Cards",
+  "description": "Bank cards overlap in a wallet. Tap one and it rises to the front while the rest drop to the bottom.",
+  "tags": [
+   "layout",
+   "stack",
+   "spring"
+  ],
+  "lines": 48,
+  "files": [
+   "motion/card-wallet.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "chase-loader",
+  "section": "motion",
+  "file": "motion/chase-loader.tsx",
+  "name": "ChaseLoader",
+  "title": "Chase Loader",
+  "category": "Loaders",
+  "description": "A small blob runs from a bigger one round a ring, and always gets away.",
+  "tags": [
+   "loop",
+   "loading",
+   "face"
+  ],
+  "lines": 46,
+  "files": [
+   "motion/chase-loader.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "chat-gradient",
+  "section": "motion",
+  "file": "motion/chat-gradient.tsx",
+  "name": "ChatGradient",
+  "title": "Chat Gradient",
+  "category": "Lists",
+  "description": "Your messages share one gradient across the screen, so each bubble changes color as it scrolls.",
+  "tags": [
+   "scroll",
+   "chat",
+   "color"
+  ],
+  "lines": 51,
+  "files": [
+   "motion/chat-gradient.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "color-fan",
+  "section": "motion",
+  "file": "motion/color-fan.tsx",
+  "name": "ColorFan",
+  "title": "Color Fan",
+  "category": "Pickers",
+  "description": "A dot fans out into a flower of colors. Pick a petal and the flower closes into it.",
+  "tags": [
+   "color",
+   "spring",
+   "menu"
+  ],
+  "lines": 53,
+  "files": [
+   "motion/color-fan.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "color-tags",
+  "section": "motion",
+  "file": "motion/color-tags.tsx",
+  "name": "ColorTags",
+  "title": "Color Tags",
+  "category": "Interaction",
+  "description": "Pick a color and tap a task. A splash of it spreads from the spot you touched.",
+  "tags": [
+   "color",
+   "layout",
+   "tasks"
+  ],
+  "lines": 61,
+  "files": [
+   "motion/color-tags.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "coverflow",
   "section": "motion",
   "file": "motion/coverflow.tsx",
@@ -1822,6 +2210,41 @@
   "files": [
    "motion/coverflow.tsx",
    "motion/core.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "crawl-text",
+  "section": "motion",
+  "file": "motion/crawl-text.tsx",
+  "name": "CrawlText",
+  "title": "Crawl Text",
+  "category": "Type",
+  "description": "Paragraphs drift away up a tilted floor. Drag to read faster or go back.",
+  "tags": [
+   "3d",
+   "text",
+   "gesture"
+  ],
+  "lines": 75,
+  "files": [
+   "motion/crawl-text.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -1873,6 +2296,302 @@
   "packages": [
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "curtain-menu",
+  "section": "motion",
+  "file": "motion/curtain-menu.tsx",
+  "name": "CurtainMenu",
+  "title": "Curtain Menu",
+  "category": "Menus",
+  "description": "A circle grows out of the menu button until it covers the screen, and the links rise into place.",
+  "tags": [
+   "menu",
+   "clip",
+   "stagger"
+  ],
+  "lines": 47,
+  "files": [
+   "motion/curtain-menu.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "dialpad",
+  "section": "motion",
+  "file": "motion/dialpad.tsx",
+  "name": "Dialpad",
+  "title": "Dialpad",
+  "category": "Pickers",
+  "description": "Type a number and the contacts that match float up, one digit at a time.",
+  "tags": [
+   "layout",
+   "filter",
+   "keys"
+  ],
+  "lines": 56,
+  "files": [
+   "motion/dialpad.tsx",
+   "components/avatar.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "dots-ripple",
+  "section": "motion",
+  "file": "motion/dots-ripple.tsx",
+  "name": "DotsRipple",
+  "title": "Dots Ripple",
+  "category": "Interaction",
+  "description": "Touch a field of dots and a ring runs outward, lifting each dot as it passes.",
+  "tags": [
+   "gesture",
+   "grid",
+   "wave"
+  ],
+  "lines": 67,
+  "files": [
+   "motion/dots-ripple.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "download-button",
+  "section": "motion",
+  "file": "motion/download-button.tsx",
+  "name": "DownloadButton",
+  "title": "Download Button",
+  "category": "Buttons",
+  "description": "The button narrows into a bar, fills up while it counts, then opens again with a tick.",
+  "tags": [
+   "button",
+   "progress",
+   "state"
+  ],
+  "lines": 61,
+  "files": [
+   "motion/download-button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "drifting-cards",
+  "section": "motion",
+  "file": "motion/drifting-cards.tsx",
+  "name": "DriftingCards",
+  "title": "Drifting Cards",
+  "category": "Onboarding",
+  "description": "Tilted cards drift past a welcome message and tint the whole screen as each one crosses the middle.",
+  "tags": [
+   "loop",
+   "welcome",
+   "crossfade"
+  ],
+  "lines": 65,
+  "files": [
+   "motion/drifting-cards.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/scenery.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "expand-row",
+  "section": "motion",
+  "file": "motion/expand-row.tsx",
+  "name": "ExpandRow",
+  "title": "Expand Row",
+  "category": "Carousels",
+  "description": "A row of slim pictures. The one you pick opens wide and the others fold into slivers.",
+  "tags": [
+   "layout",
+   "flex",
+   "gallery"
+  ],
+  "lines": 42,
+  "files": [
+   "motion/expand-row.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "fill-slider",
+  "section": "motion",
+  "file": "motion/fill-slider.tsx",
+  "name": "FillSlider",
+  "title": "Fill Slider",
+  "category": "Pickers",
+  "description": "The whole screen is the slider. Drag up and the color rises, and the number changes ink as it goes under.",
+  "tags": [
+   "gesture",
+   "slider",
+   "fullscreen"
+  ],
+  "lines": 67,
+  "files": [
+   "motion/fill-slider.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "filter-list",
+  "section": "motion",
+  "file": "motion/filter-list.tsx",
+  "name": "FilterList",
+  "title": "Filter List",
+  "category": "Lists",
+  "description": "Switch from all to missed and the rows that go fold away while the rest close the gap.",
+  "tags": [
+   "layout",
+   "filter",
+   "list"
+  ],
+  "lines": 41,
+  "files": [
+   "motion/filter-list.tsx",
+   "components/avatar.tsx",
+   "components/icon.tsx",
+   "components/segmented-control.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
    "react-native-worklets"
   ]
  },
@@ -1948,6 +2667,468 @@
   ]
  },
  {
+  "slug": "focus-list",
+  "section": "motion",
+  "file": "motion/focus-list.tsx",
+  "name": "FocusList",
+  "title": "Focus List",
+  "category": "Lists",
+  "description": "Scroll and one row at a time comes into focus. The others step back and dim.",
+  "tags": [
+   "scroll",
+   "snap",
+   "list"
+  ],
+  "lines": 53,
+  "files": [
+   "motion/focus-list.tsx",
+   "motion/snap.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "fold-header",
+  "section": "motion",
+  "file": "motion/fold-header.tsx",
+  "name": "FoldHeader",
+  "title": "Fold Header",
+  "category": "Lists",
+  "description": "A bank card tips back and folds under the title bar as the list slides over it.",
+  "tags": [
+   "scroll",
+   "3d",
+   "header"
+  ],
+  "lines": 52,
+  "files": [
+   "motion/fold-header.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "goal-steps",
+  "section": "motion",
+  "file": "motion/goal-steps.tsx",
+  "name": "GoalSteps",
+  "title": "Goal Steps",
+  "category": "Interaction",
+  "description": "Tap a goal to put something toward it. The row fills up and celebrates when it is reached.",
+  "tags": [
+   "progress",
+   "spring",
+   "count"
+  ],
+  "lines": 49,
+  "files": [
+   "motion/goal-steps.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "motion/odometer.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "growing-rows",
+  "section": "motion",
+  "file": "motion/growing-rows.tsx",
+  "name": "GrowingRows",
+  "title": "Growing Rows",
+  "category": "Lists",
+  "description": "Slim strips swell to full height as they reach the top, and their words grow with them.",
+  "tags": [
+   "scroll",
+   "parallax",
+   "gallery"
+  ],
+  "lines": 55,
+  "files": [
+   "motion/growing-rows.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "hop-loader",
+  "section": "motion",
+  "file": "motion/hop-loader.tsx",
+  "name": "HopLoader",
+  "title": "Hop Loader",
+  "category": "Loaders",
+  "description": "Bars take turns: the last one hops over the rest to the front.",
+  "tags": [
+   "loop",
+   "loading"
+  ],
+  "lines": 45,
+  "files": [
+   "motion/hop-loader.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "icon-tabs",
+  "section": "motion",
+  "file": "motion/icon-tabs.tsx",
+  "name": "IconTabs",
+  "title": "Icon Tabs",
+  "category": "Menus",
+  "description": "Icons in a row. The chosen one opens up to show its name and the others move along.",
+  "tags": [
+   "tabs",
+   "layout",
+   "spring"
+  ],
+  "lines": 39,
+  "files": [
+   "motion/icon-tabs.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "iso-grid",
+  "section": "motion",
+  "file": "motion/iso-grid.tsx",
+  "name": "IsoGrid",
+  "title": "Iso Grid",
+  "category": "Lists",
+  "description": "A floor of tiles seen from above. The ones under your finger sink and take their neighbours down a little.",
+  "tags": [
+   "3d",
+   "gesture",
+   "grid"
+  ],
+  "lines": 76,
+  "files": [
+   "motion/iso-grid.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "jelly-list",
+  "section": "motion",
+  "file": "motion/jelly-list.tsx",
+  "name": "JellyList",
+  "title": "Jelly List",
+  "category": "Lists",
+  "description": "Rows lean and stretch with the speed of the scroll, then wobble to a stop.",
+  "tags": [
+   "scroll",
+   "spring",
+   "list"
+  ],
+  "lines": 52,
+  "files": [
+   "motion/jelly-list.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "leaderboard",
+  "section": "motion",
+  "file": "motion/leaderboard.tsx",
+  "name": "Leaderboard",
+  "title": "Leaderboard",
+  "category": "Lists",
+  "description": "Players drop in, their columns grow, and the winner turns gold last.",
+  "tags": [
+   "layout",
+   "chart",
+   "stagger"
+  ],
+  "lines": 57,
+  "files": [
+   "motion/leaderboard.tsx",
+   "components/avatar.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "letter-input",
+  "section": "motion",
+  "file": "motion/letter-input.tsx",
+  "name": "LetterInput",
+  "title": "Letter Input",
+  "category": "Pickers",
+  "description": "What you type lands letter by letter in large type, and leaves the same way.",
+  "tags": [
+   "text",
+   "input",
+   "layout"
+  ],
+  "lines": 46,
+  "files": [
+   "motion/letter-input.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "linked-sections",
+  "section": "motion",
+  "file": "motion/linked-sections.tsx",
+  "name": "LinkedSections",
+  "title": "Linked Sections",
+  "category": "Menus",
+  "description": "Scroll the menu and the tabs follow. Tap a tab and the menu runs to that section.",
+  "tags": [
+   "scroll",
+   "tabs",
+   "sync"
+  ],
+  "lines": 65,
+  "files": [
+   "motion/linked-sections.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "live-players",
+  "section": "motion",
+  "file": "motion/live-players.tsx",
+  "name": "LivePlayers",
+  "title": "Live Players",
+  "category": "Interaction",
+  "description": "Add a player and a new seat pops in while the others shuffle round the table.",
+  "tags": [
+   "layout",
+   "stepper",
+   "spring"
+  ],
+  "lines": 46,
+  "files": [
+   "motion/live-players.tsx",
+   "components/avatar.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/stepper.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "made-badge",
+  "section": "motion",
+  "file": "motion/made-badge.tsx",
+  "name": "MadeBadge",
+  "title": "Made Badge",
+  "category": "Interaction",
+  "description": "A round mark that rolls open into a line of credit, then rolls itself shut.",
+  "tags": [
+   "layout",
+   "badge",
+   "loop"
+  ],
+  "lines": 47,
+  "files": [
+   "motion/made-badge.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "marquee",
   "section": "motion",
   "file": "motion/marquee.tsx",
@@ -1983,6 +3164,79 @@
   ]
  },
  {
+  "slug": "more-button",
+  "section": "motion",
+  "file": "motion/more-button.tsx",
+  "name": "MoreButton",
+  "title": "More Button",
+  "category": "Buttons",
+  "description": "A plus that turns into a cross while three choices slide out from behind it.",
+  "tags": [
+   "button",
+   "menu",
+   "spring"
+  ],
+  "lines": 53,
+  "files": [
+   "motion/more-button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "nested-triangles",
+  "section": "motion",
+  "file": "motion/nested-triangles.tsx",
+  "name": "NestedTriangles",
+  "title": "Nested Triangles",
+  "category": "Generative",
+  "description": "Triangles inside triangles, each turning a little later than the one around it.",
+  "tags": [
+   "svg",
+   "loop",
+   "geometry"
+  ],
+  "lines": 43,
+  "files": [
+   "motion/nested-triangles.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "odometer",
   "section": "motion",
   "file": "motion/odometer.tsx",
@@ -1997,6 +3251,40 @@
   "lines": 85,
   "files": [
    "motion/odometer.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "packed-circles",
+  "section": "motion",
+  "file": "motion/packed-circles.tsx",
+  "name": "PackedCircles",
+  "title": "Packed Circles",
+  "category": "Generative",
+  "description": "Circles of every size squeeze into one big circle without touching. Tap for a new arrangement.",
+  "tags": [
+   "geometry",
+   "stagger",
+   "random"
+  ],
+  "lines": 50,
+  "files": [
+   "motion/packed-circles.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -2051,6 +3339,222 @@
   ]
  },
  {
+  "slug": "privacy-picks",
+  "section": "motion",
+  "file": "motion/privacy-picks.tsx",
+  "name": "PrivacyPicks",
+  "title": "Privacy Picks",
+  "category": "Interaction",
+  "description": "Three levels of sharing. Slide between them and the things you allow light up one by one.",
+  "tags": [
+   "form",
+   "layout",
+   "settings"
+  ],
+  "lines": 49,
+  "files": [
+   "motion/privacy-picks.tsx",
+   "components/icon.tsx",
+   "components/segmented-control.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "reading-bar",
+  "section": "motion",
+  "file": "motion/reading-bar.tsx",
+  "name": "ReadingBar",
+  "title": "Reading Bar",
+  "category": "Menus",
+  "description": "An article with a bar that hides as you read, returns when you look back, and settles under the last line.",
+  "tags": [
+   "scroll",
+   "progress",
+   "footer"
+  ],
+  "lines": 53,
+  "files": [
+   "motion/reading-bar.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "ready-button",
+  "section": "motion",
+  "file": "motion/ready-button.tsx",
+  "name": "ReadyButton",
+  "title": "Ready Button",
+  "category": "Buttons",
+  "description": "A flat gray button that rises, takes on color and shows an arrow the moment the form is ready.",
+  "tags": [
+   "button",
+   "state",
+   "spring"
+  ],
+  "lines": 47,
+  "files": [
+   "motion/ready-button.tsx",
+   "components/checkbox.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "rolling-words",
+  "section": "motion",
+  "file": "motion/rolling-words.tsx",
+  "name": "RollingWords",
+  "title": "Rolling Words",
+  "category": "Type",
+  "description": "One word in a sentence keeps changing. The pill around it stretches to fit the next one.",
+  "tags": [
+   "layout",
+   "text",
+   "loop"
+  ],
+  "lines": 41,
+  "files": [
+   "motion/rolling-words.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "room-lights",
+  "section": "motion",
+  "file": "motion/room-lights.tsx",
+  "name": "RoomLights",
+  "title": "Room Lights",
+  "category": "Interaction",
+  "description": "A room you can light. Tap the lamp to switch it on, then drag up or down to dim it.",
+  "tags": [
+   "svg",
+   "switch",
+   "dimmer"
+  ],
+  "lines": 70,
+  "files": [
+   "motion/room-lights.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "scan-frame",
+  "section": "motion",
+  "file": "motion/scan-frame.tsx",
+  "name": "ScanFrame",
+  "title": "Scan Frame",
+  "category": "Interaction",
+  "description": "Four corners hunt around, then snap onto whatever was found. Tap a sign to aim at it.",
+  "tags": [
+   "spring",
+   "camera",
+   "svg"
+  ],
+  "lines": 56,
+  "files": [
+   "motion/scan-frame.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "scroll-stack",
   "section": "motion",
   "file": "motion/scroll-stack.tsx",
@@ -2068,6 +3572,329 @@
   ],
   "packages": [
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "shimmer-text",
+  "section": "motion",
+  "file": "motion/shimmer-text.tsx",
+  "name": "ShimmerText",
+  "title": "Shimmer Text",
+  "category": "Type",
+  "description": "A band of light travels through the letters, for a line that says something is on its way.",
+  "tags": [
+   "loop",
+   "text",
+   "loading"
+  ],
+  "lines": 49,
+  "files": [
+   "motion/shimmer-text.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "signal-loader",
+  "section": "motion",
+  "file": "motion/signal-loader.tsx",
+  "name": "SignalLoader",
+  "title": "Signal Loader",
+  "category": "Loaders",
+  "description": "Three arcs swing up in turn, like a phone looking for a signal.",
+  "tags": [
+   "loop",
+   "loading",
+   "svg"
+  ],
+  "lines": 54,
+  "files": [
+   "motion/signal-loader.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "smile-switch",
+  "section": "motion",
+  "file": "motion/smile-switch.tsx",
+  "name": "SmileSwitch",
+  "title": "Smile Switch",
+  "category": "Buttons",
+  "description": "A switch with a face. It looks where it is going, and cheers up when it gets there.",
+  "tags": [
+   "switch",
+   "spring",
+   "face"
+  ],
+  "lines": 46,
+  "files": [
+   "motion/smile-switch.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "snap-chips",
+  "section": "motion",
+  "file": "motion/snap-chips.tsx",
+  "name": "SnapChips",
+  "title": "Snap Chips",
+  "category": "Interaction",
+  "description": "Chips of different widths that always stop with one in the center, under a frame that fits it.",
+  "tags": [
+   "scroll",
+   "snap",
+   "picker"
+  ],
+  "lines": 63,
+  "files": [
+   "motion/snap-chips.tsx",
+   "motion/snap.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "splash-word",
+  "section": "motion",
+  "file": "motion/splash-word.tsx",
+  "name": "SplashWord",
+  "title": "Splash Word",
+  "category": "Onboarding",
+  "description": "A name spells itself out, then a dot grows until it becomes the first screen.",
+  "tags": [
+   "text",
+   "intro",
+   "stagger"
+  ],
+  "lines": 65,
+  "files": [
+   "motion/splash-word.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "squishy-row",
+  "section": "motion",
+  "file": "motion/squishy-row.tsx",
+  "name": "SquishyRow",
+  "title": "Squishy Row",
+  "category": "Buttons",
+  "description": "Press one button and it swells while its neighbours squeeze up to make room.",
+  "tags": [
+   "layout",
+   "button",
+   "spring"
+  ],
+  "lines": 45,
+  "files": [
+   "motion/squishy-row.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "stagger",
+  "section": "motion",
+  "file": "motion/stagger.tsx",
+  "name": "Stagger",
+  "title": "Stagger",
+  "category": "Lists",
+  "description": "Wrap anything and its children arrive one after another, from whichever side or center you choose.",
+  "tags": [
+   "stagger",
+   "entrance",
+   "layout"
+  ],
+  "lines": 50,
+  "files": [
+   "motion/stagger.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "streak-button",
+  "section": "motion",
+  "file": "motion/streak-button.tsx",
+  "name": "StreakButton",
+  "title": "Streak Button",
+  "category": "Buttons",
+  "description": "Seven petals around a button, one for each day. Press to fill in today.",
+  "tags": [
+   "button",
+   "progress",
+   "count"
+  ],
+  "lines": 54,
+  "files": [
+   "motion/streak-button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "motion/odometer.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "strike-list",
+  "section": "motion",
+  "file": "motion/strike-list.tsx",
+  "name": "StrikeList",
+  "title": "Strike List",
+  "category": "Lists",
+  "description": "Tick a task and a line is drawn through it, then the words nudge aside.",
+  "tags": [
+   "checklist",
+   "svg",
+   "spring"
+  ],
+  "lines": 50,
+  "files": [
+   "motion/strike-list.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
    "react-native-worklets"
   ]
  },
@@ -2105,6 +3932,44 @@
   ]
  },
  {
+  "slug": "ticker-tape",
+  "section": "motion",
+  "file": "motion/ticker-tape.tsx",
+  "name": "TickerTape",
+  "title": "Ticker Tape",
+  "category": "Interaction",
+  "description": "Prices run past in a strip. Tap it and the strip opens into a list with small charts.",
+  "tags": [
+   "marquee",
+   "layout",
+   "chart"
+  ],
+  "lines": 53,
+  "files": [
+   "motion/ticker-tape.tsx",
+   "motion/core.tsx",
+   "motion/marquee.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "tilt-card",
   "section": "motion",
   "file": "motion/tilt-card.tsx",
@@ -2120,6 +3985,220 @@
   "lines": 104,
   "files": [
    "motion/tilt-card.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "timer-dots",
+  "section": "motion",
+  "file": "motion/timer-dots.tsx",
+  "name": "TimerDots",
+  "title": "Timer Dots",
+  "category": "Carousels",
+  "description": "Slides that move on by themselves. The current dot stretches and fills to show how long is left.",
+  "tags": [
+   "pagination",
+   "timer",
+   "loop"
+  ],
+  "lines": 68,
+  "files": [
+   "motion/timer-dots.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "title-line",
+  "section": "motion",
+  "file": "motion/title-line.tsx",
+  "name": "TitleLine",
+  "title": "Title Line",
+  "category": "Carousels",
+  "description": "Pictures move sideways while their titles roll upward through a small window beside them.",
+  "tags": [
+   "scroll",
+   "text",
+   "sync"
+  ],
+  "lines": 49,
+  "files": [
+   "motion/title-line.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "trail-loader",
+  "section": "motion",
+  "file": "motion/trail-loader.tsx",
+  "name": "TrailLoader",
+  "title": "Trail Loader",
+  "category": "Loaders",
+  "description": "Dots chase each other along a curve and shrink toward the tail. Four shapes.",
+  "tags": [
+   "loop",
+   "loading",
+   "curve"
+  ],
+  "lines": 46,
+  "files": [
+   "motion/trail-loader.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "tumble-carousel",
+  "section": "motion",
+  "file": "motion/tumble-carousel.tsx",
+  "name": "TumbleCarousel",
+  "title": "Tumble Carousel",
+  "category": "Carousels",
+  "description": "Cards turn on two axes as they leave, as if they were being dealt off the table.",
+  "tags": [
+   "scroll",
+   "3d",
+   "carousel"
+  ],
+  "lines": 51,
+  "files": [
+   "motion/tumble-carousel.tsx",
+   "laboratory/scenery.tsx",
+   "motion/snap.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "twin-gallery",
+  "section": "motion",
+  "file": "motion/twin-gallery.tsx",
+  "name": "TwinGallery",
+  "title": "Twin Gallery",
+  "category": "Carousels",
+  "description": "Big pictures and a strip of thumbnails that always agree. Move either one and the other follows.",
+  "tags": [
+   "scroll",
+   "gallery",
+   "sync"
+  ],
+  "lines": 60,
+  "files": [
+   "motion/twin-gallery.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "week-planner",
+  "section": "motion",
+  "file": "motion/week-planner.tsx",
+  "name": "WeekPlanner",
+  "title": "Week Planner",
+  "category": "Pickers",
+  "description": "Turn a day on and its hours unfold underneath. Add another slot and the week makes room.",
+  "tags": [
+   "layout",
+   "form",
+   "switch"
+  ],
+  "lines": 61,
+  "files": [
+   "motion/week-planner.tsx",
+   "components/icon.tsx",
+   "components/switch.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
@@ -2171,6 +4250,112 @@
   ],
   "packages": [
    "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "window-carousel",
+  "section": "motion",
+  "file": "motion/window-carousel.tsx",
+  "name": "WindowCarousel",
+  "title": "Window Carousel",
+  "category": "Carousels",
+  "description": "The next picture opens through a growing round window over the one you are looking at.",
+  "tags": [
+   "clip",
+   "scroll",
+   "gallery"
+  ],
+  "lines": 60,
+  "files": [
+   "motion/window-carousel.tsx",
+   "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "wipe-pages",
+  "section": "motion",
+  "file": "motion/wipe-pages.tsx",
+  "name": "WipePages",
+  "title": "Wipe Pages",
+  "category": "Onboarding",
+  "description": "The next page waits behind a curved edge. Pull it across, or tap, and it washes over this one.",
+  "tags": [
+   "svg",
+   "gesture",
+   "welcome"
+  ],
+  "lines": 107,
+  "files": [
+   "motion/wipe-pages.tsx",
+   "components/icon.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "worm-tabs",
+  "section": "motion",
+  "file": "motion/worm-tabs.tsx",
+  "name": "WormTabs",
+  "title": "Worm Tabs",
+  "category": "Menus",
+  "description": "Pages you can swipe, with a line under the tabs that stretches toward the next one and then catches up.",
+  "tags": [
+   "tabs",
+   "scroll",
+   "gesture"
+  ],
+  "lines": 55,
+  "files": [
+   "motion/worm-tabs.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
    "react-native-reanimated",
    "react-native-worklets"
   ]
