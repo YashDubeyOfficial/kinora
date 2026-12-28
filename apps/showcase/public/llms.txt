@@ -148,6 +148,7 @@
 - [Pendulum Wave](/r/pendulum-wave.json): Pendulums that start together, drift into snakes and crossings, and meet again after a minute. Tap to restart.
 - [Photo Expand](/r/photo-expand.json): A grid tile that grows into the whole screen. Pull it down and it shrinks back into its place.
 - [Photo Pile](/r/photo-pile.json): A loose pile of prints that deals itself into a grid. Tap a print to bring it to the front.
+- [Pop-up Book](/r/pop-up-book.json): A paper village that stands up as the book opens. On a foldable it follows the hinge, and everywhere else it follows your finger.
 - [Prize Wheel](/r/prize-wheel.json): Flick it round. It clicks past every peg, slows down and settles on something.
 - [Pull Cord](/r/pull-cord.json): A lamp on a string. Pull the cord, feel it give, and the room changes from day to night.
 - [Pull to Refresh](/r/pull-refresh.json): Pull the list down and a sun climbs out from behind it, spins while it loads, then sets.

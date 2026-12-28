@@ -7,7 +7,7 @@
 - [x] Keep what someone typed, chose or started when the screen opens, closes or turns
 - [x] Try it on the iPhone Duo simulator
 - [ ] Try it on a foldable Android phone, real or emulated
-- [ ] Experiments that play with the hinge, such as a pop-up book that rises as the phone opens
+- [x] An experiment that plays with the hinge: a pop-up book that rises as the phone opens
 - [ ] Keep buttons and labels in the experiments off the fold. They fill the open screen now, and some sit in its middle
 
 ## View options in the showcase

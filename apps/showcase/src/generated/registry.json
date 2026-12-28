@@ -9965,6 +9965,61 @@
   ]
  },
  {
+  "slug": "pop-up-book",
+  "section": "laboratory",
+  "file": "laboratory/pop-up-book.tsx",
+  "name": "PopUpBook",
+  "title": "Pop-up Book",
+  "category": "Space",
+  "description": "A paper village that stands up as the book opens. On a foldable it follows the hinge, and everywhere else it follows your finger.",
+  "tags": [
+   "3d",
+   "foldable",
+   "gesture"
+  ],
+  "keep": "the paper mechanism in lift, which keeps every card square to both pages at any angle",
+  "lines": 166,
+  "props": [
+   {
+    "name": "tilt",
+    "type": "number",
+    "required": false,
+    "default": "34",
+    "description": "How far above the book you are, in degrees."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "Height of the paper village."
+   }
+  ],
+  "files": [
+   "laboratory/pop-up-book.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "prize-wheel",
   "section": "laboratory",
   "file": "laboratory/prize-wheel.tsx",

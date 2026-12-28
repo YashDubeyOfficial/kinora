@@ -96,6 +96,7 @@ import { TwistCube } from '@kinora/ui/laboratory/twist-cube';
 import { LightningArc } from '@kinora/ui/laboratory/lightning-arc';
 import { MoonPhase } from '@kinora/ui/laboratory/moon-phase';
 import { SoapBubbles } from '@kinora/ui/laboratory/soap-bubbles';
+import { PopUpBook } from '@kinora/ui/laboratory/pop-up-book';
 import { GearTrain } from '@kinora/ui/laboratory/gear-train';
 import { StackTower } from '@kinora/ui/laboratory/stack-tower';
 import { MemoryMatch } from '@kinora/ui/laboratory/memory-match';
@@ -240,6 +241,7 @@ export const laboratory: Demo[] = [
   lab('lightning-arc', LightningArc, { ink: 'light', controls: [range('wander', 0.2, 2, 1, 0.1), range('branches', 0, 10, 5)] }),
   lab('moon-phase', MoonPhase, { ink: 'light' }),
   lab('soap-bubbles', SoapBubbles, { ink: 'light', controls: [range('lift', 0, 3, 1, 0.1)] }),
+  lab('pop-up-book', PopUpBook, { controls: [range('tilt', 15, 70, 34), range('height', 0.6, 1.4, 1, 0.05)] }),
   lab('gear-train', GearTrain),
   lab('stack-tower', StackTower, { controls: [range('speed', 0.4, 2.5, 1, 0.1)] }),
   lab('memory-match', MemoryMatch),

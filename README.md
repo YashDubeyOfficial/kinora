@@ -9,7 +9,7 @@ Animated components, charts and screens for React Native. They are drawn with Sk
 | **22 charts** | Line, area, stacked, column, bar, pie, doughnut, radar, radial, polar, scatter, bubble, candlestick, heatmap, treemap, gauge, rings, sparkline, 3D columns and a 3D surface. All of them respond to touch. |
 | **26 components** | Buttons, inputs, sheets, dialogs, tabs, sliders, toasts and the rest of what a screen needs. |
 | **13 motion pieces** | Arc, coverflow, cube and parallax carousels, a flip reel, card decks, wheel pickers, rolling numbers. |
-| **126 experiments** | Shaders, 3D, physics and interface ideas, together in the Laboratory. |
+| **127 experiments** | Shaders, 3D, physics and interface ideas, together in the Laboratory. |
 | **12 templates** | Onboarding, sign up, wallet, sales, product, weather, music, chat, health, recipe, focus and habits. |
 
 ## Run the showcase
@@ -70,7 +70,7 @@ npm test
 
 ## Planned
 
-[TODO.md](TODO.md) lists what comes next, starting with foldable phones.
+[TODO.md](TODO.md) lists what comes next.
 
 ## License
 

@@ -137,6 +137,7 @@ export const thumbs: Record<string, ImageSourcePropType | undefined> = {
   'pendulum-wave': require('../../assets/thumbs/pendulum-wave.jpg'),
   'photo-expand': require('../../assets/thumbs/photo-expand.jpg'),
   'photo-pile': require('../../assets/thumbs/photo-pile.jpg'),
+  'pop-up-book': require('../../assets/thumbs/pop-up-book.jpg'),
   'prize-wheel': require('../../assets/thumbs/prize-wheel.jpg'),
   'pull-cord': require('../../assets/thumbs/pull-cord.jpg'),
   'pull-refresh': require('../../assets/thumbs/pull-refresh.jpg'),
