@@ -2,6 +2,7 @@ import { createContext, use, useCallback, useEffect, useMemo, useState, type Rea
 import { Platform, useColorScheme } from 'react-native';
 import { createKinora, createThemes, DEFAULT_ACCENT, KinoraProvider } from '@kinora/ui/design';
 import { fontSets, type FontSet } from './fonts';
+import { siteConfig } from './site-theme';
 
 export const ACCENTS = [
   { name: 'Ember', hex: DEFAULT_ACCENT },
@@ -31,7 +32,7 @@ export interface Settings {
 }
 
 const initial: Settings = { scheme: 'system', looks: {}, device: 'phone', turned: false, fold: 'open' };
-const PLAIN: Look = { accent: DEFAULT_ACCENT, font: 'grotesque' };
+const PLAIN: Look = { accent: DEFAULT_ACCENT, font: 'figtree' };
 const KEY = 'kinora:settings';
 
 function restore(): Settings {
@@ -56,7 +57,6 @@ function configOf({ accent, font }: Look) {
   const { body, heading, mono } = fontSets[font];
   return createKinora({ themes: createThemes({ accent }), fonts: { body, heading, mono } });
 }
-const siteConfig = configOf(PLAIN);
 
 /** Holds the visitor's choices and gives the site its own fixed theme. */
 export function SettingsProvider({ children }: { children: ReactNode }) {

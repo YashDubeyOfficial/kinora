@@ -5,6 +5,7 @@ import Animated, { FadeIn, FadeOut, SlideInLeft, SlideOutLeft } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, useMedia, useTheme, View, XStack, YStack } from '@kinora/ui/design';
 import { Icon } from '@kinora/ui/components/icon';
+import { sections } from '../catalog';
 import { brand } from '../lib/brand';
 import { LinkBox } from './link';
 import { Wordmark } from './mark';
@@ -20,21 +21,25 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => setOpen(false), [path]);
 
   if (path.startsWith('/preview')) return <>{children}</>;
+  // The landing page has the window to itself. Everywhere else the sidebar stays.
+  const landing = path === '/';
 
   return (
     <XStack flex={1} bg="background" pt={insets.top} pl={insets.left} pr={insets.right}>
-      {gtMd ? (
+      {gtMd && !landing ? (
         <View w={252} borderRightWidth={1} borderRightColor="border-color">
           <Sidebar />
         </View>
       ) : null}
       <YStack flex={1}>
-        <XStack h={60} px="4 gtMd:6" items="center" justify="space-between" borderBottomWidth={1} borderBottomColor="border-color">
-          {gtMd ? (
+        <XStack h={NAV} px="4 gtMd:6" items="center" justify="space-between" w="100%" maxW={landing ? 1200 : undefined} self="center">
+          {gtMd && landing ? (
+            <TopLinks />
+          ) : gtMd ? (
             <Crumbs path={path} />
           ) : (
             <XStack items="center" gap="3">
-              <View w={34} h={34} items="center" justify="center" rounded="3" bg="transparent press:color-3" onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel="Open menu">
+              <View w={34} h={34} items="center" justify="center" rounded="full" bg="transparent press:color-3" onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel="Open menu">
                 <Icon name="menu" />
               </View>
               <LinkBox href="/" accessibilityLabel="Kinora home">
@@ -45,7 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <XStack items="center" gap="2">
             <SchemeToggle />
             {gtMd ? (
-              <LinkBox href={brand.repo} external flexDirection="row" items="center" gap="1.5" h={34} px="2.5" rounded="3" bg="transparent hover:color-3">
+              <LinkBox href={brand.repo} external flexDirection="row" items="center" gap="1.5" h={34} px="2.5" rounded="full" bg="transparent hover:color-3">
                 <Text fontSize="3" fontWeight="500">GitHub</Text>
                 <Icon name="external" size={14} color="muted" />
               </LinkBox>
@@ -68,9 +73,26 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Height of the bar at the top. */
+const NAV = 56;
+
+function TopLinks() {
+  return (
+    <XStack items="center" gap="6">
+      <LinkBox href="/" accessibilityLabel="Kinora home"><Wordmark /></LinkBox>
+      <XStack items="center" gap="1">
+        {[...sections.map((s) => [s.title, `/${s.id}`]), ['Docs', '/docs']].map(([title, href]) => (
+          <LinkBox key={href} href={href} h={34} px="3" justify="center" rounded="full" bg="transparent hover:color-3">
+            <Text fontSize="4" fontWeight="500">{title}</Text>
+          </LinkBox>
+        ))}
+      </XStack>
+    </XStack>
+  );
+}
+
 function Crumbs({ path }: { path: string }) {
   const parts = path.split('/').filter(Boolean);
-  if (parts.length === 0) return <Text fontSize="3" color="muted">{brand.tagline}</Text>;
   return (
     <XStack items="center" gap="2">
       {parts.map((p, i) => (

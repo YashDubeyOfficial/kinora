@@ -72,6 +72,10 @@ npm test
 
 The showcase is published to GitHub Pages by [a workflow](.github/workflows/pages.yml) on every push to `main`: https://yashdubeyofficial.github.io/kinora/. To build the same files yourself, run `KINORA_BASE=/kinora npm run build:pages`.
 
+## Credits
+
+The website is set in [Figtree](https://github.com/erikdkennedy/figtree) (SIL Open Font License). Its greys and rounded controls follow [Astryx](https://github.com/meta/astryx), the design system Meta publishes under the MIT license. Kinora is not affiliated with Meta.
+
 ## Planned
 
 [TODO.md](TODO.md) lists what comes next.

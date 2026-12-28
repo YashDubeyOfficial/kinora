@@ -132,6 +132,8 @@ export interface CreateThemesOptions {
   accent: string;
   /** How much of the accent's hue the greys carry. 0 is pure grey. */
   neutralTint?: number;
+  /** Your own twelve greys for each mode, from the page to the text, instead of the generated ones. */
+  neutral?: Record<Scheme, Scale12>;
   /** Extra named color themes, for example `{ brand: '#0af' }`. */
   colors?: Record<string, string>;
 }
@@ -140,9 +142,9 @@ export interface CreateThemesOptions {
  * Builds every theme from one accent. Names follow `scheme_theme_subtheme`:
  * `dark`, `dark_accent`, `dark_accent_solid`, `light_level2`.
  */
-export function createThemes({ accent, neutralTint, colors }: CreateThemesOptions): Themes {
+export function createThemes({ accent, neutralTint, neutral: greys, colors }: CreateThemesOptions): Themes {
   const themes: Themes = {};
-  const neutral = {
+  const neutral = greys ?? {
     light: createNeutral(accent, 'light', neutralTint),
     dark: createNeutral(accent, 'dark', neutralTint),
   };

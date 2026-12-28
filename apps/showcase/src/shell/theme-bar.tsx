@@ -68,7 +68,7 @@ export function SchemeToggle() {
       h={34}
       items="center"
       justify="center"
-      rounded="3"
+      rounded="full"
       bg="transparent hover:color-3 press:color-4"
       onPress={() => set({ scheme: resolved === 'dark' ? 'light' : 'dark' })}
       accessibilityRole="button"

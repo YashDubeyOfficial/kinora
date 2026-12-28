@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { Heading, spring, useTheme, XStack } from '@kinora/ui/design';
+import { DEFAULT_ACCENT, Heading, spring, useTheme, XStack } from '@kinora/ui/design';
 import { brand } from '../lib/brand';
 
 const LEAVES = [-64, -40, -16, 8, 32];
@@ -16,7 +16,7 @@ export function Mark({ size = 28 }: { size?: number }) {
       onPointerLeave={() => (open.value = withSpring(1, spring('bouncy')))}
     >
       {LEAVES.map((angle, i) => (
-        <Leaf key={angle} angle={angle} open={open} size={size} color={i === LEAVES.length - 1 ? theme['accent-9'] : theme.color} opacity={i === LEAVES.length - 1 ? 1 : 0.24 + i * 0.2} />
+        <Leaf key={angle} angle={angle} open={open} size={size} color={i === LEAVES.length - 1 ? DEFAULT_ACCENT : theme.color} opacity={i === LEAVES.length - 1 ? 1 : 0.24 + i * 0.2} />
       ))}
     </View>
   );

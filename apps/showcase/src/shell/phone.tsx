@@ -82,7 +82,7 @@ export function ViewOptions() {
         onValueChange={(next) => set({ device: next })}
         options={[{ value: 'phone', label: 'Phone' }, { value: 'fold', label: 'Foldable' }, { value: 'tablet', label: 'Tablet' }]}
       />
-      <View w={32} h={32} items="center" justify="center" rounded="3" bg={turned ? 'accent-3' : 'color-3 hover:color-4'} onPress={() => set({ turned: !turned })} accessibilityRole="button" accessibilityLabel="Turn the device" aria-pressed={turned}>
+      <View w={32} h={32} items="center" justify="center" rounded="full" bg={turned ? 'accent-3' : 'color-3 hover:color-4'} onPress={() => set({ turned: !turned })} accessibilityRole="button" accessibilityLabel="Turn the device" aria-pressed={turned}>
         <Icon name="turn" size={16} color={turned ? 'accent-11' : 'color'} />
       </View>
     </XStack>

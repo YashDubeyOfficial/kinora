@@ -32,12 +32,12 @@ export default function Laboratory() {
             <Paragraph fontSize="5" maxW={520}>{item ? item.description : `${experiments.length} experiments with shaders, physics and touch, all running in one phone. Open one from the phone or from the list.`}</Paragraph>
             {item ? (
               <XStack gap="2" pt="2" flexWrap="wrap">
-                <LinkBox href={hrefFor(item)} bg="accent-9 hover:accent-10" rounded="4" px="4" h={44} justify="center"><Text fontWeight="600" color="on-accent">See the code</Text></LinkBox>
-                <Button look="soft" icon="arrow-left" onPress={() => step(-1)}>Previous</Button>
-                <Button look="soft" iconAfter="arrow-right" onPress={() => step(1)}>Next</Button>
+                <LinkBox href={hrefFor(item)} bg="accent-9 hover:accent-10" rounded="full" px="5" h={44} justify="center"><Text fontWeight="600" color="on-accent">See the code</Text></LinkBox>
+                <Button round look="soft" icon="arrow-left" onPress={() => step(-1)}>Previous</Button>
+                <Button round look="soft" iconAfter="arrow-right" onPress={() => step(1)}>Next</Button>
               </XStack>
             ) : (
-              <XStack pt="2"><Button icon="shuffle" onPress={() => setOpen(experiments[Math.floor(Math.random() * experiments.length)].slug)}>Surprise me</Button></XStack>
+              <XStack pt="2"><Button round icon="shuffle" onPress={() => setOpen(experiments[Math.floor(Math.random() * experiments.length)].slug)}>Surprise me</Button></XStack>
             )}
           </YStack>
           {byCategory(experiments).map(([category, items]) => (

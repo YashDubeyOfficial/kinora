@@ -1,6 +1,10 @@
 import { createFont, defaultFonts, type FontDefinition } from '@kinora/ui/design';
 
 export const fontFiles = {
+  Figtree_400Regular: require('@expo-google-fonts/figtree/400Regular/Figtree_400Regular.ttf'),
+  Figtree_500Medium: require('@expo-google-fonts/figtree/500Medium/Figtree_500Medium.ttf'),
+  Figtree_600SemiBold: require('@expo-google-fonts/figtree/600SemiBold/Figtree_600SemiBold.ttf'),
+  Figtree_700Bold: require('@expo-google-fonts/figtree/700Bold/Figtree_700Bold.ttf'),
   HankenGrotesk_400Regular: require('@expo-google-fonts/hanken-grotesk/400Regular/HankenGrotesk_400Regular.ttf'),
   HankenGrotesk_500Medium: require('@expo-google-fonts/hanken-grotesk/500Medium/HankenGrotesk_500Medium.ttf'),
   HankenGrotesk_600SemiBold: require('@expo-google-fonts/hanken-grotesk/600SemiBold/HankenGrotesk_600SemiBold.ttf'),
@@ -22,6 +26,12 @@ const hanken = {
   '600': { normal: 'HankenGrotesk_600SemiBold' },
   '700': { normal: 'HankenGrotesk_700Bold' },
 };
+const figtree = {
+  '400': { normal: 'Figtree_400Regular' },
+  '500': { normal: 'Figtree_500Medium' },
+  '600': { normal: 'Figtree_600SemiBold' },
+  '700': { normal: 'Figtree_700Bold' },
+};
 const space = {
   '400': { normal: 'SpaceGrotesk_400Regular' },
   '500': { normal: 'SpaceGrotesk_500Medium' },
@@ -34,9 +44,11 @@ const jetbrains = { '400': { normal: 'JetBrainsMono_400Regular' }, '500': { norm
 const mono = createFont({ family: 'JetBrainsMono_400Regular', face: jetbrains });
 const hankenBody = createFont({ family: 'HankenGrotesk_400Regular', face: hanken });
 
+const figtreeBody = createFont({ family: 'Figtree_400Regular', face: figtree });
+
 export const fontSets = {
+  figtree: { label: 'Figtree', body: figtreeBody, heading: createFont({ family: 'Figtree_600SemiBold', face: { ...figtree, '700': figtree['600'] }, tracking: -0.03 }), mono },
   grotesque: { label: 'Bricolage', body: hankenBody, heading: createFont({ family: 'BricolageGrotesque_700Bold', face: bricolage, tracking: -0.025 }), mono },
-  hanken: { label: 'Hanken', body: hankenBody, heading: createFont({ family: 'HankenGrotesk_700Bold', face: hanken, tracking: -0.025 }), mono },
   space: { label: 'Space', body: createFont({ family: 'SpaceGrotesk_400Regular', face: space }), heading: createFont({ family: 'SpaceGrotesk_700Bold', face: space, tracking: -0.03 }), mono },
   serif: { label: 'Serif', body: hankenBody, heading: createFont({ family: 'InstrumentSerif_400Regular', face: { '400': { normal: 'InstrumentSerif_400Regular' } }, tracking: -0.01 }), mono },
   mono: { label: 'Mono', body: mono, heading: createFont({ family: 'JetBrainsMono_600SemiBold', face: jetbrains, tracking: -0.03 }), mono },

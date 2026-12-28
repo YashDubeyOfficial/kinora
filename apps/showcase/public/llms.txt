@@ -83,7 +83,7 @@
 - [Fill Slider](/r/fill-slider.json): The whole screen is the slider. Drag up and the color rises, and the number changes ink as it goes under.
 - [Filter List](/r/filter-list.json): Switch from all to missed and the rows that go fold away while the rest close the gap.
 - [Flip Card](/r/flip-card.json): Two sides of one card. Tap to turn it, or drag it round and let go anywhere.
-- [Flip Reel](/r/flip-reel.json): The hand-cranked viewer this library is named after. Frames stand on a spindle and flip past, so dragging plays a film.
+- [Flip Reel](/r/flip-reel.json): The hand-cranked viewer this library is named after. Each page folds down over the next one, so dragging plays a film.
 - [Focus List](/r/focus-list.json): Scroll and one row at a time comes into focus. The others step back and dim.
 - [Fold Header](/r/fold-header.json): A bank card tips back and folds under the title bar as the list slides over it.
 - [Goal Steps](/r/goal-steps.json): Tap a goal to put something toward it. The row fills up and celebrates when it is reached.

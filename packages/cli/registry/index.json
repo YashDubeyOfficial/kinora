@@ -2637,28 +2637,15 @@
   "name": "FlipReel",
   "title": "Flip Reel",
   "category": "Carousels",
-  "description": "The hand-cranked viewer this library is named after. Frames stand on a spindle and flip past, so dragging plays a film.",
+  "description": "The hand-cranked viewer this library is named after. Each page folds down over the next one, so dragging plays a film.",
   "tags": [
    "gesture",
    "3d",
    "loop"
   ],
-  "lines": 96,
+  "lines": 130,
   "files": [
-   "motion/flip-reel.tsx",
-   "motion/core.tsx",
-   "design/animations.ts",
-   "design/color.ts",
-   "design/config.ts",
-   "design/fold.tsx",
-   "design/fonts.ts",
-   "design/index.ts",
-   "design/palette.ts",
-   "design/primitives.tsx",
-   "design/provider.tsx",
-   "design/styled.tsx",
-   "design/themes.ts",
-   "design/tokens.ts"
+   "motion/flip-reel.tsx"
   ],
   "packages": [
    "react-native-gesture-handler",

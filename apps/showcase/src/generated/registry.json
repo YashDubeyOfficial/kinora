@@ -6531,28 +6531,28 @@
   "name": "FlipReel",
   "title": "Flip Reel",
   "category": "Carousels",
-  "description": "The hand-cranked viewer this library is named after. Frames stand on a spindle and flip past, so dragging plays a film.",
+  "description": "The hand-cranked viewer this library is named after. Each page folds down over the next one, so dragging plays a film.",
   "tags": [
    "gesture",
    "3d",
    "loop"
   ],
-  "keep": "the pivot at the bottom edge, and the front frame falling faster than the back one rises",
-  "lines": 96,
+  "keep": "the fold across the middle, which holds every page inside the frame, and the short rest between pages",
+  "lines": 130,
   "props": [
    {
     "name": "frames",
     "type": "number",
     "required": true,
     "default": null,
-    "description": "Number of frames on the spindle. 12 to 24 looks right."
+    "description": "Number of pages in the film. 12 to 24 looks right."
    },
    {
     "name": "renderFrame",
     "type": "(index: number) => ReactNode",
     "required": true,
     "default": null,
-    "description": "Draws one frame."
+    "description": "Draws one page."
    },
    {
     "name": "width",
@@ -6579,32 +6579,19 @@
     "name": "speed",
     "type": "number",
     "required": false,
-    "default": "8",
-    "description": "Frames per second while it plays."
+    "default": "6",
+    "description": "Pages per second while it plays."
    },
    {
     "name": "distance",
     "type": "number",
     "required": false,
     "default": "16",
-    "description": "Points of drag per frame."
+    "description": "Points of drag per page."
    }
   ],
   "files": [
-   "motion/flip-reel.tsx",
-   "motion/core.tsx",
-   "design/animations.ts",
-   "design/color.ts",
-   "design/config.ts",
-   "design/fold.tsx",
-   "design/fonts.ts",
-   "design/index.ts",
-   "design/palette.ts",
-   "design/primitives.tsx",
-   "design/provider.tsx",
-   "design/styled.tsx",
-   "design/themes.ts",
-   "design/tokens.ts"
+   "motion/flip-reel.tsx"
   ],
   "packages": [
    "react-native-gesture-handler",

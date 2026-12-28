@@ -125,7 +125,7 @@ export const motion: Demo[] = [
   },
   {
     slug: 'flip-reel',
-    controls: [range('speed', 2, 24, 10), range('distance', 6, 40, 16), flag('autoPlay', true)],
+    controls: [range('speed', 2, 24, 6), range('distance', 6, 40, 16), flag('autoPlay', true)],
     render: (v) => (
       <YStack items="center" gap="2">
         <FlipReel frames={FILM} renderFrame={(i) => <BirdFrame index={i} />} width={250} height={182} {...v} />

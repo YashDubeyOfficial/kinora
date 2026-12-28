@@ -32,6 +32,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       await page.setViewportSize(whole ? SCREEN : VIEW);
       await page.goto(`${base}/preview/${slug}`, { waitUntil: 'load' });
       await page.waitForTimeout(3600);
+      // The dev server draws its own badge over the page.
+      await page.addStyleTag({ content: '#error-toast, body > div:not(#root) { display: none !important; }' });
       await page.screenshot({ path: join(out, `${slug}.jpg`), type: 'jpeg', quality: 82, clip: whole ? { x: 0, y: 0, ...SCREEN } : SHOT });
     } catch (error) {
       failed++;

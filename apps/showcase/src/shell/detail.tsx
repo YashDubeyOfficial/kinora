@@ -54,7 +54,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
 
   const stage = (
     <YStack gap="4" items="center" w={beside ? 414 : '100%'} style={beside ? webStyle({ position: 'sticky', top: 24 }) : undefined}>
-      <View w="100%" py={gtSm ? '5' : '0'} items="center" gap="4" {...(gtSm ? { bg: 'color-2', rounded: '7', borderWidth: 1, borderColor: 'border-color' } : null)}>
+      <View w="100%" py={gtSm ? '5' : '0'} items="center" gap="4" {...(gtSm ? { bg: 'color-3', rounded: '7' } : null)}>
         <ViewOptions />
         <Swatches id={item.slug} />
         <DeviceRoom view={view}>
@@ -69,7 +69,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
         <XStack gap="2">
           <StageButton icon="refresh" onPress={() => setTake((t) => t + 1)}>Replay</StageButton>
           {demo.shuffle ? <StageButton icon="shuffle" onPress={() => setSeed((s) => s + 1)}>Shuffle data</StageButton> : null}
-          <LinkBox href={`/preview/${item.slug}`} external={isWeb} accessibilityLabel="Open full screen" flexDirection="row" items="center" gap="1.5" h={34} px="3" rounded="3" bg="background-strong hover:color-3" borderWidth={1} borderColor="border-color">
+          <LinkBox href={`/preview/${item.slug}`} external={isWeb} accessibilityLabel="Open full screen" flexDirection="row" items="center" gap="1.5" h={34} px="3" rounded="full" bg="background-strong hover:color-3" borderWidth={1} borderColor="border-color">
             <Icon name="external" size={14} />
           </LinkBox>
         </XStack>
@@ -136,7 +136,7 @@ export function DetailPage({ item }: { item: CatalogItem }) {
       ) : null}
 
       <Block title="Info">
-        <XStack flexWrap="wrap" borderWidth={1} borderColor="border-color" rounded="4" overflow="hidden">
+        <XStack flexWrap="wrap" borderWidth={1} borderColor="border-color" rounded="5" overflow="hidden">
           <Fact label="File">{item.file}</Fact>
           <Fact label="Lines">{item.lines}</Fact>
           <Fact label="Platforms">iOS, Android, web</Fact>
@@ -197,7 +197,7 @@ export function Block({ title, action, children }: { title: string; action?: Rea
 
 function PropsTable({ props }: { props: RegistryItem['props'] }) {
   return (
-    <YStack borderWidth={1} borderColor="border-color" rounded="4" overflow="hidden">
+    <YStack borderWidth={1} borderColor="border-color" rounded="5" overflow="hidden">
       {props.map((p, i) => (
         <YStack key={p.name} px="4" py="3" gap="1" borderTopWidth={i === 0 ? 0 : 1} borderTopColor="border-color">
           <XStack gap="3" items="baseline" flexWrap="wrap">
@@ -231,7 +231,7 @@ export function Chip({ children, accent }: { children: React.ReactNode; accent?:
 
 function StageButton({ icon, onPress, children }: { icon: IconName; onPress: () => void; children: string }) {
   return (
-    <View flexDirection="row" items="center" gap="1.5" h={34} px="3" rounded="3" bg="background-strong hover:color-3" borderWidth={1} borderColor="border-color" onPress={onPress} accessibilityRole="button">
+    <View flexDirection="row" items="center" gap="1.5" h={34} px="3" rounded="full" bg="background-strong hover:color-3" borderWidth={1} borderColor="border-color" onPress={onPress} accessibilityRole="button">
       <Icon name={icon} size={15} />
       <Text fontSize="3" fontWeight="500">{children}</Text>
     </View>
@@ -249,7 +249,7 @@ function TextButton({ onPress, children }: { onPress: () => void; children: stri
 function Neighbour({ item, icon, label }: { item?: CatalogItem; icon: IconName; label: string }) {
   if (!item) return null;
   return (
-    <LinkBox href={hrefFor(item)} w={34} h={34} items="center" justify="center" rounded="3" bg="color-3 hover:color-4" accessibilityLabel={`${label}: ${item.title}`}>
+    <LinkBox href={hrefFor(item)} w={34} h={34} items="center" justify="center" rounded="full" bg="color-3 hover:color-4" accessibilityLabel={`${label}: ${item.title}`}>
       <Icon name={icon} size={16} />
     </LinkBox>
   );
