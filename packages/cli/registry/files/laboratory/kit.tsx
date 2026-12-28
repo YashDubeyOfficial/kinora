@@ -4,7 +4,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { createPicture, Fill, Picture, Shader, Skia, useClock, type SkCanvas, type SkPaint, type SkPicture, type SkRuntimeEffect } from '@shopify/react-native-skia';
 import { GestureDetector, usePanGesture, type ComposedGesture, type PanGesture, type TapGesture } from 'react-native-gesture-handler';
 import Animated, { useDerivedValue, useReducedMotion, useSharedValue, withDecay, type SharedValue } from 'react-native-reanimated';
-import { Text } from '../design';
+import { Text, useFold } from '../design';
 import { Canvas } from '../design/skia';
 
 export interface Size {
@@ -37,11 +37,14 @@ interface StageProps {
 
 /** Fills its parent and puts a gesture on the whole surface. */
 export function Stage({ onLayout, label, background, gesture, hint, hintColor, children }: StageProps) {
+  const { posture, width, height } = useFold();
+  // While the phone is half folded, words across the middle would bend with it.
+  const bent = posture === 'half' && width > height;
   const surface = (
     <Animated.View accessible={!!gesture} accessibilityLabel={label} onLayout={onLayout} style={[StyleSheet.absoluteFill, { backgroundColor: background, overflow: 'hidden' }]}>
       {children}
       {hint ? (
-        <View pointerEvents="none" style={{ position: 'absolute', left: 24, right: 24, bottom: 44, alignItems: 'center' }}>
+        <View pointerEvents="none" style={{ position: 'absolute', left: bent ? '50%' : 24, right: 24, bottom: 44, alignItems: 'center' }}>
           <Text fontSize="3" color={hintColor ?? 'muted'} text="center">{hint}</Text>
         </View>
       ) : null}

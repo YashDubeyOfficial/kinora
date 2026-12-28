@@ -8,11 +8,12 @@
 - [x] Try it on the iPhone Duo simulator
 - [ ] Try it on a foldable Android phone, real or emulated
 - [x] An experiment that plays with the hinge: a pop-up book that rises as the phone opens
-- [ ] Keep buttons and labels in the experiments off the fold. They fill the open screen now, and some sit in its middle
+- [x] Move the hint in the experiments off the fold while the phone is half folded
+- [ ] Do the same for the buttons some experiments have in the middle of the screen
 
 ## View options in the showcase
 
 - [x] Choose the preview device: phone, foldable or tablet
 - [x] Turn the preview between portrait and landscape
 - [x] Fold and unfold the preview
-- [ ] Offer these on small windows too, where only the phone is shown today
+- [x] Offer these on small windows too

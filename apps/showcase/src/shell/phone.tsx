@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View as RNView } from 'react-native';
 import { SafeAreaInsetsContext, useSafeAreaInsets, type EdgeInsets } from 'react-native-safe-area-context';
-import { FoldProvider, Text, useMedia, useTheme, View, XStack, type HingeState } from '@kinora/ui/design';
+import { FoldProvider, Text, useTheme, View, XStack, type HingeState } from '@kinora/ui/design';
 import { Icon } from '@kinora/ui/components/icon';
 import { SegmentedControl } from '@kinora/ui/components/segmented-control';
 import type { Demo } from '../catalog';
@@ -58,18 +58,15 @@ function viewOf({ device, turned, fold }: Pick<Settings, 'device' | 'turned' | '
 
 const PHONE: DeviceView = { width: 348, height: 726, radius: 45, insets: { top: 50, bottom: 26, left: 0, right: 0 }, island: 'top', crease: null, hinge: null, wide: false };
 
-/** The device the visitor chose. Small windows only have room for a phone. */
+/** The device the visitor chose. */
 export function useDeviceView(): DeviceView {
   const { device, turned, fold } = useSettings();
-  const { gtMd } = useMedia();
-  return gtMd ? viewOf({ device, turned, fold }) : PHONE;
+  return viewOf({ device, turned, fold });
 }
 
 /** Chooses the device under the preview, and turns or folds it. */
 export function ViewOptions() {
   const { device, turned, fold, set } = useSettings();
-  const { gtMd } = useMedia();
-  if (!gtMd) return null;
   return (
     <XStack gap="2" flexWrap="wrap" items="center" justify="center" px="3">
       <SegmentedControl
@@ -90,6 +87,30 @@ export function ViewOptions() {
         <Icon name="turn" size={16} color={turned ? 'accent-11' : 'color'} />
       </View>
     </XStack>
+  );
+}
+
+/**
+ * Room for a device in any window. Touch only lands in the right place at true
+ * size, so a device that is too wide scrolls sideways instead of shrinking.
+ */
+export function DeviceRoom({ view, children }: { view: DeviceView; children: ReactNode }) {
+  const [room, setRoom] = useState(0);
+  const full = view.width + BEZEL * 2;
+  const over = view.wide && room > 0 && room < full;
+  return (
+    <RNView onLayout={(e) => setRoom(e.nativeEvent.layout.width)} style={{ width: '100%' }}>
+      {over ? <Text fontSize="3" color="muted" style={{ textAlign: 'center', marginBottom: 10 }}>Swipe here to see the rest of the screen</Text> : null}
+      <ScrollView
+        horizontal
+        alwaysBounceHorizontal={false}
+        showsHorizontalScrollIndicator={over}
+        style={{ marginTop: over ? -34 : 0, marginBottom: -44 }}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingTop: over ? 34 : 0, paddingBottom: 60 }}
+      >
+        <RNView style={{ width: view.wide || room === 0 ? full : Math.min(full, room) }}>{children}</RNView>
+      </ScrollView>
+    </RNView>
   );
 }
 

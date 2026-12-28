@@ -10,7 +10,7 @@ import { Page } from './app-shell';
 import { CodeBlock } from './code-block';
 import { changedProps, defaultsOf, Knobs } from './knobs';
 import { LinkBox } from './link';
-import { Device, Screen, useDeviceView, ViewOptions } from './phone';
+import { Device, DeviceRoom, Screen, useDeviceView, ViewOptions } from './phone';
 import { FontPicker, Swatches } from './theme-bar';
 import { Thumb } from './thumb';
 import { isWeb, useTitle, webStyle } from './web';
@@ -52,9 +52,11 @@ export function DetailPage({ item }: { item: CatalogItem }) {
       <View w="100%" py={gtSm ? '5' : '0'} items="center" gap="4" {...(gtSm ? { bg: 'color-2', rounded: '7', borderWidth: 1, borderColor: 'border-color' } : null)}>
         <ViewOptions />
         <Swatches />
-        <Device key={take} view={view} ink={demo.ink}>
-          <Screen frame={demo.frame}>{preview}</Screen>
-        </Device>
+        <DeviceRoom view={view}>
+          <Device key={take} view={view} ink={demo.ink}>
+            <Screen frame={demo.frame}>{preview}</Screen>
+          </Device>
+        </DeviceRoom>
         <XStack gap="2">
           <StageButton icon="refresh" onPress={() => setTake((t) => t + 1)}>Replay</StageButton>
           {demo.shuffle ? <StageButton icon="shuffle" onPress={() => setSeed((s) => s + 1)}>Shuffle data</StageButton> : null}
