@@ -13,6 +13,7 @@ import { useAnimatedReaction, useDerivedValue, useSharedValue, withSpring } from
 import { scheduleOnRN } from 'react-native-worklets';
 import { Avatar } from '../components/avatar';
 import { Button } from '../components/button';
+import { Half } from '../components/panes';
 import { spring, Text, useSeriesColors, useTheme, View, XStack, YStack } from '../design';
 import { paintPicture, PictureFill, useStage } from './kit';
 
@@ -133,24 +134,26 @@ export function SplitPie({ total = 126, people = PEOPLE, onChange }: SplitPiePro
     });
   });
   return (
-    <YStack flex={1} bg="background" items="center" justify="center" gap="6" onLayout={onLayout}>
-      <GestureDetector gesture={pan}>
-        <RNView accessible accessibilityLabel={`Bill of $${total}. ${people.map((p, i) => `${p} ${Math.round((parts[i] ?? 0) * 100)} percent`).join(', ')}`} style={{ width: box, height: box, alignItems: 'center', justifyContent: 'center' }}>
-          <RNView pointerEvents="none" style={StyleSheet.absoluteFill}>{size.width > 0 ? <PictureFill picture={picture} /> : null}</RNView>
-          <Text fontFamily="heading" fontWeight="700" fontSize="8">{`$${total}`}</Text>
-        </RNView>
-      </GestureDetector>
-      <YStack w={Math.min(size.width - 48, 360)} gap="3">
-        {people.map((name, i) => (
-          <XStack key={name} items="center" gap="3">
-            <Avatar name={name} size={34} /><View w={10} h={10} rounded="full" bg={series[i % series.length]} />
-            <Text flex={1} fontWeight="500">{name}</Text>
-            <Text color="muted" fontVariant={['tabular-nums']}>{`${Math.round((parts[i] ?? 0) * 100)}%`}</Text>
-            <Text w={72} text="right" fontWeight="600" fontVariant={['tabular-nums']}>{`$${((parts[i] ?? 0) * total).toFixed(2)}`}</Text>
-          </XStack>
-        ))}
+    <Half>
+      <YStack flex={1} bg="background" items="center" justify="center" gap="6" onLayout={onLayout}>
+        <GestureDetector gesture={pan}>
+          <RNView accessible accessibilityLabel={`Bill of $${total}. ${people.map((p, i) => `${p} ${Math.round((parts[i] ?? 0) * 100)} percent`).join(', ')}`} style={{ width: box, height: box, alignItems: 'center', justifyContent: 'center' }}>
+            <RNView pointerEvents="none" style={StyleSheet.absoluteFill}>{size.width > 0 ? <PictureFill picture={picture} /> : null}</RNView>
+            <Text fontFamily="heading" fontWeight="700" fontSize="8">{`$${total}`}</Text>
+          </RNView>
+        </GestureDetector>
+        <YStack w={Math.min(size.width - 48, 360)} gap="3">
+          {people.map((name, i) => (
+            <XStack key={name} items="center" gap="3">
+              <Avatar name={name} size={34} /><View w={10} h={10} rounded="full" bg={series[i % series.length]} />
+              <Text flex={1} fontWeight="500">{name}</Text>
+              <Text color="muted" fontVariant={['tabular-nums']}>{`${Math.round((parts[i] ?? 0) * 100)}%`}</Text>
+              <Text w={72} text="right" fontWeight="600" fontVariant={['tabular-nums']}>{`$${((parts[i] ?? 0) * total).toFixed(2)}`}</Text>
+            </XStack>
+          ))}
+        </YStack>
+        <Button look="soft" onPress={share}>Split evenly</Button>
       </YStack>
-      <Button look="soft" onPress={share}>Split evenly</Button>
-    </YStack>
+    </Half>
   );
 }

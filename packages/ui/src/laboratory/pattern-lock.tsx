@@ -10,6 +10,7 @@ import { Skia } from '@shopify/react-native-skia';
 import { usePanGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
+import { Half } from '../components/panes';
 import { spring, Text, useSeriesColors, useTheme, View, YStack } from '../design';
 import { paintPicture, PictureFill, Stage, useStage } from './kit';
 
@@ -30,7 +31,7 @@ export function PatternLock({ pattern = [0, 3, 6, 7, 8], onUnlock }: PatternLock
   const shake = useSharedValue(0);
   const fade = useSharedValue(1);
   const pops = useSharedValue<number[]>(Array(9).fill(0));
-  const gap = Math.min(size.width * 0.28, 116);
+  const gap = Math.min(size.width * 0.28, size.height * 0.19, 116);
   const at = (i: number): [number, number] => {
     'worklet';
     return [size.width / 2 + ((i % 3) - 1) * gap, size.height * 0.55 + (Math.floor(i / 3) - 1) * gap];
@@ -127,14 +128,16 @@ export function PatternLock({ pattern = [0, 3, 6, 7, 8], onUnlock }: PatternLock
     });
   });
   return (
-    <View flex={1}>
-      <Stage onLayout={onLayout} gesture={pan} label="Pattern lock. Drag through the dots." background={theme.background}>
-        {size.width > 0 ? <PictureFill picture={picture} /> : null}
-      </Stage>
-      <YStack pointerEvents="none" position="absolute" top="15%" left={0} right={0} items="center" gap="1">
-        <Text fontFamily="heading" fontWeight="700" fontSize="8">{state === 'right' ? 'Welcome in' : state === 'wrong' ? 'Not that one' : 'Draw your pattern'}</Text>
-        <Text color="muted">{state === 'right' ? 'It was the letter L' : 'Hint: down, then along'}</Text>
-      </YStack>
-    </View>
+    <Half>
+      <View flex={1}>
+        <Stage onLayout={onLayout} gesture={pan} label="Pattern lock. Drag through the dots." background={theme.background}>
+          {size.width > 0 ? <PictureFill picture={picture} /> : null}
+        </Stage>
+        <YStack pointerEvents="none" position="absolute" top="15%" left={0} right={0} items="center" gap="1">
+          <Text fontFamily="heading" fontWeight="700" fontSize="8">{state === 'right' ? 'Welcome in' : state === 'wrong' ? 'Not that one' : 'Draw your pattern'}</Text>
+          <Text color="muted">{state === 'right' ? 'It was the letter L' : 'Hint: down, then along'}</Text>
+        </YStack>
+      </View>
+    </Half>
   );
 }

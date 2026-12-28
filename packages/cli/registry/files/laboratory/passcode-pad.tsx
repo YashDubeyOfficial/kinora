@@ -11,7 +11,7 @@ import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withDelay,
 import { Icon } from '../components/icon';
 import { PressScale } from '../components/shared';
 import { Middle } from '../components/panes';
-import { Heading, spring, Text, useTheme, View, XStack, YStack } from '../design';
+import { Heading, spring, Text, useTheme, View, XStack, YStack, useFold } from '../design';
 
 export interface PasscodePadProps {
   /** Check it on your server instead with `onCheck`. @default '1234' */
@@ -23,6 +23,7 @@ export interface PasscodePadProps {
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'back'];
 
 export function PasscodePad({ code = '1234', onCheck }: PasscodePadProps) {
+  const { posture, width, height } = useFold();
   const theme = useTheme();
   const [typed, setTyped] = useState('');
   const [state, setState] = useState<'idle' | 'wrong' | 'open'>('idle');
@@ -46,14 +47,18 @@ export function PasscodePad({ code = '1234', onCheck }: PasscodePadProps) {
   };
   const row = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
   const open = state === 'open';
+  // Half folded and upright, there is only the lower half to fit in.
+  const short = posture === 'half' && height > width;
   return (
-    <Middle gap="7">
+    <Middle gap={short ? '4' : '7'}>
       <YStack items="center" gap="3">
-        <Animated.View key={open ? 'open' : 'shut'} entering={ZoomIn.springify().damping(12)}>
-          <View w={64} h={64} rounded="full" items="center" justify="center" bg={open ? 'accent-9' : 'color-3'}>
-            <Icon name={open ? 'check' : 'lock'} size={28} color={open ? theme['on-accent'] : theme.color} />
-          </View>
-        </Animated.View>
+        {short ? null : (
+          <Animated.View key={open ? 'open' : 'shut'} entering={ZoomIn.springify().damping(12)}>
+            <View w={64} h={64} rounded="full" items="center" justify="center" bg={open ? 'accent-9' : 'color-3'}>
+              <Icon name={open ? 'check' : 'lock'} size={28} color={open ? theme['on-accent'] : theme.color} />
+            </View>
+          </Animated.View>
+        )}
         <Heading fontSize="7">{open ? 'Welcome back' : state === 'wrong' ? 'Not that one' : 'Enter your code'}</Heading>
       </YStack>
       <Animated.View accessible accessibilityLiveRegion="polite" accessibilityLabel={`${typed.length} of ${length} entered`} style={[{ flexDirection: 'row', gap: 18, height: 18 }, row]}>
@@ -61,9 +66,9 @@ export function PasscodePad({ code = '1234', onCheck }: PasscodePadProps) {
       </Animated.View>
       <XStack flexWrap="wrap" w={276} gap={18}>
         {KEYS.map((key, i) =>
-          key === '' ? <View key={i} w={80} h={72} /> : (
+          key === '' ? <View key={i} w={80} h={short ? 60 : 72} /> : (
             <PressScale key={i} to={0.86} disabled={open} onPress={() => void press(key)} accessibilityRole="button" accessibilityLabel={key === 'back' ? 'Delete' : key}>
-              <View w={80} h={72} rounded="full" items="center" justify="center" bg={key === 'back' ? undefined : 'color-3'} opacity={open ? 0.4 : 1}>
+              <View w={80} h={short ? 60 : 72} rounded="full" items="center" justify="center" bg={key === 'back' ? undefined : 'color-3'} opacity={open ? 0.4 : 1}>
                 {key === 'back' ? <Icon name="arrow-left" size={24} /> : <Text fontFamily="heading" fontWeight="600" fontSize="8">{key}</Text>}
               </View>
             </PressScale>

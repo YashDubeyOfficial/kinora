@@ -10,6 +10,7 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useDerivedValue, withSpring, ZoomIn } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Button } from '../components/button';
+import { Half } from '../components/panes';
 import { Heading, mix, readableOn, spring, Text, useTheme, View, XStack, YStack } from '../design';
 import { useStage } from './kit';
 
@@ -72,7 +73,7 @@ export function MergeTiles({ grid = 4, onScore }: MergeTilesProps) {
   const next = useRef(3);
   const fresh = () => add(add([], grid, next.current++, 0), grid, next.current++, 0);
   const [game, setGame] = useState(() => ({ tiles: fresh(), score: 0, grid }));
-  const board = Math.min(size.width - 32, 380);
+  const board = Math.max(0, Math.min(size.width - 32, size.height - 190, 380));
   const cell = (board - GAP * (grid + 1)) / grid;
   const state = game.grid === grid ? game : { tiles: fresh(), score: 0, grid };
   const play = (way: Way) => {
@@ -91,35 +92,37 @@ export function MergeTiles({ grid = 4, onScore }: MergeTilesProps) {
   });
   const over = (['left', 'right', 'up', 'down'] as const).every((way) => !slide(state.tiles, way, grid).moved);
   return (
-    <GestureDetector gesture={pan}>
-      <YStack flex={1} items="center" justify="center" gap="6" bg="background" onLayout={onLayout}>
-        <XStack items="center" justify="space-between" w={board}>
-          <YStack>
-            <Text color="muted" fontSize="3">{over ? 'No moves left' : 'Score'}</Text>
-            <Heading fontSize="8" style={{ fontVariant: ['tabular-nums'] }}>{state.score}</Heading>
-          </YStack>
-          <Button look="soft" onPress={() => setGame({ tiles: fresh(), score: 0, grid })}>New game</Button>
-        </XStack>
-        {size.width > 0 ? (
-          <View
-            w={board}
-            h={board}
-            rounded="7"
-            bg="color-3"
-            accessible
-            accessibilityLabel={`Board. Score ${state.score}.`}
-            accessibilityActions={(['left', 'right', 'up', 'down'] as const).map((name) => ({ name, label: `Slide ${name}` }))}
-            onAccessibilityAction={(e: { nativeEvent: { actionName: string } }) => play(e.nativeEvent.actionName as Way)}
-          >
-            {Array.from({ length: grid * grid }, (_, i) => (
-              <View key={i} position="absolute" left={GAP + (i % grid) * (cell + GAP)} top={GAP + Math.floor(i / grid) * (cell + GAP)} w={cell} h={cell} rounded="5" bg="color-4" />
-            ))}
-            {state.tiles.map((t) => <Piece key={t.id} tile={t} cell={cell} />)}
-          </View>
-        ) : null}
-        <Text color="muted">Swipe to slide the tiles</Text>
-      </YStack>
-    </GestureDetector>
+    <Half>
+      <GestureDetector gesture={pan}>
+        <YStack flex={1} items="center" justify="center" gap="6" bg="background" onLayout={onLayout}>
+          <XStack items="center" justify="space-between" w={board}>
+            <YStack>
+              <Text color="muted" fontSize="3">{over ? 'No moves left' : 'Score'}</Text>
+              <Heading fontSize="8" style={{ fontVariant: ['tabular-nums'] }}>{state.score}</Heading>
+            </YStack>
+            <Button look="soft" onPress={() => setGame({ tiles: fresh(), score: 0, grid })}>New game</Button>
+          </XStack>
+          {size.width > 0 ? (
+            <View
+              w={board}
+              h={board}
+              rounded="7"
+              bg="color-3"
+              accessible
+              accessibilityLabel={`Board. Score ${state.score}.`}
+              accessibilityActions={(['left', 'right', 'up', 'down'] as const).map((name) => ({ name, label: `Slide ${name}` }))}
+              onAccessibilityAction={(e: { nativeEvent: { actionName: string } }) => play(e.nativeEvent.actionName as Way)}
+            >
+              {Array.from({ length: grid * grid }, (_, i) => (
+                <View key={i} position="absolute" left={GAP + (i % grid) * (cell + GAP)} top={GAP + Math.floor(i / grid) * (cell + GAP)} w={cell} h={cell} rounded="5" bg="color-4" />
+              ))}
+              {state.tiles.map((t) => <Piece key={t.id} tile={t} cell={cell} />)}
+            </View>
+          ) : null}
+          <Text color="muted">Swipe to slide the tiles</Text>
+        </YStack>
+      </GestureDetector>
+    </Half>
   );
 }
 

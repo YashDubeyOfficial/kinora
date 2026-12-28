@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { Pressable } from 'react-native';
 import Animated, { useAnimatedStyle, useDerivedValue, withDelay, withSpring } from 'react-native-reanimated';
 import { Button } from '../components/button';
+import { Half } from '../components/panes';
 import { spring, Text, View, YStack } from '../design';
 import { useStage } from './kit';
 import { Scenery } from './scenery';
@@ -41,7 +42,7 @@ export function SlidePuzzle({ grid = 3, onSolve }: SlidePuzzleProps) {
   const { order, moves } = game.grid === grid ? game : { order: Array.from({ length: grid * grid }, (_, i) => i), moves: 0 };
   const hole = order.indexOf(grid * grid - 1);
   const solved = order.every((p, i) => p === i);
-  const board = Math.floor(Math.min(size.width - 40, 360) / grid) * grid;
+  const board = Math.floor(Math.max(0, Math.min(size.width - 40, size.height - 220, 360)) / grid) * grid;
   const tap = (piece: number) => {
     const at = order.indexOf(piece);
     if (solved || !beside(hole, grid).includes(at)) return;
@@ -51,27 +52,29 @@ export function SlidePuzzle({ grid = 3, onSolve }: SlidePuzzleProps) {
     if (next.every((p, i) => p === i)) onSolve?.(moves + 1);
   };
   return (
-    <YStack flex={1} items="center" justify="center" gap="7" bg="background" onLayout={onLayout}>
-      <YStack items="center" gap="1">
-        <Text fontFamily="heading" fontWeight="700" fontSize="8">{solved ? 'There it is' : `${moves} ${moves === 1 ? 'move' : 'moves'}`}</Text>
-        <Text color="muted">{solved ? 'Every square is home' : 'Tap a square next to the hole'}</Text>
+    <Half>
+      <YStack flex={1} items="center" justify="center" gap="7" bg="background" onLayout={onLayout}>
+        <YStack items="center" gap="1">
+          <Text fontFamily="heading" fontWeight="700" fontSize="8">{solved ? 'There it is' : `${moves} ${moves === 1 ? 'move' : 'moves'}`}</Text>
+          <Text color="muted">{solved ? 'Every square is home' : 'Tap a square next to the hole'}</Text>
+        </YStack>
+        <View w={board} h={board} rounded="6" bg="color-3">
+          {size.width > 0 ? order.map((_, piece) => {
+            const at = order.indexOf(piece);
+            return <Piece key={piece} piece={piece} at={at} cell={board / grid} last={piece === grid * grid - 1} {...{ grid, scene, solved }} onPress={() => tap(piece)} />;
+          }) : null}
+        </View>
+        <Button
+          look="soft"
+          onPress={() => {
+            setScene((s) => s + 1);
+            setGame({ order: shuffled(grid), moves: 0, grid });
+          }}
+        >
+          Mix it up
+        </Button>
       </YStack>
-      <View w={board} h={board} rounded="6" bg="color-3">
-        {size.width > 0 ? order.map((_, piece) => {
-          const at = order.indexOf(piece);
-          return <Piece key={piece} piece={piece} at={at} cell={board / grid} last={piece === grid * grid - 1} {...{ grid, scene, solved }} onPress={() => tap(piece)} />;
-        }) : null}
-      </View>
-      <Button
-        look="soft"
-        onPress={() => {
-          setScene((s) => s + 1);
-          setGame({ order: shuffled(grid), moves: 0, grid });
-        }}
-      >
-        Mix it up
-      </Button>
-    </YStack>
+    </Half>
   );
 }
 

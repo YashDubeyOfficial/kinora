@@ -10,6 +10,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring } from 'react-native-reanimated';
 import { Button } from '../components/button';
 import { Icon, type IconName } from '../components/icon';
+import { Half } from '../components/panes';
 import { mix, spring, Text, useSeriesColors, useTheme, View, YStack } from '../design';
 import { useStage } from './kit';
 
@@ -69,16 +70,18 @@ export function MemoryMatch({ icons = FACES, onWin }: MemoryMatchProps) {
   };
   const cell = Math.min((size.width - 32) / 4, 92, (size.height * 0.62) / Math.ceil(game.deck.length / 4) / 1.2);
   return (
-    <YStack flex={1} items="center" justify="center" gap="6" bg="background" onLayout={onLayout}>
-      <YStack items="center" gap="1">
-        <Text fontFamily="heading" fontWeight="700" fontSize="8">{won ? 'All of them' : `${found.length} of ${icons.length} pairs`}</Text>
-        <Text color="muted">{tries === 0 ? 'Turn over two cards' : `${tries} ${tries === 1 ? 'try' : 'tries'}`}</Text>
+    <Half>
+      <YStack flex={1} items="center" justify="center" gap="6" bg="background" onLayout={onLayout}>
+        <YStack items="center" gap="1">
+          <Text fontFamily="heading" fontWeight="700" fontSize="8">{won ? 'All of them' : `${found.length} of ${icons.length} pairs`}</Text>
+          <Text color="muted">{tries === 0 ? 'Turn over two cards' : `${tries} ${tries === 1 ? 'try' : 'tries'}`}</Text>
+        </YStack>
+        <View w={cell * 4} h={cell * 1.2 * Math.ceil(game.deck.length / 4)} flexDirection="row" flexWrap="wrap">
+          {size.width > 0 ? game.deck.map((face, i) => <Card key={`${game.id}-${i}`} index={i} face={face} icon={icons[face]} cell={cell} up={open.includes(i) || found.includes(face)} found={found.includes(face)} onPress={() => flip(i)} />) : null}
+        </View>
+        <Button look="soft" onPress={again}>Deal again</Button>
       </YStack>
-      <View w={cell * 4} h={cell * 1.2 * Math.ceil(game.deck.length / 4)} flexDirection="row" flexWrap="wrap">
-        {size.width > 0 ? game.deck.map((face, i) => <Card key={`${game.id}-${i}`} index={i} face={face} icon={icons[face]} cell={cell} up={open.includes(i) || found.includes(face)} found={found.includes(face)} onPress={() => flip(i)} />) : null}
-      </View>
-      <Button look="soft" onPress={again}>Deal again</Button>
-    </YStack>
+    </Half>
   );
 }
 

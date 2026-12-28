@@ -9,6 +9,7 @@ import { Skia } from '@shopify/react-native-skia';
 import { usePanGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated';
 import { Button } from '../components/button';
+import { Half } from '../components/panes';
 import { useSeriesColors, useTheme, View, XStack } from '../design';
 import { paintPicture, PictureFill, Stage, useStage } from './kit';
 
@@ -91,14 +92,16 @@ export function MirrorDraw({ slices = 8, thickness = 5 }: MirrorDrawProps) {
     });
   });
   return (
-    <View flex={1}>
-      <Stage onLayout={onLayout} gesture={pan} label="Mirror drawing. Drag to draw." background={theme.background}>
-        {size.width > 0 ? <PictureFill picture={picture} /> : null}
-      </Stage>
-      <XStack pointerEvents="box-none" position="absolute" left={0} right={0} bottom={52} justify="center" gap="3">
-        <Button look="soft" onPress={() => { strokes.value = strokes.value.slice(0, -1); }}>Undo</Button>
-        <Button look="soft" onPress={() => { strokes.value = []; }}>Clear</Button>
-      </XStack>
-    </View>
+    <Half>
+      <View flex={1}>
+        <Stage onLayout={onLayout} gesture={pan} label="Mirror drawing. Drag to draw." background={theme.background}>
+          {size.width > 0 ? <PictureFill picture={picture} /> : null}
+        </Stage>
+        <XStack pointerEvents="box-none" position="absolute" left={0} right={0} bottom={52} justify="center" gap="3">
+          <Button look="soft" onPress={() => { strokes.value = strokes.value.slice(0, -1); }}>Undo</Button>
+          <Button look="soft" onPress={() => { strokes.value = []; }}>Clear</Button>
+        </XStack>
+      </View>
+    </Half>
   );
 }

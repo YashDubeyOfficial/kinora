@@ -9,6 +9,7 @@ import { Skia } from '@shopify/react-native-skia';
 import { usePanGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 import { Button } from '../components/button';
+import { Half } from '../components/panes';
 import { mix, spring, useSeriesColors, useTheme, View, XStack } from '../design';
 import { paintPicture, PictureFill, Stage, useSeconds, useStage } from './kit';
 
@@ -88,11 +89,13 @@ export function Equalizer({ bands = 14, onChange }: EqualizerProps) {
     });
   });
   return (
-    <View flex={1}>
-      <Stage onLayout={onLayout} gesture={pan} label="Equalizer. Draw across the bands." background={theme.background}>
-        {size.width > 0 ? <PictureFill picture={picture} /> : null}
-      </Stage>
-      <XStack pointerEvents="box-none" position="absolute" left={0} right={0} bottom="14%" justify="center" gap="2">{SHAPES.map(([name, f]) => <Button key={name} look="soft" onPress={() => choose(f)}>{name}</Button>)}</XStack>
-    </View>
+    <Half>
+      <View flex={1}>
+        <Stage onLayout={onLayout} gesture={pan} label="Equalizer. Draw across the bands." background={theme.background}>
+          {size.width > 0 ? <PictureFill picture={picture} /> : null}
+        </Stage>
+        <XStack pointerEvents="box-none" position="absolute" left={0} right={0} bottom="14%" justify="center" gap="2">{SHAPES.map(([name, f]) => <Button key={name} look="soft" onPress={() => choose(f)}>{name}</Button>)}</XStack>
+      </View>
+    </Half>
   );
 }

@@ -12,6 +12,7 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Button } from '../components/button';
+import { Half } from '../components/panes';
 import { mix, spring, Text, useTheme, View, XStack, YStack } from '../design';
 import { paintPicture, PictureFill, useSeconds, useStage } from './kit';
 
@@ -130,16 +131,18 @@ export function CurveEditor({ curve = [0.6, 0, 0.1, 1], seconds = 1.4, onChange 
   });
   const text = `bezier(${shown.join(', ')})`;
   return (
-    <YStack flex={1} bg="background" justify="center" gap="5" pb="8">
-      <GestureDetector gesture={pan}>
-        <RNView accessible accessibilityLabel={`Easing curve, ${text}. Drag a handle to change it.`} onLayout={onLayout} style={{ height: '66%' }}>
-          <RNView pointerEvents="none" style={StyleSheet.absoluteFill}>{size.width > 0 ? <PictureFill picture={picture} /> : null}</RNView>
-        </RNView>
-      </GestureDetector>
-      <YStack items="center" gap="4">
-        <View px="4" py="2" rounded="full" bg="color-3"><Text fontFamily="mono" fontSize="3" selectable>{text}</Text></View>
-        <XStack gap="2">{PRESETS.map(([name, c]) => <Button key={name} size="sm" look="soft" onPress={() => choose(c)}>{name}</Button>)}</XStack>
+    <Half>
+      <YStack flex={1} bg="background" justify="center" gap="5" pb="8">
+        <GestureDetector gesture={pan}>
+          <RNView accessible accessibilityLabel={`Easing curve, ${text}. Drag a handle to change it.`} onLayout={onLayout} style={{ height: '66%' }}>
+            <RNView pointerEvents="none" style={StyleSheet.absoluteFill}>{size.width > 0 ? <PictureFill picture={picture} /> : null}</RNView>
+          </RNView>
+        </GestureDetector>
+        <YStack items="center" gap="4">
+          <View px="4" py="2" rounded="full" bg="color-3"><Text fontFamily="mono" fontSize="3" selectable>{text}</Text></View>
+          <XStack gap="2">{PRESETS.map(([name, c]) => <Button key={name} size="sm" look="soft" onPress={() => choose(c)}>{name}</Button>)}</XStack>
+        </YStack>
       </YStack>
-    </YStack>
+    </Half>
   );
 }

@@ -56,13 +56,17 @@ export function Panes({ first, second, gap = 24, stackGap = 20, minWidth = WIDE,
 }
 
 /**
- * Fills the screen and centres what is inside. While the phone is half folded
- * it uses one half, the right or the lower one, so nothing sits on the bend.
+ * Fills the screen. While the phone is half folded it uses one half, the right
+ * or the lower one, so nothing inside sits on the bend.
  */
-export function Middle({ children, style, ...rest }: ComponentProps<typeof YStack>) {
+export function Half({ children }: { children: ReactNode }) {
   const { posture, width, height } = useFold();
   const { right, bottom } = useSafeAreaInsets();
-  const bent = posture === 'half';
-  const half: ViewStyle | null = !bent ? null : width > height ? { paddingLeft: width / 2, paddingRight: right } : { paddingTop: height / 2, paddingBottom: bottom };
-  return <YStack flex={1} items="center" justify="center" bg="background" {...rest} style={[style, half]}>{children}</YStack>;
+  const half: ViewStyle | null = posture !== 'half' ? null : width > height ? { paddingLeft: width / 2, paddingRight: right } : { paddingTop: height / 2, paddingBottom: bottom };
+  return <YStack flex={1} bg="background" style={half}>{children}</YStack>;
+}
+
+/** Centres one thing on the screen, or on one half of it while the phone is half folded. */
+export function Middle(props: ComponentProps<typeof YStack>) {
+  return <Half><YStack flex={1} items="center" justify="center" {...props} /></Half>;
 }

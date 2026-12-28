@@ -9,6 +9,7 @@ import { Skia } from '@shopify/react-native-skia';
 import { useSimultaneousGestures, useTapGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { Button } from '../components/button';
+import { Half } from '../components/panes';
 import { mix, useSeriesColors, useTheme, View, XStack } from '../design';
 import { orbit, paintPicture, PictureFill, Stage, useOrbit, useStage } from './kit';
 
@@ -179,14 +180,16 @@ export function TwistCube({ speed = 4, turns = 14 }: TwistCubeProps) {
     });
   });
   return (
-    <View flex={1}>
-      <Stage onLayout={onLayout} gesture={both} label="Puzzle cube. Tap a face to turn it, drag to look round." background={theme.background}>
-        {size.width > 0 ? <PictureFill picture={picture} /> : null}
-      </Stage>
-      <XStack pointerEvents="box-none" position="absolute" left={0} right={0} bottom={56} justify="center" gap="3">
-        <Button look="soft" onPress={mixUp}>Mix</Button>
-        <Button onPress={solve}>Solve</Button>
-      </XStack>
-    </View>
+    <Half>
+      <View flex={1}>
+        <Stage onLayout={onLayout} gesture={both} label="Puzzle cube. Tap a face to turn it, drag to look round." background={theme.background}>
+          {size.width > 0 ? <PictureFill picture={picture} /> : null}
+        </Stage>
+        <XStack pointerEvents="box-none" position="absolute" left={0} right={0} bottom={56} justify="center" gap="3">
+          <Button look="soft" onPress={mixUp}>Mix</Button>
+          <Button onPress={solve}>Solve</Button>
+        </XStack>
+      </View>
+    </Half>
   );
 }

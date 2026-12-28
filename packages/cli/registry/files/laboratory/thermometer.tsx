@@ -11,6 +11,7 @@ import { Skia } from '@shopify/react-native-skia';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { useAnimatedReaction, useDerivedValue, useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
+import { Half } from '../components/panes';
 import { mix, Text, useSeriesColors, useTheme, View, YStack } from '../design';
 import { paintPicture, PictureFill, useSeconds, useStage } from './kit';
 
@@ -99,15 +100,17 @@ export function Thermometer({ value = 19, min = -10, max = 40, onChange }: Therm
     });
   });
   return (
-    <GestureDetector gesture={pan}>
-      <RNView accessible accessibilityRole="adjustable" accessibilityLabel="Temperature" aria-valuetext={`${shown} degrees`} accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => { goal.value = Math.max(0, Math.min(1, goal.value + (e.nativeEvent.actionName === 'increment' ? 1 : -1) / (max - min))); }} onLayout={onLayout} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: theme.background }}>
-        <RNView style={{ width: 200, height: tall }}><RNView pointerEvents="none" style={StyleSheet.absoluteFill}>{size.width > 0 ? <PictureFill picture={picture} /> : null}</RNView></RNView>
-        <YStack w={130}>
-          <Text fontFamily="heading" fontWeight="700" fontSize="11" fontVariant={['tabular-nums']}>{`${shown}°`}</Text>
-          <Text color="muted">{shown < 1 ? 'Ice on the windows' : shown < 14 ? 'Take a coat' : shown < 25 ? 'Just about right' : shown < 33 ? 'Find some shade' : 'Too hot to think'}</Text>
-        </YStack>
-        <View pointerEvents="none" position="absolute" left={0} right={0} bottom={44} items="center"><Text fontSize="3" color="muted">Drag up or down</Text></View>
-      </RNView>
-    </GestureDetector>
+    <Half>
+      <GestureDetector gesture={pan}>
+        <RNView accessible accessibilityRole="adjustable" accessibilityLabel="Temperature" aria-valuetext={`${shown} degrees`} accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => { goal.value = Math.max(0, Math.min(1, goal.value + (e.nativeEvent.actionName === 'increment' ? 1 : -1) / (max - min))); }} onLayout={onLayout} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: theme.background }}>
+          <RNView style={{ width: 200, height: tall }}><RNView pointerEvents="none" style={StyleSheet.absoluteFill}>{size.width > 0 ? <PictureFill picture={picture} /> : null}</RNView></RNView>
+          <YStack w={130}>
+            <Text fontFamily="heading" fontWeight="700" fontSize="11" fontVariant={['tabular-nums']}>{`${shown}°`}</Text>
+            <Text color="muted">{shown < 1 ? 'Ice on the windows' : shown < 14 ? 'Take a coat' : shown < 25 ? 'Just about right' : shown < 33 ? 'Find some shade' : 'Too hot to think'}</Text>
+          </YStack>
+          <View pointerEvents="none" position="absolute" left={0} right={0} bottom={44} items="center"><Text fontSize="3" color="muted">Drag up or down</Text></View>
+        </RNView>
+      </GestureDetector>
+    </Half>
   );
 }

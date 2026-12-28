@@ -9,6 +9,7 @@ import { useState } from 'react';
 import Animated, { useAnimatedStyle, useDerivedValue, withSpring, ZoomIn } from 'react-native-reanimated';
 import { Button } from '../components/button';
 import { PressScale } from '../components/shared';
+import { Half } from '../components/panes';
 import { spring, Text, useTheme, View, XStack, YStack } from '../design';
 import { Odometer } from '../motion/odometer';
 import { useStage } from './kit';
@@ -38,34 +39,36 @@ export function SeatMap({ rows = 7, seats = 9, price = 12, onBook }: SeatMapProp
     setMine([]);
   };
   return (
-    <YStack flex={1} bg="background" items="center" justify="center" gap="6" onLayout={onLayout}>
-      <YStack items="center" gap="2">
-        <View w={cell * seats * 0.86} h={10} rounded="full" bg="accent-9" style={{ boxShadow: `0 14px 44px 6px ${theme['accent-6']}` }} />
-        <Text fontSize="2" color="muted">Screen</Text>
-      </YStack>
-      <View w={cell * seats} h={(rows + 1) * cell * 1.08}>
-        {size.width > 0 ? Array.from({ length: rows * seats }, (_, i) => {
-          const [r, s] = [Math.floor(i / seats), i % seats];
-          const k = s - (seats - 1) / 2;
-          const id = `${String.fromCharCode(65 + r)}${s + 1}`;
-          // Seats drop as they near the ends and turn to face the middle.
-          return (
-            <View key={id} style={{ position: 'absolute', left: s * cell, top: r * cell * 1.08 + (1 - (k / seats) ** 2 * 4) * cell * 0.9, width: cell, height: cell, transform: [{ rotateZ: `${k * 2.6}deg` }] }}>
-              <Animated.View entering={ZoomIn.delay(r * 45 + Math.abs(k) * 22).springify().damping(15)} style={{ flex: 1 }}>
-                <Seat id={id} cell={cell} state={booked.includes(id) || taken(r, s) ? 'taken' : mine.includes(id) ? 'mine' : 'free'} price={price} onPress={() => toggle(id)} />
-              </Animated.View>
-            </View>
-          );
-        }) : null}
-      </View>
-      <XStack items="center" justify="space-between" w={Math.min(size.width - 40, 400)}>
-        <YStack>
-          <Text fontSize="3" color="muted" numberOfLines={1}>{mine.length ? mine.join(', ') : 'Pick your seats'}</Text>
-          <Odometer value={mine.length * price} size={32} format={(v) => `$${v}`} />
+    <Half>
+      <YStack flex={1} bg="background" items="center" justify="center" gap="6" onLayout={onLayout}>
+        <YStack items="center" gap="2">
+          <View w={cell * seats * 0.86} h={10} rounded="full" bg="accent-9" style={{ boxShadow: `0 14px 44px 6px ${theme['accent-6']}` }} />
+          <Text fontSize="2" color="muted">Screen</Text>
         </YStack>
-        <Button size="lg" disabled={!mine.length} onPress={book}>Book</Button>
-      </XStack>
-    </YStack>
+        <View w={cell * seats} h={(rows + 1) * cell * 1.08}>
+          {size.width > 0 ? Array.from({ length: rows * seats }, (_, i) => {
+            const [r, s] = [Math.floor(i / seats), i % seats];
+            const k = s - (seats - 1) / 2;
+            const id = `${String.fromCharCode(65 + r)}${s + 1}`;
+            // Seats drop as they near the ends and turn to face the middle.
+            return (
+              <View key={id} style={{ position: 'absolute', left: s * cell, top: r * cell * 1.08 + (1 - (k / seats) ** 2 * 4) * cell * 0.9, width: cell, height: cell, transform: [{ rotateZ: `${k * 2.6}deg` }] }}>
+                <Animated.View entering={ZoomIn.delay(r * 45 + Math.abs(k) * 22).springify().damping(15)} style={{ flex: 1 }}>
+                  <Seat id={id} cell={cell} state={booked.includes(id) || taken(r, s) ? 'taken' : mine.includes(id) ? 'mine' : 'free'} price={price} onPress={() => toggle(id)} />
+                </Animated.View>
+              </View>
+            );
+          }) : null}
+        </View>
+        <XStack items="center" justify="space-between" w={Math.min(size.width - 40, 400)}>
+          <YStack>
+            <Text fontSize="3" color="muted" numberOfLines={1}>{mine.length ? mine.join(', ') : 'Pick your seats'}</Text>
+            <Odometer value={mine.length * price} size={32} format={(v) => `$${v}`} />
+          </YStack>
+          <Button size="lg" disabled={!mine.length} onPress={book}>Book</Button>
+        </XStack>
+      </YStack>
+    </Half>
   );
 }
 

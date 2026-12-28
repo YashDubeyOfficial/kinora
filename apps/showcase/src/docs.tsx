@@ -131,7 +131,7 @@ export const docs: { slug: string; title: string; lead: string; body: () => Reac
         <Part title="Two panes">
           <P>Panes is one column on a phone and two on anything wider. The gap between them falls on the fold.</P>
           <CodeBlock title="mail.tsx" code={`import { Panes } from './kinora/components/panes';\n\n<Panes\n  first={<Inbox />}\n  second={<Message />}\n/>`} />
-          <Rows rows={[['fill', 'Two halves that fill the screen, side by side or one above the other.'], ['minWidth', 'The width where the second pane appears. It is 600 points unless you change it.'], ['useWide()', 'True while there is room for two panes.'], ['Middle', 'Centres one thing on the screen, and moves it to one half while the phone is half folded.']]} />
+          <Rows rows={[['fill', 'Two halves that fill the screen, side by side or one above the other.'], ['minWidth', 'The width where the second pane appears. It is 600 points unless you change it.'], ['useWide()', 'True while there is room for two panes.'], ['Half', 'Uses the whole screen, or one half of it while the phone is half folded.'], ['Middle', 'The same, with what is inside centred.']]} />
         </Part>
         <Part title="The hinge">
           <P>To know how far the device is folded, install expo-hinge and hand its value to FoldProvider at the top of your app.</P>

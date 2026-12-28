@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { Pressable } from 'react-native';
 import Animated, { useAnimatedStyle, useDerivedValue, withDelay, withSpring } from 'react-native-reanimated';
 import { Button } from '../components/button';
+import { Half } from '../components/panes';
 import { spring, View } from '../design';
 import { useStage, type Size } from './kit';
 import { Scenery } from './scenery';
@@ -29,10 +30,12 @@ export function PhotoPile({ count = 9 }: PhotoPileProps) {
     setOpen(!open);
   };
   return (
-    <View flex={1} bg="background" onLayout={onLayout}>
-      {size.width > 0 ? Array.from({ length: count }, (_, i) => <Print key={i} index={i} {...{ count, size, open, round }} big={big === i} dim={big >= 0 && big !== i} onPress={() => (open ? setBig(big === i ? -1 : i) : toggle())} />) : null}
-      <View position="absolute" left={0} right={0} bottom={56} items="center"><Button look="soft" onPress={toggle}>{open ? 'Gather' : 'Deal'}</Button></View>
-    </View>
+    <Half>
+      <View flex={1} bg="background" onLayout={onLayout}>
+        {size.width > 0 ? Array.from({ length: count }, (_, i) => <Print key={i} index={i} {...{ count, size, open, round }} big={big === i} dim={big >= 0 && big !== i} onPress={() => (open ? setBig(big === i ? -1 : i) : toggle())} />) : null}
+        <View position="absolute" left={0} right={0} bottom={56} items="center"><Button look="soft" onPress={toggle}>{open ? 'Gather' : 'Deal'}</Button></View>
+      </View>
+    </Half>
   );
 }
 

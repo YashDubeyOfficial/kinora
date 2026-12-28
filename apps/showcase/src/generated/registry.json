@@ -3860,7 +3860,7 @@
    "layout"
   ],
   "keep": "both panes staying mounted, so nothing inside starts again when the screen opens",
-  "lines": 69,
+  "lines": 73,
   "props": [
    {
     "name": "first",
@@ -6849,7 +6849,7 @@
    "tool"
   ],
   "keep": "the line of ghosts, which shows the speed even when nothing moves",
-  "lines": 146,
+  "lines": 149,
   "props": [
    {
     "name": "curve",
@@ -6877,6 +6877,7 @@
    "laboratory/curve-editor.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -6898,6 +6899,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -6916,7 +6918,7 @@
    "picker"
   ],
   "keep": "one band for each week, so the ends stay round when it wraps",
-  "lines": 140,
+  "lines": 143,
   "props": [
    {
     "name": "month",
@@ -6936,6 +6938,7 @@
   "files": [
    "laboratory/day-range.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
@@ -6956,6 +6959,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -7242,7 +7246,7 @@
    "gesture"
   ],
   "keep": "one sweep of the finger setting every band it crosses",
-  "lines": 99,
+  "lines": 102,
   "props": [
    {
     "name": "bands",
@@ -7263,6 +7267,7 @@
    "laboratory/equalizer.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -7284,6 +7289,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -8960,7 +8966,7 @@
    "spring"
   ],
   "keep": "swapping faces at the exact moment the card is edge on",
-  "lines": 118,
+  "lines": 121,
   "props": [
    {
     "name": "icons",
@@ -8981,6 +8987,7 @@
    "laboratory/memory-match.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -9002,6 +9009,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -9020,7 +9028,7 @@
    "layout"
   ],
   "keep": "an id on every tile, so each one slides from where it really was",
-  "lines": 142,
+  "lines": 145,
   "props": [
    {
     "name": "grid",
@@ -9041,6 +9049,7 @@
    "laboratory/merge-tiles.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -9062,6 +9071,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -9250,7 +9260,7 @@
    "pattern"
   ],
   "keep": "the flipped copies, which hide where one slice ends and the next begins",
-  "lines": 105,
+  "lines": 108,
   "props": [
    {
     "name": "slices",
@@ -9271,6 +9281,7 @@
    "laboratory/mirror-draw.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -9292,6 +9303,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -9724,7 +9736,7 @@
    "state"
   ],
   "keep": "the shake done before the dots empty, so you see what was wrong",
-  "lines": 92,
+  "lines": 97,
   "props": [
    {
     "name": "code",
@@ -9780,7 +9792,7 @@
    "security"
   ],
   "keep": "picking up a dot you pass over, even when you did not stop on it",
-  "lines": 141,
+  "lines": 144,
   "props": [
    {
     "name": "pattern",
@@ -9799,6 +9811,7 @@
   ],
   "files": [
    "laboratory/pattern-lock.tsx",
+   "components/panes.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -9818,6 +9831,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-worklets"
   ]
  },
@@ -9940,7 +9954,7 @@
    "gallery"
   ],
   "keep": "the small tilt of each print, different every time you gather them",
-  "lines": 63,
+  "lines": 66,
   "props": [
    {
     "name": "count",
@@ -9954,6 +9968,7 @@
    "laboratory/photo-pile.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -9976,6 +9991,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -10981,7 +10997,7 @@
    "commerce"
   ],
   "keep": "every row bending round the same point, as in a real cinema",
-  "lines": 84,
+  "lines": 87,
   "props": [
    {
     "name": "rows",
@@ -11016,6 +11032,7 @@
    "laboratory/seat-map.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -11038,6 +11055,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -11335,7 +11353,7 @@
    "spring"
   ],
   "keep": "mixing it up with legal moves only, so it can always be solved",
-  "lines": 96,
+  "lines": 99,
   "props": [
    {
     "name": "grid",
@@ -11356,6 +11374,7 @@
    "laboratory/slide-puzzle.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -11378,6 +11397,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -11855,7 +11875,7 @@
    "money"
   ],
   "keep": "each edge stopping before its neighbour, so nobody disappears",
-  "lines": 157,
+  "lines": 160,
   "props": [
    {
     "name": "total",
@@ -11884,6 +11904,7 @@
    "components/avatar.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -11905,6 +11926,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]
@@ -12266,7 +12288,7 @@
    "slider"
   ],
   "keep": "the surface tilting with the speed of the change",
-  "lines": 114,
+  "lines": 117,
   "props": [
    {
     "name": "value",
@@ -12299,6 +12321,7 @@
   ],
   "files": [
    "laboratory/thermometer.tsx",
+   "components/panes.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -12318,6 +12341,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-worklets"
   ]
  },
@@ -12498,7 +12522,7 @@
    "game"
   ],
   "keep": "drawing one layer at a time, back to front, so a turning layer never cuts through the rest",
-  "lines": 193,
+  "lines": 196,
   "props": [
    {
     "name": "speed",
@@ -12519,6 +12543,7 @@
    "laboratory/twist-cube.tsx",
    "components/button.tsx",
    "components/icon.tsx",
+   "components/panes.tsx",
    "components/shared.tsx",
    "components/spinner.tsx",
    "laboratory/kit.tsx",
@@ -12540,6 +12565,7 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-safe-area-context",
    "react-native-svg",
    "react-native-worklets"
   ]

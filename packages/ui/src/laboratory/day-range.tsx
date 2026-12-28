@@ -12,6 +12,7 @@ import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSh
 import { scheduleOnRN } from 'react-native-worklets';
 import { Icon } from '../components/icon';
 import { PressScale } from '../components/shared';
+import { Half } from '../components/panes';
 import { Heading, spring, Text, useTheme, View, XStack, YStack } from '../design';
 import { useStage } from './kit';
 
@@ -81,37 +82,39 @@ export function DayRange({ month, onChange }: DayRangeProps) {
   };
   const nights = to - from;
   return (
-    <YStack flex={1} items="center" justify="center" gap="5" bg="background" onLayout={onLayout}>
-      <XStack w={cell * 7} items="center" justify="space-between">
-        <YStack>
-          <Heading fontSize="7">{first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</Heading>
-          <Text color="muted">{nights === 0 ? 'One day' : `${nights} ${nights === 1 ? 'night' : 'nights'}`}</Text>
-        </YStack>
-        <XStack gap="2">
-          {([['chevron-left', 'Month before', -1], ['chevron-right', 'Month after', 1]] as const).map(([icon, label, by]) => (
-            <PressScale key={icon} accessibilityRole="button" accessibilityLabel={label} onPress={() => turn(by)}>
-              <View w={44} h={44} rounded="full" items="center" justify="center" bg="color-3"><Icon name={icon} /></View>
-            </PressScale>
-          ))}
+    <Half>
+      <YStack flex={1} items="center" justify="center" gap="5" bg="background" onLayout={onLayout}>
+        <XStack w={cell * 7} items="center" justify="space-between">
+          <YStack>
+            <Heading fontSize="7">{first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</Heading>
+            <Text color="muted">{nights === 0 ? 'One day' : `${nights} ${nights === 1 ? 'night' : 'nights'}`}</Text>
+          </YStack>
+          <XStack gap="2">
+            {([['chevron-left', 'Month before', -1], ['chevron-right', 'Month after', 1]] as const).map(([icon, label, by]) => (
+              <PressScale key={icon} accessibilityRole="button" accessibilityLabel={label} onPress={() => turn(by)}>
+                <View w={44} h={44} rounded="full" items="center" justify="center" bg="color-3"><Icon name={icon} /></View>
+              </PressScale>
+            ))}
+          </XStack>
         </XStack>
-      </XStack>
-      <XStack>{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <Text key={i} color="muted" fontSize="3" text="center" w={cell}>{d}</Text>)}</XStack>
-      <GestureDetector gesture={pan}>
-        <RNView accessible accessibilityLabel={`From day ${from} to day ${to}`} style={{ width: cell * 7, height: 6 * ROW }}>
-          {size.width > 0 ? Array.from({ length: weeks }, (_, row) => <Band key={row} {...{ row, lead, cell, a, b }} color={theme['accent-4']} />) : null}
-          {Array.from({ length: days }, (_, i) => {
-            const day = i + 1;
-            const end = day === from || day === to;
-            return (
-              <RNView key={day} style={{ position: 'absolute', left: ((lead + i) % 7) * cell, top: Math.floor((lead + i) / 7) * ROW, width: cell, height: ROW, alignItems: 'center', justifyContent: 'center' }}>
-                <Disc on={end} color={theme['accent-9']} />
-                <Text fontWeight={end ? '700' : '500'} color={end ? 'on-accent' : 'color'} style={{ fontVariant: ['tabular-nums'] }}>{day}</Text>
-              </RNView>
-            );
-          })}
-        </RNView>
-      </GestureDetector>
-    </YStack>
+        <XStack>{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <Text key={i} color="muted" fontSize="3" text="center" w={cell}>{d}</Text>)}</XStack>
+        <GestureDetector gesture={pan}>
+          <RNView accessible accessibilityLabel={`From day ${from} to day ${to}`} style={{ width: cell * 7, height: 6 * ROW }}>
+            {size.width > 0 ? Array.from({ length: weeks }, (_, row) => <Band key={row} {...{ row, lead, cell, a, b }} color={theme['accent-4']} />) : null}
+            {Array.from({ length: days }, (_, i) => {
+              const day = i + 1;
+              const end = day === from || day === to;
+              return (
+                <RNView key={day} style={{ position: 'absolute', left: ((lead + i) % 7) * cell, top: Math.floor((lead + i) / 7) * ROW, width: cell, height: ROW, alignItems: 'center', justifyContent: 'center' }}>
+                  <Disc on={end} color={theme['accent-9']} />
+                  <Text fontWeight={end ? '700' : '500'} color={end ? 'on-accent' : 'color'} style={{ fontVariant: ['tabular-nums'] }}>{day}</Text>
+                </RNView>
+              );
+            })}
+          </RNView>
+        </GestureDetector>
+      </YStack>
+    </Half>
   );
 }
 
