@@ -118,7 +118,7 @@
   "file": "charts/candlestick-chart.tsx",
   "name": "CandlestickChart",
   "title": "Candlestick Chart",
-  "category": "Finance",
+  "category": "Trends",
   "description": "Open, high, low and close for each period. Candles stretch out of their midpoint, drag to read one, pinch to zoom.",
   "tags": [
    "skia",
@@ -336,7 +336,7 @@
   "file": "charts/heatmap-chart.tsx",
   "name": "HeatmapChart",
   "title": "Heatmap Chart",
-  "category": "Patterns",
+  "category": "Relationships",
   "description": "A grid where color carries the value. Cells ripple in from one corner, and dragging across them reads each one.",
   "tags": [
    "skia",

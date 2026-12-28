@@ -1,6 +1,6 @@
 /**
  * @title Candlestick Chart
- * @category Finance
+ * @category Trends
  * @description Open, high, low and close for each period. Candles stretch out of their midpoint, drag to read one, pinch to zoom.
  * @tags skia, gesture, pinch
  * @keep hollow bodies for rising candles so direction never depends on color alone

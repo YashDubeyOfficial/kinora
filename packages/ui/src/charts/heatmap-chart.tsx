@@ -1,6 +1,6 @@
 /**
  * @title Heatmap Chart
- * @category Patterns
+ * @category Relationships
  * @description A grid where color carries the value. Cells ripple in from one corner, and dragging across them reads each one.
  * @tags skia, gesture, stagger
  * @keep one hue from light to dark, and the diagonal ripple

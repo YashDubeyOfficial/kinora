@@ -14,7 +14,7 @@ export default function SectionPage() {
   // Whole screens read better side by side than one or two to a heading.
   const groups: [string | null, ReturnType<typeof inSection>][] = meta.id === 'templates' ? [[null, inSection(meta.id)]] : byCategory(inSection(meta.id));
   return (
-    <Page wide>
+    <Page key={meta.id} wide>
       <YStack gap="2" mb="6">
         <Heading level={1}>{meta.title}</Heading>
         <Paragraph fontSize="5">{meta.blurb}</Paragraph>

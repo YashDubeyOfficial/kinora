@@ -254,7 +254,7 @@ function build<H extends 'view' | 'text', V extends Variants>(definition: Defini
     const motion = transition ? config.animations[transition] : undefined;
     const motionStyle = useMemo(() => (motion ? { transitionProperty: TRANSITIONS, ...cssTransition(motion) } : undefined), [motion]);
 
-    const interactive = !isText && (rest.onPress || rest.onPressIn || rest.onLongPress || usesState(tiers, /\b(hover|press|focus):/));
+    const interactive = !isText && (rest.onPress || rest.onClick || rest.onPressIn || rest.onLongPress || usesState(tiers, /\b(hover|press|focus):/));
     const set = (patch: Partial<typeof state>) => setState((s) => ({ ...s, ...patch }));
     const handlers = interactive
       ? {
@@ -264,6 +264,8 @@ function build<H extends 'view' | 'text', V extends Variants>(definition: Defini
           onPressOut: () => (set({ press: false }), props.onPressOut?.()),
           onFocus: () => set({ focus: true }),
           onBlur: () => set({ focus: false }),
+          // Router links hand their web handler over as `onClick`, which `Pressable` would replace with its own.
+          ...(rest.onClick ? { onPress: rest.onClick } : null),
         }
       : undefined;
 

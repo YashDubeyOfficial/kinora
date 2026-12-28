@@ -68,6 +68,10 @@ npm run typecheck
 npm test
 ```
 
+## Planned
+
+[TODO.md](TODO.md) lists what comes next, starting with foldable phones.
+
 ## License
 
 MIT
