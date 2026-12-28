@@ -82,6 +82,16 @@ import { MagnetLetters } from '@kinora/ui/laboratory/magnet-letters';
 import { TicketTear } from '@kinora/ui/laboratory/ticket-tear';
 import { DayRange } from '@kinora/ui/laboratory/day-range';
 import { BrickBreaker } from '@kinora/ui/laboratory/brick-breaker';
+import { TinyPlanet } from '@kinora/ui/laboratory/tiny-planet';
+import { OpenSea } from '@kinora/ui/laboratory/open-sea';
+import { SandBox } from '@kinora/ui/laboratory/sand-box';
+import { LifeGrid } from '@kinora/ui/laboratory/life-grid';
+import { ShatterGlass } from '@kinora/ui/laboratory/shatter-glass';
+import { FlightGlobe } from '@kinora/ui/laboratory/flight-globe';
+import { HangingLights } from '@kinora/ui/laboratory/hanging-lights';
+import { NewtonCradle } from '@kinora/ui/laboratory/newton-cradle';
+import { DominoRun } from '@kinora/ui/laboratory/domino-run';
+import { JellyFriend } from '@kinora/ui/laboratory/jelly-friend';
 import type { Control, Demo } from './types';
 
 const range = (name: string, min: number, max: number, value: number, step = 1): Control => ({ type: 'number', name, min, max, step, value });
@@ -183,4 +193,14 @@ export const laboratory: Demo[] = [
   lab('ticket-tear', TicketTear, { controls: [range('distance', 60, 260, 150, 10)] }),
   lab('day-range', DayRange),
   lab('brick-breaker', BrickBreaker, { controls: [range('speed', 0.5, 2, 1, 0.1), range('rows', 2, 8, 5)] }),
+  lab('tiny-planet', TinyPlanet, { ink: 'light', controls: [range('sea', 0, 1, 0.5, 0.05)] }),
+  lab('open-sea', OpenSea, { ink: 'light', controls: [range('swell', 0, 2, 1, 0.1)] }),
+  lab('sand-box', SandBox, { controls: [range('grain', 5, 14, 7), range('pour', 1, 8, 3)] }),
+  lab('life-grid', LifeGrid, { controls: [range('speed', 1, 20, 8), range('cell', 10, 28, 15)] }),
+  lab('shatter-glass', ShatterGlass, { ink: 'dark', controls: [range('spokes', 7, 20, 13)] }),
+  lab('flight-globe', FlightGlobe, { controls: [range('speed', 0, 3, 1, 0.1)] }),
+  lab('hanging-lights', HangingLights, { ink: 'light', controls: [range('bulbs', 3, 10, 7), range('strings', 1, 5, 3)] }),
+  lab('newton-cradle', NewtonCradle, { controls: [range('balls', 3, 8, 5), range('keep', 0.8, 1, 0.96, 0.01)] }),
+  lab('domino-run', DominoRun, { controls: [range('count', 8, 18, 13), range('shelves', 2, 6, 4)] }),
+  lab('jelly-friend', JellyFriend, { controls: [range('stiffness', 0.3, 3, 1, 0.1), range('gravity', 0, 2, 1, 0.1)] }),
 ];

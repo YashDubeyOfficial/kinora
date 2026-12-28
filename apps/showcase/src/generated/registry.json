@@ -6616,6 +6616,60 @@
   ]
  },
  {
+  "slug": "domino-run",
+  "section": "laboratory",
+  "file": "laboratory/domino-run.tsx",
+  "name": "DominoRun",
+  "title": "Domino Run",
+  "category": "Physics",
+  "description": "Tap the first one. The rest is out of your hands. Tap again and they all stand back up.",
+  "tags": [
+   "skia",
+   "loop",
+   "touch"
+  ],
+  "keep": "each one leaning on the next, never lying flat on top of it",
+  "lines": 91,
+  "props": [
+   {
+    "name": "count",
+    "type": "number",
+    "required": false,
+    "default": "13",
+    "description": "Dominoes on each shelf."
+   },
+   {
+    "name": "shelves",
+    "type": "number",
+    "required": false,
+    "default": "4",
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/domino-run.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "dot-sphere",
   "section": "laboratory",
   "file": "laboratory/dot-sphere.tsx",
@@ -6802,6 +6856,60 @@
   ],
   "files": [
    "laboratory/fireworks.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "flight-globe",
+  "section": "laboratory",
+  "file": "laboratory/flight-globe.tsx",
+  "name": "FlightGlobe",
+  "title": "Flight Globe",
+  "category": "Space",
+  "description": "A dotted world with flights arcing over it. Spin it and the far side shows faintly through.",
+  "tags": [
+   "skia",
+   "3d",
+   "data"
+  ],
+  "keep": "lifting each arc by the distance it covers",
+  "lines": 112,
+  "props": [
+   {
+    "name": "flights",
+    "type": "[Place, Place][]",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "speed",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/flight-globe.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -7134,6 +7242,60 @@
   ]
  },
  {
+  "slug": "hanging-lights",
+  "section": "laboratory",
+  "file": "laboratory/hanging-lights.tsx",
+  "name": "HangingLights",
+  "title": "Hanging Lights",
+  "category": "Physics",
+  "description": "Strings of bulbs that sway when you pull them. Tap one to turn it off and on.",
+  "tags": [
+   "skia",
+   "physics",
+   "gesture"
+  ],
+  "keep": "moving points and then fixing the lengths, which is all a rope needs",
+  "lines": 154,
+  "props": [
+   {
+    "name": "bulbs",
+    "type": "number",
+    "required": false,
+    "default": "7",
+    "description": "Bulbs on each string."
+   },
+   {
+    "name": "strings",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/hanging-lights.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "harp-strings",
   "section": "laboratory",
   "file": "laboratory/harp-strings.tsx",
@@ -7394,6 +7556,60 @@
   ]
  },
  {
+  "slug": "jelly-friend",
+  "section": "laboratory",
+  "file": "laboratory/jelly-friend.tsx",
+  "name": "JellyFriend",
+  "title": "Jelly Friend",
+  "category": "Physics",
+  "description": "A soft square with a face. Pull a corner, throw it at a wall, and it always comes back to itself.",
+  "tags": [
+   "skia",
+   "physics",
+   "gesture"
+  ],
+  "keep": "pulling every point toward the resting shape, turned to match, instead of using hundreds of springs",
+  "lines": 184,
+  "props": [
+   {
+    "name": "stiffness",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "Higher springs back faster."
+   },
+   {
+    "name": "gravity",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/jelly-friend.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "jelly-tab-bar",
   "section": "laboratory",
   "file": "laboratory/jelly-tab-bar.tsx",
@@ -7471,6 +7687,60 @@
   ],
   "files": [
    "laboratory/kaleidoscope.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "life-grid",
+  "section": "laboratory",
+  "file": "laboratory/life-grid.tsx",
+  "name": "LifeGrid",
+  "title": "Life Grid",
+  "category": "Physics",
+  "description": "Cells that live, breed and die by two short rules. Draw a few more and see what they become.",
+  "tags": [
+   "skia",
+   "simulation",
+   "touch"
+  ],
+  "keep": "the age of every cell, which gives the pattern its color",
+  "lines": 116,
+  "props": [
+   {
+    "name": "speed",
+    "type": "number",
+    "required": false,
+    "default": "8",
+    "description": "Steps each second."
+   },
+   {
+    "name": "cell",
+    "type": "number",
+    "required": false,
+    "default": "15",
+    "description": "Size of a cell in points."
+   }
+  ],
+  "files": [
+   "laboratory/life-grid.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -8094,6 +8364,60 @@
   ]
  },
  {
+  "slug": "newton-cradle",
+  "section": "laboratory",
+  "file": "laboratory/newton-cradle.tsx",
+  "name": "NewtonCradle",
+  "title": "Newton Cradle",
+  "category": "Physics",
+  "description": "Lift one ball, or three, and let go. The same number swings out on the other side.",
+  "tags": [
+   "skia",
+   "physics",
+   "gesture"
+  ],
+  "keep": "swapping speeds on contact, the way equal weights do",
+  "lines": 122,
+  "props": [
+   {
+    "name": "balls",
+    "type": "number",
+    "required": false,
+    "default": "5",
+    "description": ""
+   },
+   {
+    "name": "keep",
+    "type": "number",
+    "required": false,
+    "default": "0.96",
+    "description": "Swing kept after a second, 0.8 to 1."
+   }
+  ],
+  "files": [
+   "laboratory/newton-cradle.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "notice-stack",
   "section": "laboratory",
   "file": "laboratory/notice-stack.tsx",
@@ -8140,6 +8464,53 @@
    "react-native-reanimated",
    "react-native-safe-area-context",
    "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "open-sea",
+  "section": "laboratory",
+  "file": "laboratory/open-sea.tsx",
+  "name": "OpenSea",
+  "title": "Open Sea",
+  "category": "Light",
+  "description": "Waves out to the horizon. Drag the sun down and the whole sky goes with it.",
+  "tags": [
+   "shader",
+   "water",
+   "gesture"
+  ],
+  "keep": "the sky colors coming from the height of the sun",
+  "lines": 94,
+  "props": [
+   {
+    "name": "swell",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "Height of the waves."
+   }
+  ],
+  "files": [
+   "laboratory/open-sea.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
    "react-native-worklets"
   ]
  },
@@ -8895,6 +9266,60 @@
   ]
  },
  {
+  "slug": "sand-box",
+  "section": "laboratory",
+  "file": "laboratory/sand-box.tsx",
+  "name": "SandBox",
+  "title": "Sand Box",
+  "category": "Physics",
+  "description": "Pour colored sand with a finger. It piles up, slides and settles one grain at a time.",
+  "tags": [
+   "skia",
+   "simulation",
+   "touch"
+  ],
+  "keep": "reading the grid from the bottom up, so no grain falls twice in one step",
+  "lines": 129,
+  "props": [
+   {
+    "name": "grain",
+    "type": "number",
+    "required": false,
+    "default": "7",
+    "description": "Size of a grain in points."
+   },
+   {
+    "name": "pour",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "How wide the pour is, in grains."
+   }
+  ],
+  "files": [
+   "laboratory/sand-box.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "scene-dissolve",
   "section": "laboratory",
   "file": "laboratory/scene-dissolve.tsx",
@@ -9003,6 +9428,53 @@
    "react-native-gesture-handler",
    "react-native-reanimated",
    "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "shatter-glass",
+  "section": "laboratory",
+  "file": "laboratory/shatter-glass.tsx",
+  "name": "ShatterGlass",
+  "title": "Shatter Glass",
+  "category": "Physics",
+  "description": "Tap the picture. It cracks from your finger outward and falls away to show the one behind.",
+  "tags": [
+   "skia",
+   "particles",
+   "touch"
+  ],
+  "keep": "the pieces nearest the finger going first",
+  "lines": 129,
+  "props": [
+   {
+    "name": "spokes",
+    "type": "number",
+    "required": false,
+    "default": "13",
+    "description": "Cracks running out from the finger."
+   }
+  ],
+  "files": [
+   "laboratory/shatter-glass.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
    "react-native-worklets"
   ]
  },
@@ -9982,6 +10454,53 @@
    "react-native-gesture-handler",
    "react-native-reanimated",
    "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "tiny-planet",
+  "section": "laboratory",
+  "file": "laboratory/tiny-planet.tsx",
+  "name": "TinyPlanet",
+  "title": "Tiny Planet",
+  "category": "Space",
+  "description": "Seas, deserts, ice and weather, all made up on the spot. Drag to turn it, tap for another world.",
+  "tags": [
+   "shader",
+   "3d",
+   "gesture"
+  ],
+  "keep": "the clouds moving a little faster than the ground",
+  "lines": 89,
+  "props": [
+   {
+    "name": "sea",
+    "type": "number",
+    "required": false,
+    "default": "0.5",
+    "description": "How much of it is water, 0 to 1."
+   }
+  ],
+  "files": [
+   "laboratory/tiny-planet.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
    "react-native-worklets"
   ]
  },
