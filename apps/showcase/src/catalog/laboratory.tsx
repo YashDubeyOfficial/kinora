@@ -92,6 +92,19 @@ import { HangingLights } from '@kinora/ui/laboratory/hanging-lights';
 import { NewtonCradle } from '@kinora/ui/laboratory/newton-cradle';
 import { DominoRun } from '@kinora/ui/laboratory/domino-run';
 import { JellyFriend } from '@kinora/ui/laboratory/jelly-friend';
+import { TwistCube } from '@kinora/ui/laboratory/twist-cube';
+import { LightningArc } from '@kinora/ui/laboratory/lightning-arc';
+import { MoonPhase } from '@kinora/ui/laboratory/moon-phase';
+import { SoapBubbles } from '@kinora/ui/laboratory/soap-bubbles';
+import { GearTrain } from '@kinora/ui/laboratory/gear-train';
+import { StackTower } from '@kinora/ui/laboratory/stack-tower';
+import { MemoryMatch } from '@kinora/ui/laboratory/memory-match';
+import { CardFan } from '@kinora/ui/laboratory/card-fan';
+import { ReceiptPrinter } from '@kinora/ui/laboratory/receipt-printer';
+import { WordSphere } from '@kinora/ui/laboratory/word-sphere';
+import { VinylDeck } from '@kinora/ui/laboratory/vinyl-deck';
+import { CurveEditor } from '@kinora/ui/laboratory/curve-editor';
+import { SnowGlobe } from '@kinora/ui/laboratory/snow-globe';
 import type { Control, Demo } from './types';
 
 const range = (name: string, min: number, max: number, value: number, step = 1): Control => ({ type: 'number', name, min, max, step, value });
@@ -203,4 +216,17 @@ export const laboratory: Demo[] = [
   lab('newton-cradle', NewtonCradle, { controls: [range('balls', 3, 8, 5), range('keep', 0.8, 1, 0.96, 0.01)] }),
   lab('domino-run', DominoRun, { controls: [range('count', 8, 18, 13), range('shelves', 2, 6, 4)] }),
   lab('jelly-friend', JellyFriend, { controls: [range('stiffness', 0.3, 3, 1, 0.1), range('gravity', 0, 2, 1, 0.1)] }),
+  lab('twist-cube', TwistCube, { controls: [range('speed', 1, 10, 4), range('turns', 4, 30, 14)] }),
+  lab('lightning-arc', LightningArc, { ink: 'light', controls: [range('wander', 0.2, 2, 1, 0.1), range('branches', 0, 10, 5)] }),
+  lab('moon-phase', MoonPhase, { ink: 'light' }),
+  lab('soap-bubbles', SoapBubbles, { ink: 'light', controls: [range('lift', 0, 3, 1, 0.1)] }),
+  lab('gear-train', GearTrain),
+  lab('stack-tower', StackTower, { controls: [range('speed', 0.4, 2.5, 1, 0.1)] }),
+  lab('memory-match', MemoryMatch),
+  lab('card-fan', CardFan),
+  lab('receipt-printer', ReceiptPrinter),
+  lab('word-sphere', WordSphere, { controls: [range('speed', 0, 4, 1, 0.1)] }),
+  lab('vinyl-deck', VinylDeck, { controls: [range('rpm', 0, 78, 33)] }),
+  lab('curve-editor', CurveEditor, { controls: [range('seconds', 0.4, 4, 1.4, 0.1)] }),
+  lab('snow-globe', SnowGlobe, { controls: [range('flakes', 60, 400, 220, 10)] }),
 ];

@@ -6219,6 +6219,62 @@
   ]
  },
  {
+  "slug": "card-fan",
+  "section": "laboratory",
+  "file": "laboratory/card-fan.tsx",
+  "name": "CardFan",
+  "title": "Card Fan",
+  "category": "Interface",
+  "description": "A hand of cards. Slide a thumb across to lift one, then flick it up onto the table.",
+  "tags": [
+   "cards",
+   "gesture",
+   "spring"
+  ],
+  "keep": "the neighbours making room for the card you are over",
+  "lines": 115,
+  "props": [
+   {
+    "name": "cards",
+    "type": "FanCard[]",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "onPlay",
+    "type": "(card: FanCard) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/card-fan.tsx",
+   "components/icon.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "clock-picker",
   "section": "laboratory",
   "file": "laboratory/clock-picker.tsx",
@@ -6502,6 +6558,72 @@
    "@shopify/react-native-skia",
    "react-native-gesture-handler",
    "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "curve-editor",
+  "section": "laboratory",
+  "file": "laboratory/curve-editor.tsx",
+  "name": "CurveEditor",
+  "title": "Curve Editor",
+  "category": "Controls",
+  "description": "Shape an easing curve by its two handles and watch it drive something. The numbers are ready to paste.",
+  "tags": [
+   "skia",
+   "easing",
+   "tool"
+  ],
+  "keep": "the line of ghosts, which shows the speed even when nothing moves",
+  "lines": 146,
+  "props": [
+   {
+    "name": "curve",
+    "type": "Curve",
+    "required": false,
+    "default": "[0.6, 0, 0.1, 1]",
+    "description": ""
+   },
+   {
+    "name": "seconds",
+    "type": "number",
+    "required": false,
+    "default": "1.4",
+    "description": "Length of one run in seconds."
+   },
+   {
+    "name": "onChange",
+    "type": "(curve: Curve) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/curve-editor.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
    "react-native-worklets"
   ]
  },
@@ -7195,6 +7317,53 @@
   ]
  },
  {
+  "slug": "gear-train",
+  "section": "laboratory",
+  "file": "laboratory/gear-train.tsx",
+  "name": "GearTrain",
+  "title": "Gear Train",
+  "category": "Physics",
+  "description": "Turn any gear and the whole chain answers, big ones slowly and small ones fast.",
+  "tags": [
+   "skia",
+   "gesture",
+   "mechanics"
+  ],
+  "keep": "working out each gear from the one before it, so the teeth always meet",
+  "lines": 135,
+  "props": [
+   {
+    "name": "teeth",
+    "type": "number[]",
+    "required": false,
+    "default": null,
+    "description": "Teeth on each gear, 4 to 6 gears look best."
+   }
+  ],
+  "files": [
+   "laboratory/gear-train.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "halftone",
   "section": "laboratory",
   "file": "laboratory/halftone.tsx",
@@ -7763,6 +7932,60 @@
   ]
  },
  {
+  "slug": "lightning-arc",
+  "section": "laboratory",
+  "file": "laboratory/lightning-arc.tsx",
+  "name": "LightningArc",
+  "title": "Lightning Arc",
+  "category": "Light",
+  "description": "Two metal balls with a current between them. Pull them apart until it lets go.",
+  "tags": [
+   "skia",
+   "touch",
+   "glow"
+  ],
+  "keep": "splitting each stretch in half and nudging the middle, which is where the shape comes from",
+  "lines": 143,
+  "props": [
+   {
+    "name": "wander",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "How far off the straight line it wanders."
+   },
+   {
+    "name": "branches",
+    "type": "number",
+    "required": false,
+    "default": "5",
+    "description": "Side branches."
+   }
+  ],
+  "files": [
+   "laboratory/lightning-arc.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "like-burst",
   "section": "laboratory",
   "file": "laboratory/like-burst.tsx",
@@ -8084,6 +8307,65 @@
   ]
  },
  {
+  "slug": "memory-match",
+  "section": "laboratory",
+  "file": "laboratory/memory-match.tsx",
+  "name": "MemoryMatch",
+  "title": "Memory Match",
+  "category": "Interface",
+  "description": "Sixteen cards, eight pairs. They deal themselves in, flip with weight and hop when you find two.",
+  "tags": [
+   "game",
+   "3d",
+   "spring"
+  ],
+  "keep": "swapping faces at the exact moment the card is edge on",
+  "lines": 118,
+  "props": [
+   {
+    "name": "icons",
+    "type": "IconName[]",
+    "required": false,
+    "default": null,
+    "description": "Eight icons, one for each pair."
+   },
+   {
+    "name": "onWin",
+    "type": "(tries: number) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/memory-match.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "merge-tiles",
   "section": "laboratory",
   "file": "laboratory/merge-tiles.tsx",
@@ -8342,6 +8624,60 @@
   ],
   "files": [
    "laboratory/mood-slider.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "moon-phase",
+  "section": "laboratory",
+  "file": "laboratory/moon-phase.tsx",
+  "name": "MoonPhase",
+  "title": "Moon Phase",
+  "category": "Space",
+  "description": "Drag through the month and the shadow crosses a cratered moon, with the right name for each night.",
+  "tags": [
+   "shader",
+   "gesture",
+   "date"
+  ],
+  "keep": "the faint light on the dark side, which makes a thin moon look real",
+  "lines": 99,
+  "props": [
+   {
+    "name": "night",
+    "type": "number",
+    "required": false,
+    "default": "10",
+    "description": "Night of the month to open on, 0 to 29."
+   },
+   {
+    "name": "onChange",
+    "type": "(night: number, name: string) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/moon-phase.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -9079,6 +9415,74 @@
    "react-native-gesture-handler",
    "react-native-reanimated",
    "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "receipt-printer",
+  "section": "laboratory",
+  "file": "laboratory/receipt-printer.tsx",
+  "name": "ReceiptPrinter",
+  "title": "Receipt Printer",
+  "category": "Interface",
+  "description": "Prints line by line with the small stops of a real one. Pull the paper down to tear it off.",
+  "tags": [
+   "gesture",
+   "commerce",
+   "layout"
+  ],
+  "keep": "the stops between lines, because a smooth slide does not feel printed",
+  "lines": 114,
+  "props": [
+   {
+    "name": "shop",
+    "type": "string",
+    "required": false,
+    "default": "'Corner Bakery'",
+    "description": ""
+   },
+   {
+    "name": "items",
+    "type": "{ name: string; price: number }[]",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "required": false,
+    "default": "'$'",
+    "description": ""
+   },
+   {
+    "name": "onTear",
+    "type": "() => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/receipt-printer.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
    "react-native-worklets"
   ]
  },
@@ -9870,6 +10274,100 @@
   ]
  },
  {
+  "slug": "snow-globe",
+  "section": "laboratory",
+  "file": "laboratory/snow-globe.tsx",
+  "name": "SnowGlobe",
+  "title": "Snow Globe",
+  "category": "Physics",
+  "description": "A small house under glass. Shake it by dragging and the snow takes its time coming down.",
+  "tags": [
+   "skia",
+   "particles",
+   "gesture"
+  ],
+  "keep": "the snow feeling the movement of the globe, not of the finger",
+  "lines": 162,
+  "props": [
+   {
+    "name": "flakes",
+    "type": "number",
+    "required": false,
+    "default": "220",
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/snow-globe.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "soap-bubbles",
+  "section": "laboratory",
+  "file": "laboratory/soap-bubbles.tsx",
+  "name": "SoapBubbles",
+  "title": "Soap Bubbles",
+  "category": "Liquid",
+  "description": "Bubbles with oil-slick skins drift upward. Touch one to pop it, hold empty air to blow another.",
+  "tags": [
+   "shader",
+   "touch",
+   "light"
+  ],
+  "keep": "the color following the thickness of the skin, thin at the top and thick at the bottom",
+  "lines": 130,
+  "props": [
+   {
+    "name": "lift",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "Speed upward."
+   }
+  ],
+  "files": [
+   "laboratory/soap-bubbles.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "soft-solids",
   "section": "laboratory",
   "file": "laboratory/soft-solids.tsx",
@@ -10096,6 +10594,60 @@
   ],
   "files": [
    "laboratory/split-flap.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "stack-tower",
+  "section": "laboratory",
+  "file": "laboratory/stack-tower.tsx",
+  "name": "StackTower",
+  "title": "Stack Tower",
+  "category": "Physics",
+  "description": "Tap to drop each slab. Whatever hangs over the edge is cut off, so the tower only gets thinner.",
+  "tags": [
+   "skia",
+   "game",
+   "touch"
+  ],
+  "keep": "the small kindness of snapping when a drop is almost perfect",
+  "lines": 167,
+  "props": [
+   {
+    "name": "speed",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": ""
+   },
+   {
+    "name": "onEnd",
+    "type": "(floors: number) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/stack-tower.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
@@ -10559,6 +11111,112 @@
   ]
  },
  {
+  "slug": "twist-cube",
+  "section": "laboratory",
+  "file": "laboratory/twist-cube.tsx",
+  "name": "TwistCube",
+  "title": "Twist Cube",
+  "category": "Space",
+  "description": "The puzzle cube, playable. Tap a face to turn it, drag to look round the back, or let it solve itself.",
+  "tags": [
+   "skia",
+   "3d",
+   "game"
+  ],
+  "keep": "drawing one layer at a time, back to front, so a turning layer never cuts through the rest",
+  "lines": 193,
+  "props": [
+   {
+    "name": "speed",
+    "type": "number",
+    "required": false,
+    "default": "4",
+    "description": "Quarter turns each second."
+   },
+   {
+    "name": "turns",
+    "type": "number",
+    "required": false,
+    "default": "14",
+    "description": "Turns made by Mix."
+   }
+  ],
+  "files": [
+   "laboratory/twist-cube.tsx",
+   "components/button.tsx",
+   "components/icon.tsx",
+   "components/shared.tsx",
+   "components/spinner.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "vinyl-deck",
+  "section": "laboratory",
+  "file": "laboratory/vinyl-deck.tsx",
+  "name": "VinylDeck",
+  "title": "Vinyl Deck",
+  "category": "Controls",
+  "description": "Put a finger on the record and it stops dead. Push it round, let go, and it finds its speed again.",
+  "tags": [
+   "skia",
+   "music",
+   "gesture"
+  ],
+  "keep": "the light staying still while the label turns, which is what makes it look like vinyl",
+  "lines": 126,
+  "props": [
+   {
+    "name": "rpm",
+    "type": "number",
+    "required": false,
+    "default": "33",
+    "description": "Turns each minute."
+   }
+  ],
+  "files": [
+   "laboratory/vinyl-deck.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "voice-orb",
   "section": "laboratory",
   "file": "laboratory/voice-orb.tsx",
@@ -10731,6 +11389,67 @@
   ],
   "files": [
    "laboratory/wave-field.tsx",
+   "laboratory/kit.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/skia.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "@shopify/react-native-skia",
+   "react-native-gesture-handler",
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "word-sphere",
+  "section": "laboratory",
+  "file": "laboratory/word-sphere.tsx",
+  "name": "WordSphere",
+  "title": "Word Sphere",
+  "category": "Space",
+  "description": "Words spread over an unseen ball. Spin it, and tap the ones you care about.",
+  "tags": [
+   "3d",
+   "text",
+   "gesture"
+  ],
+  "keep": "real text for every word, so it stays sharp and screen readers can reach it",
+  "lines": 64,
+  "props": [
+   {
+    "name": "words",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "speed",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": "Turns by itself at this speed."
+   },
+   {
+    "name": "onChange",
+    "type": "(picked: string[]) => void",
+    "required": false,
+    "default": null,
+    "description": ""
+   }
+  ],
+  "files": [
+   "laboratory/word-sphere.tsx",
    "laboratory/kit.tsx",
    "design/animations.ts",
    "design/color.ts",
