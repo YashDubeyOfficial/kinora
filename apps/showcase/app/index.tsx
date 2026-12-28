@@ -80,13 +80,13 @@ export default function Home() {
         <Band section="laboratory">
           <XStack flexDirection={gtMd ? 'row' : 'column'} gap="4">
             <View flex={gtMd ? 1 : undefined} h={gtMd ? 420 : 340} rounded="7" overflow="hidden" borderWidth={1} borderColor="border-color"><Metaballs radius={54} /></View>
-            <View flex={gtMd ? 1.15 : undefined}><Wall items={['soft-solids', 'cloth', 'holo-card', 'star-warp', 'ribbon-knot', 'water-ripple']} section="laboratory" columns={gtMd ? 3 : 2} height={gtMd ? 202 : 130} /></View>
+            <View flex={gtMd ? 1.15 : undefined}><Wall items={['black-hole', 'cloth', 'kaleidoscope', 'campfire', 'ribbon-knot', 'voice-orb']} section="laboratory" columns={gtMd ? 3 : 2} height={gtMd ? 202 : 130} /></View>
           </XStack>
         </Band>
 
         <Band section="components"><Repaint wide={gtMd} /></Band>
 
-        <Band section="templates"><Wall items={inSection('templates').map((i) => i.slug)} section="templates" columns={gtMd ? 3 : 2} height={gtMd ? 270 : 140} titled /></Band>
+        <Band section="templates"><Wall items={['travel-onboarding', 'wallet-home', 'music-player', 'health-rings', 'weather-today', 'product-page', 'focus-timer', 'habit-garden']} section="templates" columns={gtMd ? 4 : 2} titled /></Band>
 
         <YStack gap="5">
           <Heading level={2}>Three ways to take one home</Heading>
@@ -133,14 +133,14 @@ function Band({ section, children }: { section: Section; children: React.ReactNo
   );
 }
 
-function Wall({ items, section, columns, height, titled = false }: { items: string[]; section: Section; columns: number; height: number; titled?: boolean }) {
+function Wall({ items, section, columns, height, titled = false }: { items: string[]; section: Section; columns: number; height?: number; titled?: boolean }) {
   const all = inSection(section);
   const found = items.map((slug) => all.find((i) => i.slug === slug)).filter((i): i is CatalogItem => !!i);
   return (
     <XStack flexWrap="wrap" m={-8}>
       {found.map((item) => (
         <LinkBox key={item.slug} href={hrefFor(item)} w={`${100 / columns}%`} p={8} gap="2" accessibilityLabel={item.title}>
-          <View h={height} rounded="6" overflow="hidden" bg="color-3" borderWidth={1} borderColor="border-color hover:accent-9">
+          <View h={height} aspectRatio={height ? undefined : 0.5} rounded="6" overflow="hidden" bg="color-3" borderWidth={1} borderColor="border-color hover:accent-9">
             {thumbs[item.slug] ? <Image source={thumbs[item.slug]} accessibilityIgnoresInvertColors style={{ width: '100%', height: '100%' }} resizeMode="cover" /> : null}
           </View>
           {titled ? <Text fontWeight="600" fontSize="3">{item.title}</Text> : null}

@@ -11,6 +11,8 @@ export default function SectionPage() {
   const meta = sections.find((s) => s.id === section);
   useTitle(`${meta?.title ?? 'Not found'} | Kinora`);
   if (!meta) return <Missing />;
+  // Whole screens read better side by side than one or two to a heading.
+  const groups: [string | null, ReturnType<typeof inSection>][] = meta.id === 'templates' ? [[null, inSection(meta.id)]] : byCategory(inSection(meta.id));
   return (
     <Page wide>
       <YStack gap="2" mb="6">
@@ -18,9 +20,9 @@ export default function SectionPage() {
         <Paragraph fontSize="5">{meta.blurb}</Paragraph>
       </YStack>
       <YStack gap="7">
-        {byCategory(inSection(meta.id)).map(([category, items]) => (
-          <YStack key={category} gap="3">
-            <Heading level={4}>{category}</Heading>
+        {groups.map(([category, items]) => (
+          <YStack key={category ?? 'all'} gap="3">
+            {category ? <Heading level={4}>{category}</Heading> : null}
             <XStack flexWrap="wrap" rowGap="3" mx="-2">
               {items.map((i) => <ItemCard key={i.slug} item={i} />)}
             </XStack>

@@ -11,12 +11,16 @@ import { chromium } from 'playwright-core';
 const app = join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), 'apps/showcase');
 const out = join(app, 'assets/thumbs');
 const base = process.env.BASE ?? 'http://localhost:8081';
-const all = JSON.parse(readFileSync(join(app, 'src/generated/registry.json'), 'utf8')).map((i) => i.slug);
+const items = JSON.parse(readFileSync(join(app, 'src/generated/registry.json'), 'utf8'));
+const all = items.map((i) => i.slug);
+// Templates are whole screens, so their stills are too.
+const tall = new Set(items.filter((i) => i.section === 'templates').map((i) => i.slug));
 const only = process.argv.slice(2);
 const queue = only.length ? only : [...all];
 mkdirSync(out, { recursive: true });
 
 const VIEW = { width: 390, height: 640 };
+const SCREEN = { width: 390, height: 780 };
 const SHOT = { x: 0, y: (VIEW.height - 325) / 2, width: 390, height: 325 };
 const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] });
 let failed = 0;
@@ -24,9 +28,11 @@ await Promise.all(Array.from({ length: 4 }, async () => {
   const page = await browser.newPage({ viewport: VIEW, deviceScaleFactor: 1.25 });
   for (let slug = queue.shift(); slug; slug = queue.shift()) {
     try {
+      const whole = tall.has(slug);
+      await page.setViewportSize(whole ? SCREEN : VIEW);
       await page.goto(`${base}/preview/${slug}`, { waitUntil: 'load' });
       await page.waitForTimeout(3600);
-      await page.screenshot({ path: join(out, `${slug}.jpg`), type: 'jpeg', quality: 82, clip: SHOT });
+      await page.screenshot({ path: join(out, `${slug}.jpg`), type: 'jpeg', quality: 82, clip: whole ? { x: 0, y: 0, ...SCREEN } : SHOT });
     } catch (error) {
       failed++;
       console.error(`${slug}: ${error.message.split('\n')[0]}`);
