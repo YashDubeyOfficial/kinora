@@ -33,8 +33,28 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       await page.goto(`${base}/preview/${slug}`, { waitUntil: 'load' });
       await page.waitForTimeout(3600);
       // The dev server draws its own badge over the page.
-      await page.addStyleTag({ content: '#error-toast, body > div:not(#root) { display: none !important; }' });
-      await page.screenshot({ path: join(out, `${slug}.jpg`), type: 'jpeg', quality: 82, clip: whole ? { x: 0, y: 0, ...SCREEN } : SHOT });
+      await page.addStyleTag({ content: '#error-toast, body > :not(#root) { display: none !important; }' });
+      // Something a little taller than a card is taken from further away, so nothing is cut off. Long lists stay close up.
+      const tallness = whole ? 0 : await page.evaluate(() => {
+        const list = [...document.querySelectorAll('#root *')].find((el) => getComputedStyle(el).overflowY === 'auto' && el.clientHeight === innerHeight);
+        return list?.firstElementChild?.firstElementChild?.getBoundingClientRect().height ?? 0;
+      });
+      const far = tallness + 24 > SHOT.height && tallness < 560;
+      let clip = whole ? { x: 0, y: 0, ...SCREEN } : SHOT;
+      if (far) {
+        const height = Math.ceil(tallness + 24);
+        clip = { x: 0, y: 0, width: Math.ceil(height * 1.2), height };
+        await page.setViewportSize({ width: clip.width, height });
+        await page.evaluate(() => {
+          const root = document.querySelector('#root');
+          let paint = root;
+          while (paint && /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(paint).backgroundColor)) paint = paint.firstElementChild;
+          document.body.style.backgroundColor = getComputedStyle(paint ?? root).backgroundColor;
+          Object.assign(root.style, { width: '390px', margin: '0 auto' });
+        });
+        await page.waitForTimeout(1600);
+      }
+      await page.screenshot({ path: join(out, `${slug}.jpg`), type: 'jpeg', quality: 82, clip });
     } catch (error) {
       failed++;
       console.error(`${slug}: ${error.message.split('\n')[0]}`);

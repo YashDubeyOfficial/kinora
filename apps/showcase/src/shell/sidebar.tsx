@@ -52,11 +52,24 @@ function groupsFor(path: string): string[] {
 const withOpen = (state: OpenState, keys: string[]) => (keys.every((k) => state[k]) ? state : { ...state, ...Object.fromEntries(keys.map((k) => [k, true])) });
 
 /** Browse everything. The section you are in opens by itself, and the others stay as you left them. */
-export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+export function Sidebar({ branded, onNavigate }: { branded?: boolean; onNavigate?: () => void }) {
   const path = usePathname();
   const theme = useTheme();
   const { fonts } = useConfig();
   const [query, setQuery] = useState('');
+  const search = useRef<React.ComponentRef<typeof TextInput>>(null);
+  // Command or Control with K, or a slash, starts a search from anywhere on the page.
+  useEffect(() => {
+    if (!isWeb) return;
+    const onKey = (e: KeyboardEvent) => {
+      const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+      if (!((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing))) return;
+      e.preventDefault();
+      search.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [open, setOpen] = useState<OpenState>(() => withOpen((remembered ??= restore()), groupsFor(path)));
   const toggle = (key: string) => setOpen((o) => ({ ...o, [key]: !o[key] }));
 
@@ -97,14 +110,17 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <YStack flex={1} bg="background">
-      <XStack px="4" h={60} items="center">
-        <LinkBox href="/" onNavigate={onNavigate} accessibilityLabel="Kinora home">
-          <Wordmark />
-        </LinkBox>
-      </XStack>
-      <XStack mx="3" mb="3" px="2.5" h={36} items="center" gap="2" rounded="3" bg="color-3">
+      {branded ? (
+        <XStack px="4" h={60} items="center">
+          <LinkBox href="/" onNavigate={onNavigate} accessibilityLabel="Kinora home">
+            <Wordmark />
+          </LinkBox>
+        </XStack>
+      ) : null}
+      <XStack mx="3" mt={branded ? undefined : '3'} mb="3" px="2.5" h={36} items="center" gap="2" rounded="3" bg="color-3">
         <Icon name="search" size={15} color="muted" />
         <TextInput
+          ref={search}
           value={query}
           onChangeText={setQuery}
           placeholder={`Search ${catalog.length} items`}
@@ -116,6 +132,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <View w={24} h={24} items="center" justify="center" rounded="2" bg="transparent hover:color-4" onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel="Clear search">
             <Icon name="close" size={13} color="muted" />
           </View>
+        ) : isWeb && !branded ? (
+          <Text fontSize="2" color="muted">/</Text>
         ) : null}
       </XStack>
       <RNView ref={frame} collapsable={false} style={{ flex: 1 }}>

@@ -20,6 +20,16 @@ const SWING = 12.5;
 const TRAIL = 32;
 
 type Pose = Settings['fold'];
+
+interface FoldStageProps {
+  ink?: Demo['ink'];
+  /** Starts here and keeps its own state, apart from what the visitor chose for the previews. */
+  begin?: Pose;
+  /** The most room it may take from top to bottom. The window decides when it is left out. */
+  tall?: number;
+  children: ReactNode;
+}
+
 const poseOf = (angle: number, outside: boolean): Pose => (outside ? 'folded' : angle >= FLAT ? 'open' : 'half');
 
 /**
@@ -28,8 +38,11 @@ const poseOf = (angle: number, outside: boolean): Pose => (outside ? 'folded' : 
  * shows on one half and a synced copy on the other, and the live half is the one
  * under the pointer.
  */
-export function FoldStage({ ink, children }: { ink?: Demo['ink']; children: ReactNode }) {
-  const { turned, fold, set } = useSettings();
+export function FoldStage({ ink, begin, tall, children }: FoldStageProps) {
+  const settings = useSettings();
+  const [own, setOwn] = useState({ turned: false, fold: begin ?? 'open' });
+  const { turned, fold } = begin ? own : settings;
+  const set = begin ? (patch: Partial<typeof own>) => setOwn((o) => ({ ...o, ...patch })) : settings.set;
   const [room, setRoom] = useState(0);
   const [outside, setOutside] = useState(fold === 'folded');
   const [hinge, setHinge] = useState(HINGES[fold]);
@@ -44,7 +57,7 @@ export function FoldStage({ ink, children }: { ink?: Demo['ink']; children: Reac
   const upright = !turned;
   const [width, height] = upright ? [HALF * 2, TALL] : [TALL, HALF * 2];
   const [across, along] = upright ? [width + SIDE, height + ROOM] : [width + ROOM, height + SIDE];
-  const scale = useFit(across, along, room);
+  const scale = useFit(across, along, room, tall);
 
   const paint = useCallback(() => {
     const s = state.current;
@@ -283,6 +296,8 @@ export function FoldStage({ ink, children }: { ink?: Demo['ink']; children: Reac
         </div>
       </div>
       <FoldBar
+        turned={turned}
+        onTurn={() => set({ turned: !turned })}
         slider={hold('slider')}
         start={start}
         value={pose}

@@ -263,10 +263,7 @@ export function ItemCard({ item }: { item: CatalogItem }) {
   return (
     <LinkBox href={hrefFor(item)} width={gtLg ? '25%' : gtSm ? '33.33%' : '50%'} gap="2.5" p="2" rounded="6" bg="transparent hover:color-2 press:color-3">
       <Thumb item={item} />
-      <YStack px="1.5" pb="1.5">
-        <Text fontSize="4" fontWeight="600">{item.title}</Text>
-        <Text fontSize="2" color="muted">{item.category}</Text>
-      </YStack>
+      <Text fontSize="4" fontWeight="600" px="1.5" pb="1.5">{item.title}</Text>
     </LinkBox>
   );
 }

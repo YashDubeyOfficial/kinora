@@ -13,7 +13,7 @@ import { Switch } from '@kinora/ui/components/switch';
 import { createThemes, DEFAULT_ACCENT, Heading, Mono, Paragraph, Surface, Text, Theme, useMedia, View, XStack, YStack } from '@kinora/ui/design';
 import { Metaballs } from '@kinora/ui/laboratory/metaballs';
 import { FlipReel } from '@kinora/ui/motion/flip-reel';
-import { catalog, inSection, sections, type Section } from '@/catalog';
+import { catalog, inSection, type Section } from '@/catalog';
 import { BirdFrame, FILM } from '@/catalog/art';
 import { platforms, trend } from '@/catalog/data';
 import { thumbs } from '@/generated/thumbs';
@@ -21,10 +21,11 @@ import { brand } from '@/lib/brand';
 import { Dressed } from '@/lib/settings';
 import { CopyButton } from '@/shell/copy-button';
 import { defaultsOf } from '@/shell/knobs';
+import { FoldStage } from '@/shell/fold-stage';
 import { LinkBox } from '@/shell/link';
 import { Phone, Screen } from '@/shell/phone';
 import { Swatches } from '@/shell/theme-bar';
-import { useTitle, webStyle } from '@/shell/web';
+import { isWeb, useTitle, webStyle } from '@/shell/web';
 import { WhenSeen } from '@/shell/when-seen';
 
 // Lines of even length, where the browser can work them out.
@@ -40,6 +41,11 @@ export default function Home() {
     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
       <Hero />
       <View w="100%" maxW={1200} self="center" px="3 gtMd:6" gap="3 gtMd:4">
+        {isWeb ? (
+          <Tile href="/docs/foldables" link="How it adapts" title="Made to fold." body="Drag the slider to close the phone. Screens split into two panes, stay clear of the hinge and keep your place.">
+            <View w="100%" px="2 gtMd:6" pb="6"><WhenSeen height={gtMd ? 660 : 420}><Folding /></WhenSeen></View>
+          </Tile>
+        ) : null}
         <Tile section="charts" title="Charts you can touch." body="Slide a finger along any of them and the numbers follow.">
           <View w="100%" maxW={880} px="4 gtMd:7" pb="6"><Dressed id="home"><AreaChart data={trend(3)} x="month" series={platforms} height={gtMd ? 320 : 240} /></Dressed></View>
         </Tile>
@@ -123,8 +129,19 @@ function More({ href, ink = 'color', children }: { href: string; ink?: string; c
   );
 }
 
+/** A template on the foldable, half open so the hinge is the first thing you see. */
+function Folding() {
+  const item = catalog.find((i) => i.slug === 'sales-dashboard');
+  const screen = useMemo(() => item?.demo.render(defaultsOf(item.demo.controls), 0), [item]);
+  if (!item) return null;
+  return <Dressed id="home"><FoldStage begin="half" tall={600} ink={item.demo.ink}><Screen frame={item.demo.frame}>{screen}</Screen></FoldStage></Dressed>;
+}
+
 interface TileProps {
-  section: Section;
+  /** Links to the section, with its count. Give `href` and `link` for any other place. */
+  section?: Section;
+  href?: string;
+  link?: string;
   title: string;
   body: string;
   half?: boolean;
@@ -133,16 +150,15 @@ interface TileProps {
   children: ReactNode;
 }
 
-function Tile({ section, title, body, half, dark, children }: TileProps) {
+function Tile({ section, href, link, title, body, half, dark, children }: TileProps) {
   const { gtMd } = useMedia();
-  const name = sections.find((s) => s.id === section)!.title;
   const ink = dark ? { color: '#ffffff' } : undefined;
   return (
     <YStack flex={half && gtMd ? 1 : undefined} minW={0} items="center" justify="space-between" overflow="hidden" rounded="7" bg="color-3" gap="5" pt={gtMd ? '10' : '8'} style={dark ? { backgroundColor: NIGHT } : undefined}>
       <YStack items="center" gap="2" px="5">
         <Heading level={2} style={[{ ...centred, fontSize: gtMd ? (half ? 38 : 52) : 32, lineHeight: gtMd ? (half ? 43 : 56) : 36, letterSpacing: gtMd ? -1.5 : -1 }, ink]}>{title}</Heading>
         <Paragraph fontSize="5" maxW={460} style={[{ ...centred }, dark ? { color: '#b0b5bb' } : null]}>{body}</Paragraph>
-        <More href={`/${section}`} ink={dark ? '#ffffff' : undefined}>{`See all ${inSection(section).length} ${section === 'laboratory' ? 'experiments' : section === 'motion' ? 'motion pieces' : name.toLowerCase()}`}</More>
+        <More href={href ?? `/${section}`} ink={dark ? '#ffffff' : undefined}>{link ?? `See all ${inSection(section!).length} ${section === 'laboratory' ? 'experiments' : section === 'motion' ? 'motion pieces' : section}`}</More>
       </YStack>
       {children}
     </YStack>

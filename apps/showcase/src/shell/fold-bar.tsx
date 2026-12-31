@@ -1,9 +1,11 @@
-import { Text, useTheme, View, XStack } from '@kinora/ui/design';
-import { useSettings, type Settings } from '../lib/settings';
+import { Text, useMedia, useTheme, View, XStack } from '@kinora/ui/design';
+import type { Settings } from '../lib/settings';
 import { FoldButtons, TurnGlyph } from './fold-buttons';
 import { HINGES } from './phone';
 
 interface FoldBarProps {
+  turned: boolean;
+  onTurn: () => void;
   slider: (node: HTMLInputElement | null) => void;
   start: number;
   value: Settings['fold'];
@@ -15,19 +17,19 @@ interface FoldBarProps {
 }
 
 /** Everything that moves the foldable, in one bar under it: turn, three poses, and the hinge itself. */
-export function FoldBar({ slider, start, value, readout, onChoose, onDrag, onRelease }: FoldBarProps) {
-  const { turned, set } = useSettings();
+export function FoldBar({ turned, onTurn, slider, start, value, readout, onChoose, onDrag, onRelease }: FoldBarProps) {
   const theme = useTheme();
+  const { gtSm } = useMedia();
   const line = <View w={1} h={22} bg="color-6" />;
   return (
     <XStack items="center" justify="center" flexWrap="wrap" rowGap={4} columnGap={10} px="3" py="1.5" rounded="8" bg="background-strong" style={{ maxWidth: '100%', boxShadow: `0 0 0 1px ${theme['border-color']}, 0 10px 30px -14px ${theme['shadow-color']}` }}>
       <style>{css(theme.color ?? '#000', theme['color-6'] ?? '#ccc')}</style>
-      <View w={40} h={36} items="center" justify="center" rounded="full" bg="transparent hover:color-3" onPress={() => set({ turned: !turned })} accessibilityRole="button" accessibilityLabel="Turn the device" aria-pressed={turned}>
+      <View w={40} h={36} items="center" justify="center" rounded="full" bg="transparent hover:color-3" onPress={onTurn} accessibilityRole="button" accessibilityLabel="Turn the device" aria-pressed={turned}>
         <TurnGlyph color={theme.color ?? '#000'} />
       </View>
       {line}
       <FoldButtons value={value} onChange={onChoose} />
-      {line}
+      {gtSm ? line : null}
       <XStack items="center" gap="2.5" pl="1">
         <input
           ref={slider}

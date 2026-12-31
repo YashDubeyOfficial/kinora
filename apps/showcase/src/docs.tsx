@@ -129,7 +129,7 @@ export const docs: { slug: string; title: string; lead: string; body: () => Reac
     lead: 'Screens that open into two panes, keep clear of the fold, and remember what you were doing.',
     body: () => (
       <>
-        <P>Every template already does this. Open one, choose Foldable above the preview, then close, half open and turn it.</P>
+        <P>Every template already does this. Open one, choose Foldable above the preview, and drag the slider under the phone to open and close it. The buttons beside it go straight to closed, half open and flat, or turn the phone.</P>
         <Part title="Two panes">
           <P>Panes is one column on a phone and two on anything wider. The gap between them falls on the fold.</P>
           <CodeBlock title="mail.tsx" code={`import { Panes } from './kinora/components/panes';\n\n<Panes\n  first={<Inbox />}\n  second={<Message />}\n/>`} />

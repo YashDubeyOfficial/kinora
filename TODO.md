@@ -15,6 +15,6 @@
 
 - [x] Choose the preview device: phone, foldable or tablet
 - [x] Turn the preview between portrait and landscape
-- [x] Fold and unfold the preview, by dragging or with the buttons under it
+- [x] Fold and unfold the preview, with a slider for the hinge and buttons for closed, half open and flat
 - [x] Keep a color and font for each item, without changing the website
 - [x] Offer these on small windows too

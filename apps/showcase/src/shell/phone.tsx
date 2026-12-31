@@ -102,10 +102,10 @@ export function ViewOptions() {
 const AROUND = 246;
 
 /** How small a device is drawn so all of it can be seen at once. */
-export function useFit(width: number, height: number, room: number): number {
+export function useFit(width: number, height: number, room: number, most?: number): number {
   const { height: tall } = useWindowDimensions();
   if (!room) return 1;
-  return Math.min(1, room / width, Math.max(420, tall - AROUND) / height);
+  return Math.min(1, room / width, (most ?? Math.max(420, tall - AROUND)) / height);
 }
 
 /** Room for a device in any window. In the browser a wide one shrinks to fit, and in the app it scrolls sideways. */
