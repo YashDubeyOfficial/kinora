@@ -1,8 +1,9 @@
 /**
  * Keeps a second picture of a live element. A page cannot bend one element, so a
- * folding screen shows the element on one half and this copy on the other.
+ * folding screen shows the element on one half and this copy on the other. Stopping
+ * clears the copy, unless it is asked to keep the last picture.
  */
-export function mirror(source: HTMLElement, into: HTMLElement): () => void {
+export function mirror(source: HTMLElement, into: HTMLElement): (keep?: boolean) => void {
   const twins = new WeakMap<Node, Node>();
   const pairs = new Map<HTMLCanvasElement, HTMLCanvasElement>();
   const scrolled = new Set<HTMLElement>();
@@ -70,11 +71,11 @@ export function mirror(source: HTMLElement, into: HTMLElement): () => void {
   };
   draw();
 
-  return () => {
+  return (keep) => {
     cancelAnimationFrame(frame);
     watch.disconnect();
     source.removeEventListener('scroll', onScroll, true);
     source.removeEventListener('input', onInput, true);
-    into.replaceChildren();
+    if (!keep) into.replaceChildren();
   };
 }

@@ -1,14 +1,18 @@
-import { useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View as RNView } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View as RNView } from 'react-native';
 import { SafeAreaInsetsContext, useSafeAreaInsets, type EdgeInsets } from 'react-native-safe-area-context';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { FoldProvider, Text, useTheme, View, XStack, type HingeState } from '@kinora/ui/design';
-import { Icon } from '@kinora/ui/components/icon';
 import { SegmentedControl } from '@kinora/ui/components/segmented-control';
 import type { Demo } from '../catalog';
 import { useSettings, type Settings } from '../lib/settings';
-import { webStyle } from './web';
+import { Fitted } from './fitted';
+import { TurnGlyph } from './fold-buttons';
+import { isWeb, webStyle } from './web';
 
-export const BEZEL = 9;
+const BEZEL = 9;
+
+type Four = [number, number, number, number];
 
 export interface DeviceView {
   /** Size of the screen, without the frame. */
@@ -24,13 +28,15 @@ export interface DeviceView {
   wide: boolean;
   /** Drawn by `FoldStage`, which bends it. */
   folds?: boolean;
-  /** Frame along the hinge ends, when it differs from the sides. */
-  slim?: number;
+  /** Frame at the top, right, bottom and left, when it is not the same thin one all round. */
+  bezels?: Four;
+  /** Corners of the screen from the top left, clockwise, when they differ. */
+  corners?: Four;
 }
 
 export const HINGES: Record<Settings['fold'], HingeState> = {
   folded: { angle: 0, status: 'closed' },
-  half: { angle: 111, status: 'partiallyOpen' },
+  half: { angle: 130, status: 'partiallyOpen' },
   open: { angle: 180, status: 'fullyOpen' },
 };
 
@@ -40,22 +46,24 @@ export function viewOf({ device, turned, fold }: Pick<Settings, 'device' | 'turn
     return { width, height, radius: 36, insets: { top: 32, bottom: 22, left: 0, right: 0 }, island: null, crease: null, hinge: null, wide: true };
   }
   if (device === 'fold') {
-    // Sizes of the iPhone Duo: a small outer screen, and an inner one with the hinge across its longer side.
-    const [long, short] = fold === 'folded' ? [678, 466] : [951, 669];
-    const across = (fold !== 'folded') !== turned;
+    // Sizes of the iPhone Duo in points: a small outer screen, and an inner one with the hinge across its longer side.
+    const closed = fold === 'folded';
+    const [long, short] = closed ? [678, 466] : [951, 669];
+    const across = !closed !== turned;
     return {
       width: across ? long : short,
       height: across ? short : long,
-      radius: 48,
+      radius: 55,
       // Its clock and camera sit in a strip on one side, which moves to the top when it is turned.
       insets: turned ? { top: 82, bottom: 34, left: 0, right: 0 } : { top: 0, bottom: 34, left: 0, right: 84 },
       island: null,
-      crease: fold === 'folded' ? null : across ? 'vertical' : 'horizontal',
+      crease: closed ? null : across ? 'vertical' : 'horizontal',
       hinge: HINGES[fold],
       wide: true,
       folds: true,
-      // Closed, the frame is exactly half of the open one.
-      slim: fold === 'folded' ? 4.5 : undefined,
+      // Closed, the frame and the screen's corners are tighter along the hinge.
+      bezels: !closed ? [20, 20, 20, 20] : turned ? [15, 15.5, 14.5, 15.5] : [15.5, 15, 15.5, 14.5],
+      corners: !closed ? undefined : turned ? [59, 59, 8, 8] : [8, 59, 59, 8],
     };
   }
   return turned
@@ -74,6 +82,7 @@ export function useDeviceView(): DeviceView {
 /** Chooses the device under the preview, and turns it. */
 export function ViewOptions() {
   const { device, turned, set } = useSettings();
+  const theme = useTheme();
   return (
     <XStack gap="2" flexWrap="wrap" items="center" justify="center" px="3">
       <SegmentedControl
@@ -82,33 +91,39 @@ export function ViewOptions() {
         onValueChange={(next) => set({ device: next })}
         options={[{ value: 'phone', label: 'Phone' }, { value: 'fold', label: 'Foldable' }, { value: 'tablet', label: 'Tablet' }]}
       />
-      <View w={32} h={32} items="center" justify="center" rounded="full" bg={turned ? 'accent-3' : 'color-3 hover:color-4'} onPress={() => set({ turned: !turned })} accessibilityRole="button" accessibilityLabel="Turn the device" aria-pressed={turned}>
-        <Icon name="turn" size={16} color={turned ? 'accent-11' : 'color'} />
-      </View>
+      {device === 'fold' && isWeb ? null : <View w={32} h={32} items="center" justify="center" rounded="full" bg={turned ? 'accent-3' : 'color-3 hover:color-4'} onPress={() => set({ turned: !turned })} accessibilityRole="button" accessibilityLabel="Turn the device" aria-pressed={turned}>
+        <TurnGlyph size={20} color={theme[turned ? 'accent-11' : 'color'] ?? '#000'} />
+      </View>}
     </XStack>
   );
 }
 
-/**
- * Room for a device in any window. Touch only lands in the right place at true
- * size, so a device that is too wide scrolls sideways instead of shrinking.
- */
+/** What the page needs around a tall device: the bars above and below it. */
+const AROUND = 246;
+
+/** How small a device is drawn so all of it can be seen at once. */
+export function useFit(width: number, height: number, room: number): number {
+  const { height: tall } = useWindowDimensions();
+  if (!room) return 1;
+  return Math.min(1, room / width, Math.max(420, tall - AROUND) / height);
+}
+
+/** Room for a device in any window. In the browser a wide one shrinks to fit, and in the app it scrolls sideways. */
 export function DeviceRoom({ view, children }: { view: DeviceView; children: ReactNode }) {
   const [room, setRoom] = useState(0);
-  const full = view.width + BEZEL * 2;
-  const over = view.wide && room > 0 && room < full;
+  const [full, tall] = [view.width + BEZEL * 2, view.height + BEZEL * 2];
+  const fit = useFit(full, tall, room);
+  if (!view.wide) return <RNView style={{ width: '100%', maxWidth: full, paddingBottom: 16 }}>{children}</RNView>;
+  if (view.folds && isWeb) return <RNView style={{ width: '100%' }}>{children}</RNView>;
   return (
-    <RNView onLayout={(e) => setRoom(e.nativeEvent.layout.width)} style={{ width: '100%' }}>
-      {over ? <Text fontSize="3" color="muted" style={{ textAlign: 'center', marginBottom: 10 }}>Swipe here to see the rest of the screen</Text> : null}
-      <ScrollView
-        horizontal
-        alwaysBounceHorizontal={false}
-        showsHorizontalScrollIndicator={over}
-        style={{ marginTop: over ? -34 : 0, marginBottom: -44 }}
-        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingTop: over ? 34 : 0, paddingBottom: 60 }}
-      >
-        <RNView style={{ width: view.wide || room === 0 ? full : Math.min(full, room) }}>{children}</RNView>
-      </ScrollView>
+    <RNView onLayout={(e) => setRoom(e.nativeEvent.layout.width)} style={{ width: '100%', alignItems: 'center' }}>
+      {isWeb ? (
+        <Fitted width={full} height={tall} scale={fit}>{children}</Fitted>
+      ) : (
+        <ScrollView horizontal alwaysBounceHorizontal={false} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingBottom: 60 }}>
+          <RNView style={{ width: view.folds ? view.width + 40 : full }}>{children}</RNView>
+        </ScrollView>
+      )}
     </RNView>
   );
 }
@@ -117,14 +132,15 @@ export function DeviceRoom({ view, children }: { view: DeviceView; children: Rea
 export function Device({ children, ink, view }: { children: ReactNode; ink?: 'light' | 'dark'; view: DeviceView }) {
   const theme = useTheme();
   const color = ink === 'light' ? '#ffffff' : ink === 'dark' ? '#111111' : theme.color;
-  const slim = view.slim ?? BEZEL;
-  // Turned, a closed foldable is wider than tall and its hinge runs along the top.
-  const upright = view.slim !== undefined && view.width > view.height;
+  const [top, right, bottom, left] = view.bezels ?? [BEZEL, BEZEL, BEZEL, BEZEL];
+  const [tl, tr, br, bl] = view.corners ?? [view.radius, view.radius, view.radius, view.radius];
+  const round = (out: number) => ({ borderTopLeftRadius: tl + out, borderTopRightRadius: tr + out, borderBottomRightRadius: br + out, borderBottomLeftRadius: bl + out });
   // The frame shrinks in a narrow window, so the preview is told the width it really has.
   const [width, setWidth] = useState(view.width);
+  useEffect(() => setWidth(view.width), [view.width]);
   return (
-    <RNView style={[styles.body, { maxWidth: view.width + (upright ? slim : BEZEL) * 2, height: view.height + (upright ? BEZEL : slim) * 2, paddingHorizontal: upright ? slim : BEZEL, paddingVertical: upright ? BEZEL : slim, borderRadius: view.radius + BEZEL, boxShadow: `0 1px 0 ${theme['color-6']} inset, 0 30px 60px -20px ${theme['shadow-color']}` }]}>
-      <RNView onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={[styles.screen, { borderRadius: view.radius, backgroundColor: theme.background }]}>
+    <RNView style={[styles.body, { maxWidth: view.width + left + right, height: view.height + top + bottom, paddingTop: top, paddingRight: right, paddingBottom: bottom, paddingLeft: left }, round(view.bezels ? 15 : BEZEL), view.folds ? null : [styles.edge, { boxShadow: `0 1px 0 ${theme['color-6']} inset, 0 30px 60px -20px ${theme['shadow-color']}` }]]}>
+      <RNView onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={[styles.screen, round(0), { backgroundColor: theme.background }]}>
         <SafeAreaInsetsContext.Provider value={view.insets}>
           <FoldProvider width={width} height={view.height} hinge={view.hinge}>
             {children}
@@ -137,7 +153,7 @@ export function Device({ children, ink, view }: { children: ReactNode; ink?: 'li
           <RNView pointerEvents="none" style={styles.strip}>
             {view.hinge?.status === 'closed' ? <RNView style={styles.camera} /> : null}
             <Text fontSize="3" fontWeight="600" style={{ color }}>9:41</Text>
-            <Battery color={color} />
+            <Signal color={color} />
           </RNView>
         ) : (
           <RNView pointerEvents="none" style={[styles.status, { height: view.insets.top }]}>
@@ -169,6 +185,17 @@ function Battery({ color }: { color: string }) {
   );
 }
 
+/** Wi-Fi inside a ring that shows the charge. */
+function Signal({ color }: { color: string }) {
+  return (
+    <Svg width={30} height={30} viewBox="0 0 30 30" fill="none" stroke={color} strokeLinecap="round">
+      <Circle cx={15} cy={15} r={12.5} strokeWidth={2.2} strokeDasharray="60 78.5" transform="rotate(135 15 15)" />
+      <Path d="M9.8 13.300a7.5 7.5 0 0 1 10.4 0M12.2 16.100a4 4 0 0 1 5.6 0" strokeWidth={1.9} />
+      <Circle cx={15} cy={18.9} r={1.1} fill={color} stroke="none" />
+    </Svg>
+  );
+}
+
 /** An upright phone, whatever device is chosen elsewhere. */
 export function Phone({ children, ink }: { children: ReactNode; ink?: 'light' | 'dark' }) {
   return <Device view={PHONE} ink={ink}>{children}</Device>;
@@ -177,8 +204,8 @@ export function Phone({ children, ink }: { children: ReactNode; ink?: 'light' | 
 /** The soft line a folding screen shows, darker while it is bent. */
 function Crease({ axis, deep }: { axis: 'vertical' | 'horizontal'; deep: boolean }) {
   const upright = axis === 'vertical';
-  const size = deep ? 120 : 18;
-  const shade = deep ? 0.2 : 0.05;
+  const size = deep ? 90 : 18;
+  const shade = deep ? 0.07 : 0.03;
   return (
     <RNView
       pointerEvents="none"
@@ -207,7 +234,8 @@ export function Screen({ frame = 'scroll', inset = true, children }: { frame?: D
 }
 
 const styles = StyleSheet.create({
-  body: { width: '100%', backgroundColor: '#151514', borderWidth: 1, borderColor: '#3a3a38' },
+  body: { width: '100%', backgroundColor: '#050506' },
+  edge: { borderWidth: 1, borderColor: '#3a3b3e' },
   screen: { flex: 1, overflow: 'hidden' },
   status: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   strip: { position: 'absolute', top: 28, right: 0, width: 84, alignItems: 'center', gap: 10 },

@@ -55,8 +55,10 @@ export function DetailPage({ item }: { item: CatalogItem }) {
   const stage = (
     <YStack gap="4" items="center" w={beside ? 414 : '100%'} style={beside ? webStyle({ position: 'sticky', top: 24 }) : undefined}>
       <View w="100%" py={gtSm ? '5' : '0'} items="center" gap="4" {...(gtSm ? { bg: 'color-3', rounded: '7' } : null)}>
-        <ViewOptions />
-        <Swatches id={item.slug} />
+        <XStack flexWrap="wrap" items="center" justify="center" columnGap={28} rowGap={14}>
+          <ViewOptions />
+          <Swatches id={item.slug} />
+        </XStack>
         <DeviceRoom view={view}>
           <Dressed id={item.slug}>
             {view.folds ? (
