@@ -5270,6 +5270,101 @@
   ]
  },
  {
+  "slug": "border-beam",
+  "section": "motion",
+  "file": "motion/border-beam.tsx",
+  "name": "BorderBeam",
+  "title": "Border Beam",
+  "category": "Cards",
+  "description": "A short beam of light runs round the edge of a card, for the one thing on a screen that should catch the eye.",
+  "tags": [
+   "loop",
+   "glow",
+   "svg"
+  ],
+  "keep": "the beam fading out behind its bright head",
+  "lines": 67,
+  "props": [
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": ""
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "required": false,
+    "default": "300",
+    "description": ""
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "180",
+    "description": ""
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "default": "20",
+    "description": ""
+   },
+   {
+    "name": "thickness",
+    "type": "number",
+    "required": false,
+    "default": "2",
+    "description": "Width of the edge the beam runs along."
+   },
+   {
+    "name": "length",
+    "type": "number",
+    "required": false,
+    "default": "80",
+    "description": "How much of a turn the beam covers, in degrees."
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "required": false,
+    "default": "4000",
+    "description": "Milliseconds for one lap."
+   },
+   {
+    "name": "color",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Color of the beam. Defaults to the accent."
+   }
+  ],
+  "files": [
+   "motion/border-beam.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "call-ring",
   "section": "motion",
   "file": "motion/call-ring.tsx",
@@ -6775,6 +6870,81 @@
    "design/tokens.ts"
   ],
   "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "grid-background",
+  "section": "motion",
+  "file": "motion/grid-background.tsx",
+  "name": "GridBackground",
+  "title": "Grid Background",
+  "category": "Light",
+  "description": "A quiet grid of lines or dots that fades toward the edges. Squares light up here and there, and wherever you tap.",
+  "tags": [
+   "loop",
+   "grid",
+   "background",
+   "gesture"
+  ],
+  "keep": "the grid and the lit squares fading out together toward the edges",
+  "lines": 113,
+  "props": [
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Shown in the middle, above the grid."
+   },
+   {
+    "name": "pattern",
+    "type": "'lines' | 'dots'",
+    "required": false,
+    "default": "'lines'",
+    "description": ""
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "required": false,
+    "default": "32",
+    "description": "Space between lines or dots."
+   },
+   {
+    "name": "fade",
+    "type": "number",
+    "required": false,
+    "default": "0.8",
+    "description": "How strongly the grid fades toward the edges, 0 to 1."
+   },
+   {
+    "name": "every",
+    "type": "number",
+    "required": false,
+    "default": "700",
+    "description": "Milliseconds between squares lighting up on their own. 0 turns it off."
+   }
+  ],
+  "files": [
+   "motion/grid-background.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
    "react-native-reanimated",
    "react-native-svg",
    "react-native-worklets"
@@ -9289,6 +9459,85 @@
   "files": [
    "motion/twin-gallery.tsx",
    "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "typewriter",
+  "section": "motion",
+  "file": "motion/typewriter.tsx",
+  "name": "Typewriter",
+  "title": "Typewriter",
+  "category": "Type",
+  "description": "Each line types itself out letter by letter, waits, then backspaces for the next. A caret blinks at the end.",
+  "tags": [
+   "loop",
+   "text",
+   "caret"
+  ],
+  "keep": "the caret holding still while letters arrive, and blinking only while it waits",
+  "lines": 69,
+  "props": [
+   {
+    "name": "lines",
+    "type": "string[]",
+    "required": false,
+    "default": "['Ship it today.', 'Make it move.', 'Keep it simple.']",
+    "description": ""
+   },
+   {
+    "name": "speed",
+    "type": "number",
+    "required": false,
+    "default": "70",
+    "description": "Milliseconds for each letter typed."
+   },
+   {
+    "name": "erase",
+    "type": "number",
+    "required": false,
+    "default": "35",
+    "description": "Milliseconds for each letter deleted."
+   },
+   {
+    "name": "hold",
+    "type": "number",
+    "required": false,
+    "default": "1600",
+    "description": "Milliseconds a finished line stays."
+   },
+   {
+    "name": "loop",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Start over after the last line. When off, the last line stays."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "30",
+    "description": ""
+   }
+  ],
+  "files": [
+   "motion/typewriter.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",
