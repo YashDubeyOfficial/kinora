@@ -60,11 +60,15 @@ import { TickerTape } from '@kinora/ui/motion/ticker-tape';
 import { TitleLine } from '@kinora/ui/motion/title-line';
 import { WindowCarousel } from '@kinora/ui/motion/window-carousel';
 import { StaggerDemo } from '@kinora/ui/motion/stagger';
-import { View } from '@kinora/ui/design';
+import { BorderBeam } from '@kinora/ui/motion/border-beam';
+import { GridBackground } from '@kinora/ui/motion/grid-background';
+import { Typewriter } from '@kinora/ui/motion/typewriter';
+import { Heading, Paragraph, Text, View, YStack } from '@kinora/ui/design';
 import type { Control, Demo } from './types';
 
 const choice = (name: string, options: readonly string[], value = options[0]): Control => ({ type: 'select', name, options, value });
 const range = (name: string, min: number, max: number, value: number, step = 1): Control => ({ type: 'number', name, min, max, step, value });
+const flag = (name: string, value = false): Control => ({ type: 'boolean', name, value });
 
 /** These come with data of their own, so a preview is just the component. */
 function show(slug: string, Component: ComponentType<any>, { controls, fill, ink }: { controls?: Control[]; fill?: boolean; ink?: Demo['ink'] } = {}): Demo {
@@ -147,5 +151,36 @@ export const moreMotion: Demo[] = [
     controls: [choice('from', ['first', 'last', 'center', 'edges']), choice('motion', ['up', 'down', 'side', 'zoom']), range('gap', 10, 200, 60, 10)],
     render: (values) => <View items="center"><StaggerDemo {...values} /></View>,
     usage: `import { Stagger } from './kinora/motion/stagger';\n\n<Stagger$props\n>\n  <Card />\n  <Card />\n  <Card />\n</Stagger>`,
+  },
+  show('typewriter', Typewriter, { controls: [range('speed', 20, 200, 70, 5), range('erase', 10, 120, 35, 5), range('hold', 400, 4000, 1600, 100), flag('loop', true), range('size', 18, 48, 30)] }),
+  {
+    slug: 'border-beam',
+    controls: [range('thickness', 1, 6, 2, 0.5), range('length', 20, 170, 80, 5), range('duration', 1500, 9000, 4000, 250), range('radius', 0, 40, 20)],
+    render: (values) => (
+      <View items="center" py="4">
+        <BorderBeam {...values}>
+          <YStack flex={1} p="5" gap="2" justify="center">
+            <Text fontSize="3" fontWeight="600" color="accent-9">New</Text>
+            <Heading level={3}>Pro plan</Heading>
+            <Paragraph fontSize="3">Every component, every update, one price.</Paragraph>
+          </YStack>
+        </BorderBeam>
+      </View>
+    ),
+    usage: `import { BorderBeam } from './kinora/motion/border-beam';\n\n<BorderBeam$props\n>\n  <PlanCard />\n</BorderBeam>`,
+  },
+  {
+    slug: 'grid-background',
+    frame: 'fill',
+    controls: [choice('pattern', ['lines', 'dots']), range('gap', 16, 64, 32, 2), range('fade', 0, 1, 0.8, 0.05), range('every', 0, 2000, 700, 50)],
+    render: (values) => (
+      <GridBackground {...values}>
+        <YStack items="center" gap="2" pointerEvents="none">
+          <Heading level={2}>Build in the open</Heading>
+          <Paragraph>Tap anywhere on the grid.</Paragraph>
+        </YStack>
+      </GridBackground>
+    ),
+    usage: `import { GridBackground } from './kinora/motion/grid-background';\n\n// Fills its parent\n<GridBackground$props\n>\n  <Hero />\n</GridBackground>`,
   },
 ];

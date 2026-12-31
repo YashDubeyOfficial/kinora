@@ -1951,6 +1951,42 @@
   ]
  },
  {
+  "slug": "border-beam",
+  "section": "motion",
+  "file": "motion/border-beam.tsx",
+  "name": "BorderBeam",
+  "title": "Border Beam",
+  "category": "Cards",
+  "description": "A short beam of light runs round the edge of a card, for the one thing on a screen that should catch the eye.",
+  "tags": [
+   "loop",
+   "glow",
+   "svg"
+  ],
+  "lines": 67,
+  "files": [
+   "motion/border-beam.tsx",
+   "motion/loop.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
   "slug": "call-ring",
   "section": "motion",
   "file": "motion/call-ring.tsx",
@@ -2757,6 +2793,43 @@
    "design/tokens.ts"
   ],
   "packages": [
+   "react-native-reanimated",
+   "react-native-svg",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "grid-background",
+  "section": "motion",
+  "file": "motion/grid-background.tsx",
+  "name": "GridBackground",
+  "title": "Grid Background",
+  "category": "Light",
+  "description": "A quiet grid of lines or dots that fades toward the edges. Squares light up here and there, and wherever you tap.",
+  "tags": [
+   "loop",
+   "grid",
+   "background",
+   "gesture"
+  ],
+  "lines": 113,
+  "files": [
+   "motion/grid-background.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-gesture-handler",
    "react-native-reanimated",
    "react-native-svg",
    "react-native-worklets"
@@ -4150,6 +4223,40 @@
   "files": [
    "motion/twin-gallery.tsx",
    "laboratory/scenery.tsx",
+   "design/animations.ts",
+   "design/color.ts",
+   "design/config.ts",
+   "design/fold.tsx",
+   "design/fonts.ts",
+   "design/index.ts",
+   "design/palette.ts",
+   "design/primitives.tsx",
+   "design/provider.tsx",
+   "design/styled.tsx",
+   "design/themes.ts",
+   "design/tokens.ts"
+  ],
+  "packages": [
+   "react-native-reanimated",
+   "react-native-worklets"
+  ]
+ },
+ {
+  "slug": "typewriter",
+  "section": "motion",
+  "file": "motion/typewriter.tsx",
+  "name": "Typewriter",
+  "title": "Typewriter",
+  "category": "Type",
+  "description": "Each line types itself out letter by letter, waits, then backspaces for the next. A caret blinks at the end.",
+  "tags": [
+   "loop",
+   "text",
+   "caret"
+  ],
+  "lines": 69,
+  "files": [
+   "motion/typewriter.tsx",
    "design/animations.ts",
    "design/color.ts",
    "design/config.ts",

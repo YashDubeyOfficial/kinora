@@ -64,6 +64,7 @@
 - [Backdrop Carousel](/r/backdrop-carousel.json): The picture in front also fills the room behind it, and one backdrop melts into the next as you swipe.
 - [Balloon Slider](/r/balloon-slider.json): A balloon on a string shows the value. Pull the slider and it leans back, then swings to a stop.
 - [Battery Level](/r/battery-level.json): A tall stack of cells that lights up to a level. Slide a finger along it to set your own.
+- [Border Beam](/r/border-beam.json): A short beam of light runs round the edge of a card, for the one thing on a screen that should catch the eye.
 - [Call Ring](/r/call-ring.json): Soft rings leave a button one after another while it waits for an answer.
 - [Card Deck](/r/card-deck.json): A pile you deal from. Throw the top card either way and it slides back in underneath.
 - [Card Wallet](/r/card-wallet.json): Bank cards overlap in a wallet. Tap one and it rises to the front while the rest drop to the bottom.
@@ -87,6 +88,7 @@
 - [Focus List](/r/focus-list.json): Scroll and one row at a time comes into focus. The others step back and dim.
 - [Fold Header](/r/fold-header.json): A bank card tips back and folds under the title bar as the list slides over it.
 - [Goal Steps](/r/goal-steps.json): Tap a goal to put something toward it. The row fills up and celebrates when it is reached.
+- [Grid Background](/r/grid-background.json): A quiet grid of lines or dots that fades toward the edges. Squares light up here and there, and wherever you tap.
 - [Growing Rows](/r/growing-rows.json): Slim strips swell to full height as they reach the top, and their words grow with them.
 - [Hop Loader](/r/hop-loader.json): Bars take turns: the last one hops over the rest to the front.
 - [Icon Tabs](/r/icon-tabs.json): Icons in a row. The chosen one opens up to show its name and the others move along.
@@ -127,6 +129,7 @@
 - [Trail Loader](/r/trail-loader.json): Dots chase each other along a curve and shrink toward the tail. Four shapes.
 - [Tumble Carousel](/r/tumble-carousel.json): Cards turn on two axes as they leave, as if they were being dealt off the table.
 - [Twin Gallery](/r/twin-gallery.json): Big pictures and a strip of thumbnails that always agree. Move either one and the other follows.
+- [Typewriter](/r/typewriter.json): Each line types itself out letter by letter, waits, then backspaces for the next. A caret blinks at the end.
 - [Week Planner](/r/week-planner.json): Turn a day on and its hours unfold underneath. Add another slot and the week makes room.
 - [Wheel Picker](/r/wheel-picker.json): A drum of options you spin with a thumb. Rows bend away at the top and bottom and it stops on a whole one.
 - [Window Carousel](/r/window-carousel.json): The next picture opens through a growing round window over the one you are looking at.
